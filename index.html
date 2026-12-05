@@ -20,11 +20,9 @@ a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
 .container{width:min(1180px,calc(100% - 38px));margin:auto}
 .topbar{height:4px;background:linear-gradient(90deg,#0c7d32,#22c55e,#ffad72)}
 
-/* Shared Flex & Grid Helpers */
 .brand-icon,.admin-icon-btn,.hb-qr-box,.hero-slide-fallback,.hero-cup,.hero-nav-arrow,.sticker,.hero-zoom-img-frame,.dw-poster-frame,.qr-thumb-wrap,.qr-modal-img-wrap,.wp-promo-close,.category-poster,.vip-nav-icon-btn,.vip-store-logo,.vip-level-hex,.vip-stamp-circle,.vip-postage-stamp,.vip-postage-inner,.vip-stamp-check,.vip-reward-cup-badge,.vip-timer-ring,.wp-icon,.bd-art-box,.bd-more-art,.focus-qr-img-box{display:grid;place-items:center}
-.nav,.brand,.nav-tools,.hb-header,.hp-badge,.hb-item,.eyebrow,.hero-buttons,.primary,.secondary,.hero-zoom-hint,.hero-zoom-toolbar,.promo-label,.promo-meta-row,.promo-period-badge,.dw-header,.dw-badge,.dw-zoom-btn,.qr-open-link,.wp-promo-foot,.menu-toolbar,.category-header,.add-on-top,.video-caption-row,.footer-row,.admin-header,.admin-row,.admin-item,.check,.vip-top-nav,.vip-store-bar,.vip-store-status,.vip-card-bottom,.vip-progress-row,.vip-btn-scan,.vip-btn-code,.vip-history-head,.vip-history-item,.vip-btn-sec,.bd-shift-pill,.bd-cta-btn,.bd-more-badge,.bd-more-btn,.focus-card-head,.see-all-btn{display:flex;align-items:center}
+.nav,.brand,.nav-tools,.hb-header,.hp-badge,.hb-item,.eyebrow,.hero-buttons,.primary,.secondary,.hero-zoom-hint,.hero-zoom-toolbar,.promo-label,.promo-meta-row,.promo-period-badge,.dw-header,.dw-badge,.dw-zoom-btn,.qr-open-link,.wp-promo-foot,.menu-toolbar,.category-header,.add-on-top,.video-caption-row,.footer-row,.check,.vip-top-nav,.vip-store-bar,.vip-store-status,.vip-card-bottom,.vip-progress-row,.vip-btn-scan,.vip-btn-code,.vip-history-head,.vip-history-item,.vip-btn-sec,.bd-shift-pill,.bd-cta-btn,.bd-more-badge,.bd-more-btn,.focus-card-head,.see-all-btn{display:flex;align-items:center}
 
-/* Header & Navigation */
 .site-header{position:sticky;top:0;z-index:30;background:#07120aef;backdrop-filter:blur(18px);border-bottom:1px solid #1f3d2780}
 .nav{height:74px;justify-content:space-between;gap:20px}
 .brand{gap:11px;text-decoration:none}
@@ -33,287 +31,51 @@ a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
 .brand small{display:block;font-size:8.5px;letter-spacing:1.8px;color:var(--muted);margin-top:3px}
 .nav-links{display:flex;gap:27px}.nav-links a{font-size:12px;font-weight:800;color:#c3d6c8;text-decoration:none}.nav-links a:hover{color:#4ade80}
 .nav-tools{gap:10px}
-.admin-icon-btn{height:39px;width:39px;background:var(--surface2);color:#4ade80;border:1px solid #16a34a55;border-radius:13px;padding:0;transition:transform .2s,background .2s}
+.admin-icon-btn{height:39px;width:39px;background:var(--surface2);color:#4ade80;border:1px solid #16a34a55;border-radius:13px;padding:0;text-decoration:none;transition:transform .2s,background .2s}
 .admin-icon-btn:hover{background:#0c7d32;color:#fff;transform:rotate(25deg)}
 .primary,.secondary{gap:10px;text-decoration:none;padding:14px 19px;border-radius:14px;font-size:11px;font-weight:900;transition:transform .2s,background .2s,box-shadow .2s}
 .primary{background:#0c7d32;color:#fff;border:0;letter-spacing:.4px}.primary:hover{background:#096528}
 .vip-nav-btn{background:#0c7d32;color:#fff;border:1px solid #4ade8045;border-radius:12px;padding:11px 16px;font-size:11px;font-weight:900;letter-spacing:.4px;box-shadow:0 4px 16px #0c7d3240;display:inline-flex;align-items:center;gap:6px;transition:transform .2s,background .2s}
 .vip-nav-btn:hover{background:#096528;transform:scale(1.04)}
 
-/* ==================== FOCUS MODE (INITIAL VIEW) & REVEAL ANIMATIONS ==================== */
-body.focus-mode .nav-links,
-body.focus-mode .full-site-block {
-  display: none !important;
-}
+body.focus-mode .nav-links,body.focus-mode .full-site-block{display:none!important}
+.focus-scan-stage{display:none;padding:28px 0 42px;min-height:calc(100dvh - 78px);flex-direction:column;align-items:center;justify-content:center;position:relative;transition:opacity .35s ease,transform .35s ease}
+body.focus-mode .focus-scan-stage{display:flex}
+.focus-scan-stage.leaving{opacity:0;transform:translateY(-16px) scale(.97);pointer-events:none}
+.focus-scan-stage::before{content:"";position:absolute;top:12%;left:50%;transform:translateX(-50%);width:min(460px,90vw);height:360px;background:radial-gradient(circle,rgba(22,163,74,.22) 0%,rgba(12,125,50,.05) 55%,transparent 75%);pointer-events:none;z-index:-1}
+.focus-scan-card{width:100%;max-width:540px;background:linear-gradient(165deg,#0f2618 0%,#09170e 100%);border:1px solid #234d32;border-radius:28px;padding:24px 22px;box-shadow:0 26px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(74,222,128,.15);animation:focusStageEnter .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes focusStageEnter{0%{opacity:0;transform:translateY(22px) scale(.96);filter:blur(6px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.focus-card-head{justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.focus-scan-title{font:700 23px/1.15 "Space Grotesk",sans-serif;color:#fff;margin:0 0 6px;letter-spacing:-.5px}
+.focus-scan-sub{font-size:12px;color:#b4cbbd;line-height:1.55;margin:0 0 18px}
+.focus-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.focus-qr-item{background:#122b1b;border:1px solid #245236;border-radius:18px;padding:13px 11px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.focus-qr-item:hover{transform:translateY(-3px);border-color:#22c55e;box-shadow:0 12px 28px rgba(12,125,50,.25)}
+.focus-qr-img-box{width:100%;max-width:132px;aspect-ratio:1/1;background:#fff;border-radius:14px;padding:8px;cursor:zoom-in;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.focus-qr-img-box img{width:100%;height:100%;object-fit:contain;display:block}
+.focus-qr-name{font:700 12.5px "Space Grotesk",sans-serif;color:#fff;margin-top:10px;line-height:1.3}
+.focus-qr-desc{font-size:10px;color:#9cb5a3;margin-top:3px;line-height:1.4}
+.focus-qr-btn{margin-top:10px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;border-radius:11px;background:#0c7d32;color:#fff;border:0;font-size:10.5px;font-weight:900;text-decoration:none;transition:background .2s,transform .2s}
+.focus-qr-btn:hover{background:#159942;transform:scale(1.02)}
+.focus-qr-btn.alt{background:#183824;color:#4ade80;border:1px solid #285e3d}
+.see-all-wrap{margin-top:22px;width:100%;max-width:540px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:focusStageEnter .75s .12s cubic-bezier(.22,1,.36,1) both}
+.see-all-btn{width:100%;justify-content:center;gap:10px;padding:15px 22px;border-radius:999px;background:linear-gradient(135deg,#132e1d 0%,#0c1f14 100%);border:1.5px solid #26593a;color:#f3f8f4;font:800 12.5px "Space Grotesk",sans-serif;letter-spacing:.6px;position:relative;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 1px rgba(74,222,128,.08);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s,background .25s}
+.see-all-btn::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(74,222,128,.18),transparent);animation:btnShimmer 3.2s infinite ease-in-out}
+@keyframes btnShimmer{0%{left:-100%}45%,100%{left:160%}}
+.see-all-btn:hover{transform:translateY(-2px) scale(1.01);border-color:#4ade80;background:linear-gradient(135deg,#173b24 0%,#0f2718 100%);box-shadow:0 16px 38px rgba(12,125,50,.32)}
+.see-all-btn:active{transform:scale(.98)}
+.see-all-chevron{width:24px;height:24px;border-radius:50%;background:#0c7d32;color:#fff;display:grid;place-items:center;animation:bounceDown 1.8s infinite ease-in-out}
+@keyframes bounceDown{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.see-all-hint{font-size:10.5px;color:var(--muted);text-align:center}
 
-.focus-scan-stage {
-  display: none;
-  padding: 28px 0 42px;
-  min-height: calc(100dvh - 78px);
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  transition: opacity .35s ease, transform .35s ease;
-}
+body.full-revealed .full-site-block{animation:fullSectionReveal .85s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--reveal-order,0) * 95ms)}
+body.full-revealed .nav-links{animation:navLinksFadeIn .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes fullSectionReveal{0%{opacity:0;transform:translateY(38px) scale(.975);filter:blur(8px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes navLinksFadeIn{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:translateY(0)}}
 
-body.focus-mode .focus-scan-stage {
-  display: flex;
-}
-
-.focus-scan-stage.leaving {
-  opacity: 0;
-  transform: translateY(-16px) scale(.97);
-  pointer-events: none;
-}
-
-.focus-scan-stage::before {
-  content: "";
-  position: absolute;
-  top: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(460px, 90vw);
-  height: 360px;
-  background: radial-gradient(circle, rgba(22, 163, 74, .22) 0%, rgba(12, 125, 50, .05) 55%, transparent 75%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.focus-scan-card {
-  width: 100%;
-  max-width: 540px;
-  background: linear-gradient(165deg, #0f2618 0%, #09170e 100%);
-  border: 1px solid #234d32;
-  border-radius: 28px;
-  padding: 24px 22px;
-  box-shadow: 0 26px 70px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(74, 222, 128, .15);
-  animation: focusStageEnter .65s cubic-bezier(.22, 1, .36, 1) both;
-}
-
-@keyframes focusStageEnter {
-  0% { opacity: 0; transform: translateY(22px) scale(.96); filter: blur(6px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-
-.focus-card-head {
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-
-.focus-scan-title {
-  font: 700 23px/1.15 "Space Grotesk", sans-serif;
-  color: #fff;
-  margin: 0 0 6px;
-  letter-spacing: -.5px;
-}
-
-.focus-scan-sub {
-  font-size: 12px;
-  color: #b4cbbd;
-  line-height: 1.55;
-  margin: 0 0 18px;
-}
-
-.focus-qr-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 12px;
-}
-
-.focus-qr-item {
-  background: #122b1b;
-  border: 1px solid #245236;
-  border-radius: 18px;
-  padding: 13px 11px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-}
-
-.focus-qr-item:hover {
-  transform: translateY(-3px);
-  border-color: #22c55e;
-  box-shadow: 0 12px 28px rgba(12, 125, 50, .25);
-}
-
-.focus-qr-img-box {
-  width: 100%;
-  max-width: 132px;
-  aspect-ratio: 1/1;
-  background: #fff;
-  border-radius: 14px;
-  padding: 8px;
-  cursor: zoom-in;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
-}
-
-.focus-qr-img-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.focus-qr-name {
-  font: 700 12.5px "Space Grotesk", sans-serif;
-  color: #fff;
-  margin-top: 10px;
-  line-height: 1.3;
-}
-
-.focus-qr-desc {
-  font-size: 10px;
-  color: #9cb5a3;
-  margin-top: 3px;
-  line-height: 1.4;
-}
-
-.focus-qr-btn {
-  margin-top: 10px;
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 8px 10px;
-  border-radius: 11px;
-  background: #0c7d32;
-  color: #fff;
-  border: 0;
-  font-size: 10.5px;
-  font-weight: 900;
-  text-decoration: none;
-  transition: background .2s, transform .2s;
-}
-
-.focus-qr-btn:hover {
-  background: #159942;
-  transform: scale(1.02);
-}
-
-.focus-qr-btn.alt {
-  background: #183824;
-  color: #4ade80;
-  border: 1px solid #285e3d;
-}
-
-.see-all-wrap {
-  margin-top: 22px;
-  width: 100%;
-  max-width: 540px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  animation: focusStageEnter .75s .12s cubic-bezier(.22, 1, .36, 1) both;
-}
-
-.see-all-btn {
-  width: 100%;
-  justify-content: center;
-  gap: 10px;
-  padding: 15px 22px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #132e1d 0%, #0c1f14 100%);
-  border: 1.5px solid #26593a;
-  color: #f3f8f4;
-  font: 800 12.5px "Space Grotesk", sans-serif;
-  letter-spacing: .6px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .45), 0 0 0 1px rgba(74, 222, 128, .08);
-  transition: transform .25s cubic-bezier(.22, 1, .36, 1), border-color .25s, box-shadow .25s, background .25s;
-}
-
-.see-all-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(74, 222, 128, .18), transparent);
-  animation: btnShimmer 3.2s infinite ease-in-out;
-}
-
-@keyframes btnShimmer {
-  0% { left: -100%; }
-  45%, 100% { left: 160%; }
-}
-
-.see-all-btn:hover {
-  transform: translateY(-2px) scale(1.01);
-  border-color: #4ade80;
-  background: linear-gradient(135deg, #173b24 0%, #0f2718 100%);
-  box-shadow: 0 16px 38px rgba(12, 125, 50, .32);
-}
-
-.see-all-btn:active {
-  transform: scale(.98);
-}
-
-.see-all-chevron {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #0c7d32;
-  color: #fff;
-  display: grid;
-  place-items: center;
-  animation: bounceDown 1.8s infinite ease-in-out;
-}
-
-@keyframes bounceDown {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
-}
-
-.see-all-hint {
-  font-size: 10.5px;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* Staggered Full Website Reveal Animations */
-body.full-revealed .full-site-block {
-  animation: fullSectionReveal .85s cubic-bezier(.16, 1, .3, 1) both;
-  animation-delay: calc(var(--reveal-order, 0) * 95ms);
-}
-
-body.full-revealed .nav-links {
-  animation: navLinksFadeIn .6s cubic-bezier(.22, 1, .36, 1) both;
-}
-
-@keyframes fullSectionReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(38px) scale(.975);
-    filter: blur(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes navLinksFadeIn {
-  0% { opacity: 0; transform: translateY(-8px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-/* Hero Section */
 .hero{padding:52px 0 46px;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;position:relative}
 .hero::before{content:"";position:absolute;top:-20px;right:4%;width:380px;height:380px;background:radial-gradient(circle,rgba(22,163,74,.22) 0%,rgba(12,125,50,.06) 45%,transparent 72%);pointer-events:none;z-index:-1}
 
-/* Hero Barcode Marquee */
 .hero-barcode-showcase{max-height:0;opacity:0;overflow:hidden;margin-bottom:0;perspective:1000px;transition:max-height .75s cubic-bezier(.22,1,.36,1),margin-bottom .75s cubic-bezier(.22,1,.36,1)}
 .hero-barcode-showcase.active{max-height:230px;opacity:1;margin-bottom:20px}
 .hb-inner{display:flex;flex-direction:column;gap:9px;will-change:transform,opacity,filter}
@@ -337,7 +99,6 @@ body.full-revealed .nav-links {
 .hb-btn.zoom-only{background:#152e1c;color:#4ade80;border:1px solid #16a34a55}
 @keyframes pulseMedium{0%,100%{transform:scale(1)}50%{transform:scale(1.035);box-shadow:0 0 12px rgba(12,125,50,.45)}}
 
-/* 6 Marquee Entrance/Exit Effects */
 @keyframes animInFlip3D{0%{opacity:0;transform:rotateX(-75deg) translateY(-20px) scale(.92);filter:blur(4px)}100%{opacity:1;transform:rotateX(0) translateY(0) scale(1);filter:blur(0)}}
 @keyframes animOutFlip3D{0%{opacity:1;transform:rotateX(0) scale(1)}100%{opacity:0;transform:rotateX(75deg) translateY(15px) scale(.92)}}
 @keyframes animInElastic{0%{opacity:0;transform:scale(.65) translateY(25px)}60%{opacity:1;transform:scale(1.04) translateY(-4px)}80%{opacity:1;transform:scale(.98) translateY(2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
@@ -367,7 +128,6 @@ body.full-revealed .nav-links {
 .hero-buttons .primary:hover{background:linear-gradient(135deg,#ffc091 0%,#fdba74 100%);transform:translateY(-2px)}
 .secondary{background:#0e2416;border:1px solid #244a30;color:#fff}.secondary:hover{border-color:#4ade80;color:#4ade80;transform:translateY(-2px)}
 
-/* Hero Carousel & Lightbox */
 .hero-visual{border:1px solid #244d31;border-radius:30px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0f2918 0%,#08160d 100%);box-shadow:0 24px 65px rgba(0,0,0,.6),0 0 0 1px rgba(74,222,128,.08);user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .hero-slider-viewport{width:100%;overflow:hidden;position:relative;min-height:340px;cursor:grab}.hero-slider-viewport.is-dragging{cursor:grabbing}
 .hero-slider-container{display:flex;width:100%;align-items:center;will-change:transform;transition:transform .48s cubic-bezier(.22,1,.36,1)}.hero-slider-container.no-transition{transition:none!important}
@@ -392,8 +152,8 @@ body.full-revealed .nav-links {
 .hero-zoom-toolbar{justify-content:space-between;gap:12px;width:100%;background:#0c1c11;border:1px solid var(--line);border-radius:16px;padding:10px 14px}
 .hero-zoom-counter{font:700 11px "Space Grotesk";color:#4ade80;letter-spacing:.8px}
 .hero-zoom-controls{display:flex;gap:8px;align-items:center}
+.close-btn,.mini-btn{background:transparent;color:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:10px;font-weight:800}
 
-/* Section & Promo Cards */
 .section{padding:43px 0}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:23px}
 .kicker{color:#4ade80;font-size:9px;font-weight:900;letter-spacing:2.4px}
@@ -427,7 +187,6 @@ body.full-revealed .nav-links {
 .dw-zoom-btn{background:#0c7d32;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-size:10.5px;font-weight:900;display:inline-flex;gap:6px;box-shadow:0 6px 18px rgba(12,125,50,.25);transition:background .2s,transform .2s}
 .dw-zoom-btn:hover{background:#096528;transform:scale(1.03)}
 
-/* QR Grid & Modal */
 .qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
 .qr-card{background:#f5f9f6;border:1px solid #d8e6dd;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:border-color .25s,transform .25s,box-shadow .25s}
 .qr-card:hover{border-color:#0c7d32;transform:translateY(-2px);box-shadow:0 10px 24px rgba(12,125,50,.12)}
@@ -442,7 +201,6 @@ body.full-revealed .nav-links {
 .qr-modal-img-wrap{background:#fff;padding:12px;border-radius:16px;margin:14px 0}
 .qr-modal-img-wrap img{width:100%;max-height:70vh;object-fit:contain;display:block}
 
-/* Welcome Popup */
 .welcome-promo-overlay{position:fixed;inset:0;z-index:9800;background:rgba(4,12,6,.82);backdrop-filter:blur(8px);padding:18px;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .38s cubic-bezier(.22,1,.36,1),visibility .38s ease}
 .welcome-promo-overlay.show{opacity:1;visibility:visible;pointer-events:auto}
 .welcome-promo-card{width:100%;max-width:375px;background:#0e2215;border:1px solid #16a34a70;border-radius:26px;padding:20px;position:relative;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.88);transform:translateY(18px) scale(.94);opacity:0;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .38s ease}
@@ -462,7 +220,6 @@ body.full-revealed .nav-links {
 .welcome-promo-overlay.show .wp-promo-bar{animation:promoShrinkBar 3s linear forwards}
 @keyframes promoShrinkBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
-/* Menu Catalog Carousel */
 .menu-toolbar{gap:10px;justify-content:space-between;flex-wrap:wrap;margin:24px 0 18px}
 .category-pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill{background:transparent;color:#c3d6c8;border:1px solid var(--line);border-radius:40px;padding:9px 13px;font-size:10px;font-weight:900;transition:background .2s,border-color .2s,color .2s}
@@ -478,7 +235,6 @@ body.full-revealed .nav-links {
 .poster-zoom-pill{position:absolute;bottom:10px;right:10px;background:rgba(7,18,10,.84);backdrop-filter:blur(6px);color:#4ade80;border:1px solid #16a34a66;padding:5px 9px;border-radius:8px;font-size:8.5px;font-weight:900;letter-spacing:.7px;pointer-events:none}
 .no-poster{padding:44px 16px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.5}
 
-/* Extra Your Way Section */
 .additional-white-section{background:#fff;color:#07120a;border-radius:30px;padding:42px 34px;margin:20px 0;position:relative;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.45);border:1px solid #e2ece5}
 .additional-white-section::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#0c7d32 .75px,transparent .75px);background-size:20px 20px;opacity:.06;pointer-events:none}
 .additional-white-section .section-head{position:relative;z-index:2}
@@ -507,7 +263,6 @@ body.full-revealed .nav-links {
 .add-on.extra-out-left{animation:extraExitLeft 5s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
 .add-on.extra-out-right{animation:extraExitRight 5s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
 
-/* ==================== BARISTA ON DUTY SECTION ==================== */
 .barista-duty-wrap{position:relative;border-radius:30px;padding:34px 28px;background:radial-gradient(120% 90% at 15% 0%,rgba(22,110,60,.36) 0%,rgba(11,36,21,.96) 55%,#08190f 100%);border:1px solid #1d442b;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5)}
 .barista-duty-bg-art{position:absolute;inset:0;pointer-events:none;opacity:.08;overflow:hidden}
 .barista-duty-head{position:relative;z-index:2;margin-bottom:24px}
@@ -518,7 +273,6 @@ body.full-revealed .nav-links {
 .bd-today-badge{font-size:10px;font-weight:800;color:#4ade80;background:#0e2919;border:1px solid #1f5435;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
 .barista-duty-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 
-/* Left & Right Shift Cards */
 .bd-card{border-radius:22px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .bd-card:hover{transform:translateY(-3px)}
 .bd-card.left-shift{background:linear-gradient(165deg,#33291b 0%,#221b12 45%,#15120d 100%);border:1.5px solid #966a3d;box-shadow:0 16px 38px rgba(0,0,0,.48),inset 0 1px 0 rgba(244,193,131,.25)}
@@ -549,7 +303,6 @@ body.full-revealed .nav-links {
 .bd-card.left-shift .bd-cta-btn{background:linear-gradient(180deg,#a66e38 0%,#7d4e24 100%);border:1px solid #d49b63;box-shadow:0 8px 20px rgba(125,78,36,.4)}
 .bd-card.right-shift .bd-cta-btn{background:linear-gradient(180deg,#b87d4b 0%,#8c582d 100%);border:1px solid #dfa978;box-shadow:0 8px 20px rgba(140,88,45,.4)}
 
-/* More On Duty Horizontal Card */
 .bd-more-section{position:relative;z-index:2;margin-top:24px}
 .bd-more-stack{display:grid;gap:12px}
 .bd-more-card{display:grid;grid-template-columns:126px 1fr;gap:16px;align-items:center;background:linear-gradient(145deg,#132b1e 0%,#0c1e14 100%);border:1px solid #2b543c;border-radius:22px;padding:13px;box-shadow:0 14px 34px rgba(0,0,0,.42);transition:border-color .25s,transform .25s}
@@ -563,7 +316,6 @@ body.full-revealed .nav-links {
 .bd-more-btn{margin-top:12px;gap:7px;background:rgba(12,28,18,.85);border:1px solid #3f6e52;color:#f3f8f4;padding:8px 18px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;transition:border-color .2s,background .2s}
 .bd-more-btn:hover{border-color:#4ade80;background:#163824;color:#fff}
 
-/* Video & Footer */
 .video-showcase-card{background:#0e2114;border:1px solid #16a34a55;border-radius:26px;padding:20px;box-shadow:var(--shadow)}
 .video-player-wrap{position:relative;width:100%;aspect-ratio:9/16;max-height:650px;margin:auto;border-radius:18px;overflow:hidden;background:#000;border:1px solid #ffffff15;box-shadow:0 10px 30px #0008}
 .video-player-wrap iframe{width:100%;height:100%;border:0;display:block}
@@ -572,49 +324,8 @@ body.full-revealed .nav-links {
 footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
 .footer-row{justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}.footer-row b{color:#fff}
 
-/* Admin Dashboard */
-.admin-modal{display:none;position:fixed;inset:0;z-index:80;background:#000c;padding:16px;align-items:center;justify-content:center}.admin-modal.show{display:flex}
-.admin-window{width:min(1000px,100%);max-height:94vh;overflow:auto;background:#0c1c11;border:1px solid #285435;border-radius:22px;padding:21px;box-shadow:0 35px 110px #000c}
-.admin-header{justify-content:space-between;gap:15px}.admin-header h2{font:700 23px "Space Grotesk";margin:0}
-.close-btn,.tab-btn,.mini-btn{background:transparent;color:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:10px;font-weight:800}
-.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0}.tab-btn.active{background:#0c7d32;border-color:#0c7d32}
-.admin-content{border-top:1px solid var(--line);padding-top:17px}
-.admin-row{justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}.admin-row h3{font:700 17px "Space Grotesk";margin:0}
-.add-btn{background:#0c7d32;color:#fff;border:0;border-radius:9px;padding:9px 12px;font-size:10px;font-weight:900}.add-btn:hover{background:#096528}
-.admin-list{display:grid;gap:8px}
-.admin-item{justify-content:space-between;gap:12px;background:#132919;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
-.admin-item strong{font-size:11px}.admin-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px;line-height:1.45}
-.admin-actions{display:flex;gap:6px;flex-none}.mini-btn{padding:7px 9px}.mini-btn.danger{background:#492b27;color:#ffb4a8}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:grid;gap:6px}.field.full{grid-column:1/-1}
-.field label{font-size:9px;letter-spacing:.8px;color:#bdd2c3;font-weight:900}
-.field input,.field select,.field textarea{width:100%;background:#07120a;border:1px solid #24452d;color:#fff;border-radius:9px;padding:11px;outline:none;font-size:11px}
-.field textarea{min-height:72px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#22c55e}
-.field input[type=checkbox]{width:auto;accent-color:#16a34a}.field input[type=date]{color-scheme:dark}
-.check{gap:8px;color:#c4d8ca;font-size:11px}
-.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:9px;line-height:1.7}
-.login-card{max-width:360px;margin:34px auto;text-align:center}.login-card input{width:100%;background:#07120a;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
 .toast{position:fixed;z-index:100;bottom:22px;left:50%;transform:translateX(-50%);background:#0c7d32;color:#fff;border:1px solid #4ade8040;border-radius:12px;padding:12px 17px;font-size:11px;font-weight:900;display:none;box-shadow:var(--shadow)}.toast.show{display:block}
-.admin-preview-box{margin-top:6px;background:#07120a;border:1px dashed #285435;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:90px;text-align:center}
-.admin-preview-box.has-img{border-style:solid;border-color:#16a34a66}
-.admin-preview-box img{max-width:100%;max-height:220px;border-radius:10px;object-fit:contain;display:block;background:#040b06}
-.admin-preview-status{font-size:9.5px;color:var(--muted);font-weight:700}.admin-preview-status.ok{color:#4ade80}.admin-preview-status.err{color:#fca5a5}
-.admin-hero-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;width:100%}
-.admin-hero-thumb{background:#0b1a10;border:1px solid #1f3d27;border-radius:11px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.admin-hero-thumb img{width:100%;height:115px;object-fit:contain;border-radius:7px;background:#040b06}.admin-hero-thumb span{font-size:9px;font-weight:800;color:#4ade80}
-.schedule-pill{display:inline-block;padding:2px 7px;border-radius:6px;font-size:8.5px;font-weight:900;letter-spacing:.4px;margin-left:5px}
-.schedule-pill.live{background:#0c7d32;color:#fff}.schedule-pill.upcoming{background:#1e3a2f;color:#4ade80;border:1px solid #16a34a55}.schedule-pill.expired{background:#3f2220;color:#fca5a5}.schedule-pill.off{background:#332619;color:#fbbf24;border:1px solid #d9770655}
 
-/* Weekly Shift Matrix in Admin */
-.shift-matrix-box{background:#07120a;border:1px solid #24452d;border-radius:14px;padding:12px}
-.shift-matrix-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.shift-matrix-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.shift-day-cell{background:#102416;border:1px solid #1f3d27;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px}
-.shift-day-cell label{font-size:9.5px;font-weight:900;color:#4ade80;letter-spacing:.4px}
-.shift-day-cell select{width:100%;background:#07120a;border:1px solid #285435;color:#fff;border-radius:7px;padding:7px 6px;font-size:10px;font-weight:700}
-
-/* VIP Stamp Card Locked Full-Screen */
 .vip-modal-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#040c07;align-items:center;justify-content:center;overflow:hidden;touch-action:none}.vip-modal-overlay.show{display:flex}
 .vip-card-shell{width:100%;max-width:440px;height:100dvh;max-height:100dvh;background:#06140c;color:#f3f8f4;position:relative;display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:520px){
@@ -675,7 +386,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
 .vip-history-list{margin-top:12px;padding-top:10px;border-top:1px dashed #214531;display:grid;gap:8px}
 .vip-history-item{justify-content:space-between;font-size:11.5px;background:#08170f;padding:9px 11px;border-radius:11px;border:1px solid #183525}
 .vip-login-card{background:#0d2116;border:1px solid #1b3b29;border-radius:22px;padding:20px 18px;margin-top:4px}
-.vip-btn-sec{width:100%;background:#122b1d;color:#4ade80;border:1px solid #1f4b32;border-radius:13px;padding:10px 12px;font-weight:800;font-size:11px;justify-content:center;gap:6px}
+.vip-portal-link{display:inline-block;background:none;border:0;color:#8ca696;font-size:11px;font-weight:700;padding:4px 8px;text-decoration:none}.vip-portal-link:hover{color:#4ade80}
 .vip-sync-overlay{display:none;position:absolute;inset:0;z-index:40;background:rgba(6,20,12,.94);backdrop-filter:blur(6px);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}.vip-sync-overlay.show{display:flex}
 .vip-timer-ring{width:84px;height:84px;border-radius:50%;border:3px solid #1b3b29;border-top-color:#18c964;position:relative;animation:spinRing 1.1s linear infinite}
 @keyframes spinRing{to{transform:rotate(360deg)}}
@@ -684,39 +395,11 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
 .white-popup-overlay{display:none;position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);padding:16px;align-items:center;justify-content:center}.white-popup-overlay.show{display:flex}
 .white-popup-box{background:#fff;color:#07120a;width:100%;max-width:340px;border-radius:26px;padding:24px;text-align:center;box-shadow:0 25px 70px #000}
 .wp-icon{width:48px;height:48px;border-radius:50%;background:#e6f4ea;color:#0c7d32;font-size:22px;margin:0 auto 12px}
-.wp-input{width:100%;padding:11px;background:#f3f4f6;border:1px solid #d1d5db;border-radius:12px;text-align:center;font-size:15px;font-weight:800;letter-spacing:3px;margin-top:12px;color:#111;outline:none}
 .wp-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .wp-btn-ok{background:#0c7d32;color:#fff;border:0;border-radius:12px;padding:11px;font-weight:900;font-size:12px}
 .wp-btn-cancel{background:#e5e7eb;color:#374151;border:0;border-radius:12px;padding:11px;font-weight:800;font-size:12px}
 
-/* Barista Member Directory & Pagination Styles */
-.barista-code-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-.barista-code-chip{background:#0d2116;border:1px solid #245439;border-radius:10px;padding:7px 4px;font:800 11.5px monospace;color:#4ade80;letter-spacing:.8px;text-align:center}
-.barista-member-panel{margin-top:18px;padding-top:16px;border-top:1px dashed #214531;text-align:left}
-.barista-member-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.barista-member-head strong{font:700 14px "Space Grotesk",sans-serif;color:#fff}
-.barista-member-count{font-size:10px;font-weight:800;color:#4ade80;background:#122d1e;border:1px solid #245439;padding:3px 9px;border-radius:999px}
-.barista-search-input{width:100%;padding:9px 12px;background:#07140d;border:1px solid #214632;border-radius:11px;color:#fff;font-size:11.5px;outline:none;margin-bottom:10px}
-.barista-search-input:focus{border-color:#22c55e}
-.barista-member-list{display:grid;gap:8px;max-height:360px;overflow-y:auto;padding-right:2px}
-.barista-member-item{background:#08170f;border:1px solid #1a3a28;border-radius:13px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
-.barista-member-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.barista-member-name{font:700 12.5px "Space Grotesk",sans-serif;color:#fff;display:block}
-.barista-member-phone{font-size:10.5px;color:#9cb5a3;font-family:monospace}
-.barista-member-badges{display:flex;flex-wrap:wrap;gap:5px}
-.bm-badge{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:7px;background:#11291c;color:#d6eee0;border:1px solid #244b35}
-.bm-badge.stamp{color:#4ade80;background:#0e2b1b;border-color:#1c5937}
-.bm-badge.redeem{color:#fde68a;background:#2b220d;border-color:#695119}
-.barista-member-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9.5px;color:#8ca696}
-.bm-del-btn{background:#471c19;color:#fca5a5;border:1px solid #7f2d27;border-radius:8px;padding:5px 9px;font-size:9.5px;font-weight:800;transition:background .18s,color .18s}
-.bm-del-btn:hover{background:#991b1b;color:#fff}
-.barista-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #183525}
-.bm-page-btn{background:#122b1d;color:#4ade80;border:1px solid #245439;border-radius:9px;padding:6px 11px;font-size:10.5px;font-weight:800;transition:background .18s,opacity .18s}
-.bm-page-btn:hover:not(:disabled){background:#0c7d32;color:#fff}
-.bm-page-btn:disabled{opacity:.38;cursor:not-allowed}
-.bm-page-info{font-size:10.5px;font-weight:700;color:#b7cebe;text-align:center}
-
-@media(max-width:820px){.nav-links{display:none}.hero{grid-template-columns:1fr;padding-top:42px}.promo-layout{grid-template-columns:1fr}.shift-matrix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.nav-links{display:none}.hero{grid-template-columns:1fr;padding-top:42px}.promo-layout{grid-template-columns:1fr}}
 @media(max-width:570px){
   .container{width:calc(100% - 26px)}.nav{height:65px}.brand strong{font-size:12px}.brand-icon{width:38px;height:38px}.admin-icon-btn{width:37px;height:37px}.vip-nav-btn{padding:10px 13px;font-size:10.5px}
   .focus-scan-stage{padding:18px 0 32px;min-height:calc(100dvh - 69px)}.focus-scan-card{padding:20px 16px;border-radius:24px}.focus-scan-title{font-size:20px}.focus-qr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.focus-qr-img-box{max-width:110px}
@@ -724,8 +407,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
   .category-card{flex:0 0 70%;max-width:70%}.category-poster img{max-height:380px}.additional-white-section{padding:28px 18px;border-radius:24px}.additional-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .barista-duty-wrap{padding:24px 16px;border-radius:26px}.barista-duty-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bd-card{padding:10px;border-radius:20px}.bd-shift-pill{font-size:8.5px;padding:5px 6px;letter-spacing:0}.bd-name-line strong{font-size:14.5px}.bd-name-line span,.bd-specialty{font-size:10.5px}.bd-cta-btn{font-size:10px;padding:10px 8px;gap:5px}
   .bd-more-card{grid-template-columns:108px 1fr;gap:13px;padding:11px}.bd-more-name{font-size:16.5px}
-  .form-grid{grid-template-columns:1fr}.footer-row{line-height:2}.field.full{grid-column:auto}.admin-window{padding:15px}.admin-item{align-items:flex-start}
-  .admin-actions{flex-wrap:wrap}.video-showcase-card{padding:14px}.hero-nav-arrow{width:32px;height:32px;font-size:13px;opacity:.85}.promo-feature,.promo-side,.daily-wallet-card{padding:19px;border-radius:22px}.promo-feature h3{font-size:24px}
+  .footer-row{line-height:2}.video-showcase-card{padding:14px}.hero-nav-arrow{width:32px;height:32px;font-size:13px;opacity:.85}.promo-feature,.promo-side,.daily-wallet-card{padding:19px;border-radius:22px}.promo-feature h3{font-size:24px}
 }
 </style>
 </head>
@@ -736,14 +418,13 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
 <nav class="nav-links"><a href="#promo">PROMO</a><a href="#menu">OUR MENU</a><a href="#barista">CONTACT</a><a href="#videoPromo">VIDEO</a></nav>
 <div class="nav-tools">
   <button type="button" class="vip-nav-btn" onclick="openVipModal()">⭐ VIP STAMP</button>
-  <button type="button" class="admin-icon-btn" onclick="openAdmin()" aria-label="Pengaturan Admin" title="Pengaturan Admin">
+  <a class="admin-icon-btn" href="admin-barista.html" aria-label="Portal Barista & Admin" title="Portal Barista & Admin">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-  </button>
+  </a>
 </div>
 </div></header>
 
 <main>
-<!-- ==================== MODE FOKUS: SCAN BARCODE & TOMBOL LIHAT SEMUA ==================== -->
 <section class="container focus-scan-stage" id="focusScanStage">
   <div class="focus-scan-card">
     <div class="focus-card-head">
@@ -766,7 +447,6 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
   </div>
 </section>
 
-<!-- ==================== HALAMAN WEB SEUTUHNYA (MUNCUL SAAT KLIK LIHAT SEMUA) ==================== -->
 <section class="container hero full-site-block" style="--reveal-order:0">
 <div style="min-width:0">
   <div class="hero-barcode-showcase" id="heroBarcodeShowcase">
@@ -817,7 +497,6 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
   <div class="additional-grid" id="additionalView"></div>
 </section>
 
-<!-- BARISTA ON DUTY SECTION -->
 <section class="container section full-site-block" id="barista" style="--reveal-order:4">
   <div class="barista-duty-wrap">
     <svg class="barista-duty-bg-art" viewBox="0 0 400 520" fill="none" preserveAspectRatio="xMidYMid slice">
@@ -831,13 +510,11 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
       <ellipse cx="362" cy="470" rx="20" ry="13" transform="rotate(24 362 470)" stroke="#86efac" stroke-width="2"/>
       <path d="M348 464C358 469 366 473 376 477" stroke="#86efac" stroke-width="1.6"/>
     </svg>
-
     <div class="barista-duty-head">
       <div class="kicker">LET'S TALK COFFEE</div>
       <h2>Meet Our Baristas Today</h2>
       <p>Curious about our menu, orders, or promotions? Chat with our on-duty baristas. They're ready to help!</p>
     </div>
-
     <div id="contactView"></div>
   </div>
 </section>
@@ -847,7 +524,6 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
 
 <footer class="full-site-block" style="--reveal-order:6"><div class="container footer-row"><div><b>POINT COFFEE DIPONEGORO 2</b><br>Good coffee, good company.</div><div>© <span id="year"></span> Point Coffee Diponegoro 2 · Made with ☕ and good energy.</div></div></footer>
 
-<!-- MODAL ZOOM GAMBAR HERO -->
 <div class="hero-zoom-modal" id="heroZoomModal" onclick="if(event.target===this)closeHeroZoom()">
   <div class="hero-zoom-box">
     <div class="hero-zoom-img-frame"><img id="heroZoomImg" src="" alt="Freshly Made Promo Zoom"></div>
@@ -862,7 +538,6 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
   </div>
 </div>
 
-<!-- POPUP HALUS AWAL BUKA / REFRESH -->
 <div class="welcome-promo-overlay" id="welcomePromoModal" onclick="if(event.target===this)closeWelcomePromo()">
   <div class="welcome-promo-card">
     <button type="button" class="wp-promo-close" onclick="closeWelcomePromo()" aria-label="Tutup Promo">✕</button>
@@ -871,7 +546,6 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
   </div>
 </div>
 
-<!-- HALAMAN PENUH VIP STAMP CARD -->
 <div class="vip-modal-overlay" id="vipModal">
   <div class="vip-card-shell">
     <div class="vip-sync-overlay" id="vipSyncOverlay">
@@ -902,7 +576,6 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
         </div>
       </div>
 
-      <!-- 1. LOGIN / REGISTER VIP -->
       <div id="vipLoginSec">
         <div class="vip-member-card" style="margin-bottom:14px">
           <div class="vip-gold-title">VIP MEMBER</div>
@@ -927,12 +600,11 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
 
           <button type="button" id="vipLoginBtn" class="vip-btn-scan" onclick="handleVipAuth()" style="margin-top:14px">MASUK / CEK KARTU VIP ↗</button>
           <div style="border-top:1px solid #1b3b29;margin-top:16px;padding-top:12px;text-align:center">
-            <button type="button" id="baristaPortalBtn" onclick="openBaristaPinPopup()" style="background:none;border:0;color:#8ca696;font-size:11px;font-weight:700;padding:4px 8px">Barista Point Coffee</button>
+            <a class="vip-portal-link" href="admin-barista.html">Barista & Admin Portal ↗</a>
           </div>
         </div>
       </div>
 
-      <!-- 2. DASHBOARD MEMBER VIP -->
       <div id="vipDashSec" style="display:none">
         <div class="vip-member-carousel" id="vipMemberCarousel" onscroll="handleVipCardScroll()">
           <div class="vip-member-card">
@@ -1023,55 +695,15 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
         <p style="font-size:10px;color:#789684;text-align:center;margin:14px 0 6px">*1x transaksi min. Rp 20.000 = 1 stamp (tidak berlaku kelipatan).</p>
         <button type="button" onclick="logoutVip()" style="width:100%;background:none;border:0;color:#9cb5a3;font-size:11px;margin-top:4px;text-decoration:underline;padding:4px">Keluar / Ganti Nomor HP</button>
       </div>
-
-      <!-- 3. AREA BARISTA -->
-      <div id="vipBaristaSec" style="display:none;text-align:center">
-        <div style="background:#0d2116;border:1px solid #1b3b29;border-radius:22px;padding:18px">
-          <div style="background:#0c7d322b;border:1px solid #16a34a55;border-radius:14px;padding:11px;margin-bottom:14px">
-            <div style="font-weight:900;font-size:13px;color:#4ade80">QR Code Resmi Barista</div>
-            <div style="font-size:11px;color:#9cb5a3;margin-top:3px">Scan QR di bawah menggunakan HP customer untuk menambah stamp.</div>
-          </div>
-          <div style="background:#fff;padding:14px;border-radius:18px;display:inline-block;margin:auto"><div id="vipBaristaQrCanvas"></div></div>
-          <div style="background:#07140d;border:1px solid #1b3b29;border-radius:14px;padding:12px;margin-top:14px">
-            <div style="font-size:9.5px;color:#9cb5a3;letter-spacing:1px">3 KODE UNIK ALTERNATIF BARISTA:</div>
-            <div class="barista-code-chips">
-              <div class="barista-code-chip">2015703939</div>
-              <div class="barista-code-chip">2015154703</div>
-              <div class="barista-code-chip">2015574701</div>
-            </div>
-          </div>
-
-          <!-- DATA MEMBER VIP & KELOLA STATUS -->
-          <div class="barista-member-panel">
-            <div class="barista-member-head">
-              <strong>Daftar Member VIP</strong>
-              <span class="barista-member-count" id="baristaMemberCountBadge">0 Member</span>
-            </div>
-            <input type="text" id="baristaMemberSearch" class="barista-search-input" placeholder="Cari nama atau nomor WhatsApp member..." oninput="onBaristaMemberSearchInput()">
-            <div class="barista-member-list" id="baristaMemberList">
-              <div class="no-poster" style="padding:18px 10px">Memuat data member VIP...</div>
-            </div>
-            <div class="barista-pagination" id="baristaMemberPagination" style="display:none">
-              <button type="button" class="bm-page-btn" id="bmPrevPageBtn" onclick="changeBaristaMemberPage(-1)">← Prev</button>
-              <span class="bm-page-info" id="bmPageInfo">Hal 1 / 1</span>
-              <button type="button" class="bm-page-btn" id="bmNextPageBtn" onclick="changeBaristaMemberPage(1)">Next →</button>
-            </div>
-          </div>
-
-          <button type="button" class="vip-btn-sec" onclick="backFromBaristaQr()" style="margin-top:14px">← Kembali ke Halaman Member</button>
-        </div>
-      </div>
     </div>
   </div>
 </div>
 
-<!-- CUSTOM WHITE POPUP -->
 <div class="white-popup-overlay" id="whitePopup" onclick="if(event.target===this&&!$('wpCancelBtn').style.display.includes('none'))closeWhitePopup(false)">
   <div class="white-popup-box">
     <div class="wp-icon" id="wpIcon">✨</div>
     <h3 id="wpTitle" style="font:800 17px 'Space Grotesk';margin:0 0 6px">Informasi</h3>
     <p id="wpMsg" style="font-size:12px;color:#4b5563;line-height:1.55;margin:0;white-space:pre-line"></p>
-    <input type="password" id="wpInput" class="wp-input" placeholder="••••" style="display:none" onkeydown="if(event.key==='Enter'){event.preventDefault();closeWhitePopup(true);}">
     <div class="wp-actions" id="wpActions">
       <button type="button" class="wp-btn-cancel" id="wpCancelBtn" onclick="closeWhitePopup(false)">Batal</button>
       <button type="button" class="wp-btn-ok" id="wpOkBtn" onclick="closeWhitePopup(true)">OK</button>
@@ -1079,7 +711,6 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
   </div>
 </div>
 
-<!-- MODAL QR & POSTER ZOOM -->
 <div class="qr-modal" id="qrZoomModal" onclick="if(event.target===this)closeQrZoom()">
   <div class="qr-modal-box">
     <div class="kicker" id="qrZoomKicker">SCAN BARCODE</div>
@@ -1093,36 +724,16 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
   </div>
 </div>
 
-<!-- ADMIN CONTROL ROOM -->
-<div class="admin-modal" id="adminModal"><div class="admin-window">
-<div class="admin-header"><h2>✳ Dashboard</h2><button type="button" class="close-btn" onclick="closeAdmin()">✕ CLOSE</button></div>
-<div id="loginView" class="login-card"><div class="kicker">RESTRICTED ACCESS</div><h3>Welcome, Barista.</h3><p class="hint">Masukkan PIN untuk membuka dashboard pengelolaan website.</p><input id="adminPin" type="password" placeholder="PIN admin" onkeydown="if(event.key==='Enter'){event.preventDefault();loginAdmin();}"><button type="button" class="add-btn" style="width:100%;padding:13px" onclick="loginAdmin()">UNLOCK DASHBOARD ↗</button><p class="hint">PIN default awal adalah 123456 (Dapat diubah di Pengaturan).</p></div>
-<div id="dashboard" style="display:none">
-  <div class="admin-tabs">
-    <button type="button" class="tab-btn active" data-tab="hero" onclick="switchTab('hero')">Hero Freshly Made</button>
-    <button type="button" class="tab-btn" data-tab="promos" onclick="switchTab('promos')">Promo Hari Ini</button>
-    <button type="button" class="tab-btn" data-tab="barcodes" onclick="switchTab('barcodes')">Barcode & QR</button>
-    <button type="button" class="tab-btn" data-tab="categories" onclick="switchTab('categories')">Poster Kategori</button>
-    <button type="button" class="tab-btn" data-tab="contacts" onclick="switchTab('contacts')">Kontak & Jadwal Barista</button>
-    <button type="button" class="tab-btn" data-tab="extras" onclick="switchTab('extras')">Additional</button>
-    <button type="button" class="tab-btn" data-tab="video" onclick="switchTab('video')">Video Promo</button>
-    <button type="button" class="tab-btn" data-tab="settings" onclick="switchTab('settings')">Pengaturan</button>
-  </div>
-  <div class="admin-content" id="adminContent"></div>
-</div>
-</div></div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import {
   getFirestore,
-  collection,
   doc,
   getDoc,
   setDoc,
   updateDoc,
-  deleteDoc,
   onSnapshot,
   runTransaction,
   serverTimestamp,
@@ -1142,7 +753,6 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const STORE_DOC_REF = doc(db, "storeConfig", "diponegoro2");
-const VIP_COLLECTION_REF = collection(db, "vipMembers");
 const getVipMemberRef = (phone) => doc(db, "vipMembers", phone);
 
 const STORE = 'pointcoffee_diponegoro2_v1';
@@ -1151,13 +761,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const asset = p => p ? (p.startsWith('data:') || p.startsWith('http') ? p : 'assets/' + p) : '';
 const clone = x => JSON.parse(JSON.stringify(x));
 
-let adminPinSession = '', activeFilter = 'All', isFullSiteUnlocked = false;
+let activeFilter = 'All', isFullSiteUnlocked = false;
 let heroIdleTimeout = null, heroAutoInterval = null, currentHeroSlideIndex = 0, heroImagesList = [], heroZoomIndex = 0, heroGestureBound = false;
 let welcomePromoTimer = null, welcomePromoDismissed = false, extraAnimTimers = [];
-let unsubscribeStore = null, unsubscribeVipMember = null, unsubscribeAllVipMembers = null;
-let allVipMembersCache = [];
-let baristaMemberCurrentPage = 1;
-const BARISTA_MEMBERS_PER_PAGE = 20;
+let unsubscribeStore = null, unsubscribeVipMember = null;
 
 const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const DAY_LABELS = { mon: 'Senin', tue: 'Selasa', wed: 'Rabu', thu: 'Kamis', fri: 'Jumat', sat: 'Sabtu', sun: 'Minggu' };
@@ -1174,21 +781,9 @@ const defaultSpecialPopup = { enabled: true, title: 'Item Khusus Promo — Palm 
 const defaultDailyWalletPromo = { enabled: true, title: 'Promo Setiap Hari di Point Coffee', tag: 'PROMO PEMBAYARAN HARIAN & E-WALLET', subtitle: "Nikmati cashback, diskon langsung, hingga Free Upsize menggunakan Allo Bank, Bina Digital, Livin' by Mandiri, Mandiri e-money, Kredivo, DANA, Indodana, & Bale by BTN (Klik gambar untuk memperbesar).", image: '' };
 
 const defaultContactsList = [
-  {
-    id: 'c1', name: 'Fauzan', role: 'Barista', shift: 'Pagi • Active', slot: 'left', specialty: 'Latte Art', platform: 'whatsapp', phone: '628123456789', label: 'Hubungi via WhatsApp',
-    weeklySchedule: { mon: 'Pagi', tue: 'Pagi', wed: 'Sore', thu: 'Pagi', fri: 'Libur', sat: 'Pagi', sun: 'Sore' },
-    dateOverrides: {}
-  },
-  {
-    id: 'c2', name: 'Mazda', role: 'Barista', shift: 'Sore • Online', slot: 'right', specialty: 'Manual Brew', platform: 'telegram', phone: '628123456789', label: 'Chat via Telegram',
-    weeklySchedule: { mon: 'Sore', tue: 'Libur', wed: 'Pagi', thu: 'Sore', fri: 'Sore', sat: 'Libur', sun: 'Pagi' },
-    dateOverrides: {}
-  },
-  {
-    id: 'c3', name: 'Erly', role: 'Barista', shift: 'Sore • Online', slot: 'more', specialty: 'Espresso & Frappe', platform: 'whatsapp', phone: '628123456789', label: 'Chat via',
-    weeklySchedule: { mon: 'Libur', tue: 'Sore', wed: 'Sore', thu: 'Libur', fri: 'Pagi', sat: 'Sore', sun: 'Libur' },
-    dateOverrides: {}
-  }
+  { id: 'c1', name: 'Fauzan', role: 'Barista', shift: 'Pagi • Active', slot: 'left', specialty: 'Latte Art', platform: 'whatsapp', phone: '628123456789', label: 'Hubungi via WhatsApp', weeklySchedule: { mon: 'Pagi', tue: 'Pagi', wed: 'Sore', thu: 'Pagi', fri: 'Libur', sat: 'Pagi', sun: 'Sore' }, dateOverrides: {} },
+  { id: 'c2', name: 'Mazda', role: 'Barista', shift: 'Sore • Online', slot: 'right', specialty: 'Manual Brew', platform: 'telegram', phone: '628123456789', label: 'Chat via Telegram', weeklySchedule: { mon: 'Sore', tue: 'Libur', wed: 'Pagi', thu: 'Sore', fri: 'Sore', sat: 'Libur', sun: 'Pagi' }, dateOverrides: {} },
+  { id: 'c3', name: 'Erly', role: 'Barista', shift: 'Sore • Online', slot: 'more', specialty: 'Espresso & Frappe', platform: 'whatsapp', phone: '628123456789', label: 'Chat via', weeklySchedule: { mon: 'Libur', tue: 'Sore', wed: 'Sore', thu: 'Libur', fri: 'Pagi', sat: 'Sore', sun: 'Libur' }, dateOverrides: {} }
 ];
 
 const defaultExtrasList = [
@@ -1220,57 +815,36 @@ const starter = {
   contacts: clone(defaultContactsList),
   extras: clone(defaultExtrasList),
   promoVideo: { active: true, title: 'Freshly Brewed Every Day — Point Coffee Diponegoro 2', subtitle: 'Tekan tombol play untuk menyaksikan kesegaran racikan minuman kami!', url: 'https://drive.google.com/file/d/1kY3KPR6Wsgh9eZrwRWJSMYEWAibw9Zfr/view?usp=drivesdk', ctaText: 'Klaim Voucher TikTok ↗', ctaUrl: 'https://vt.tiktok.com/ZS9fUVAdewXEn-8OUCG/?poisharing=Point-Coffee---Indomaret-Diponegoro-2-%28TLQG%29' },
-  settings: { tiktok: 'https://vt.tiktok.com/ZS9fUVAdewXEn-8OUCG/?poisharing=Point-Coffee---Indomaret-Diponegoro-2-%28TLQG%29', shopee: 'https://shopee.co.id/', maps: 'https://maps.google.com/', pin: '123456' }
+  settings: { tiktok: 'https://vt.tiktok.com/ZS9fUVAdewXEn-8OUCG/?poisharing=Point-Coffee---Indomaret-Diponegoro-2-%28TLQG%29', shopee: 'https://shopee.co.id/', maps: 'https://maps.google.com/' }
 };
 
 function normalizeShiftMode(val, fallback = 'Pagi') {
   const s = String(val || '').trim().toLowerCase();
   if (s.includes('libur') || s === 'off') return 'Libur';
-  if (s.includes('sore') || s.includes('right')) return 'Sore';
-  if (s.includes('pagi') || s.includes('left')) return 'Pagi';
+  if (s.includes('sore') || s === 'right') return 'Sore';
+  if (s.includes('pagi') || s === 'left') return 'Pagi';
   return fallback;
 }
-
 function normalizeWeeklySchedule(sched, idx = 0) {
   const base = {};
   DAY_KEYS.forEach((k, dIdx) => {
     const raw = sched && sched[k];
-    if (raw) {
-      base[k] = normalizeShiftMode(raw, 'Pagi');
-    } else {
-      const cycle = idx === 0 ? ['Pagi','Pagi','Sore','Pagi','Libur','Pagi','Sore']
-                  : idx === 1 ? ['Sore','Libur','Pagi','Sore','Sore','Libur','Pagi']
-                  : ['Libur','Sore','Sore','Libur','Pagi','Sore','Libur'];
+    if (raw) base[k] = normalizeShiftMode(raw, 'Pagi');
+    else {
+      const cycle = idx === 0 ? ['Pagi','Pagi','Sore','Pagi','Libur','Pagi','Sore'] : idx === 1 ? ['Sore','Libur','Pagi','Sore','Sore','Libur','Pagi'] : ['Libur','Sore','Sore','Libur','Pagi','Sore','Libur'];
       base[k] = cycle[dIdx];
     }
   });
   return base;
 }
-
 function normalizeExtrasList(rawExtras) {
   const list = Array.isArray(rawExtras) && rawExtras.length ? rawExtras : clone(defaultExtrasList);
-  return list.map(x => {
-    if (Array.isArray(x)) {
-      return { name: String(x[0] || ''), price: String(x[1] || ''), desc: String(x[2] || '') };
-    }
-    return {
-      name: String(x?.name || ''),
-      price: String(x?.price || ''),
-      desc: String(x?.desc || '')
-    };
-  }).filter(x => x.name);
+  return list.map(x => Array.isArray(x) ? { name: String(x[0] || ''), price: String(x[1] || ''), desc: String(x[2] || '') } : { name: String(x?.name || ''), price: String(x?.price || ''), desc: String(x?.desc || '') }).filter(x => x.name);
 }
-
-function sanitizeFirestorePayload(obj) {
-  const clean = JSON.parse(JSON.stringify(obj));
-  delete clean.updatedAt;
-  clean.extras = normalizeExtrasList(clean.extras);
-  return clean;
-}
-
 function normalizeDataDefaults(d) {
   const safe = d && typeof d === 'object' ? clone(d) : clone(starter);
   delete safe.updatedAt;
+  if (safe.settings) delete safe.settings.pin;
   safe.categories = (safe.categories || clone(categoriesList)).filter(c => c && c.id !== 'cat1' && String(c.name || '').trim().toLowerCase() !== 'signature');
   safe.heroImages = Array.isArray(safe.heroImages) ? safe.heroImages : [];
   safe.barcodes = Array.isArray(safe.barcodes) ? safe.barcodes : clone(starter.barcodes);
@@ -1291,67 +865,15 @@ function normalizeDataDefaults(d) {
   }));
   return safe;
 }
-
 function loadData() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE));
     if (d && (d.categories || d.heroImages)) return normalizeDataDefaults(d);
-    const backup = clone(starter);
-    if (d && d.menus) ['settings', 'promos', 'contacts', 'extras'].forEach(k => { if (d[k]) backup[k] = d[k]; });
-    return normalizeDataDefaults(backup);
+    return clone(starter);
   } catch (e) { return clone(starter); }
 }
 
 let data = loadData();
-
-function notify(msg) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2600);
-}
-
-async function persist(message = 'Perubahan berhasil disimpan!') {
-  try {
-    data = normalizeDataDefaults(data);
-    const firestoreReadyData = sanitizeFirestorePayload(data);
-    localStorage.setItem(STORE, JSON.stringify(firestoreReadyData));
-    renderAll();
-    if (adminPinSession) {
-      await setDoc(STORE_DOC_REF, {
-        ...firestoreReadyData,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-      notify('Berhasil! Tersimpan real-time ke Firebase Firestore.');
-    } else {
-      notify(message + ' (lokal - login admin untuk sinkronisasi cloud)');
-    }
-  } catch (e) {
-    console.error('Firestore persist error:', e);
-    notify('Gagal menyimpan ke Firebase: ' + e.message);
-  }
-}
-
-async function syncCloudNow(silent = false) {
-  try {
-    const snap = await getDoc(STORE_DOC_REF);
-    if (snap.exists()) {
-      const cloud = snap.data();
-      const sameHero = JSON.stringify(data.heroImages || []) === JSON.stringify(cloud.heroImages || []);
-      data = normalizeDataDefaults(cloud);
-      try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
-      renderAll(sameHero);
-      if ($('welcomePromoModal').classList.contains('show')) renderWelcomePromoContent();
-      if (!silent) notify('Data terbaru berhasil dimuat dari Firebase Firestore.');
-    } else {
-      const initialPayload = sanitizeFirestorePayload(normalizeDataDefaults(data));
-      await setDoc(STORE_DOC_REF, { ...initialPayload, updatedAt: serverTimestamp() });
-      if (!silent) notify('Database cloud berhasil diinisialisasi ke Firebase Firestore.');
-    }
-  } catch (e) {
-    if (!silent) notify('Gagal mengambil data dari Firebase: ' + e.message);
-  }
-}
 
 function startRealtimeStoreListener() {
   if (unsubscribeStore) unsubscribeStore();
@@ -1363,47 +885,32 @@ function startRealtimeStoreListener() {
       try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
       renderAll(sameHero);
       if ($('welcomePromoModal').classList.contains('show')) renderWelcomePromoContent();
-    } else {
-      const initialPayload = sanitizeFirestorePayload(normalizeDataDefaults(data));
-      setDoc(STORE_DOC_REF, { ...initialPayload, updatedAt: serverTimestamp() }).catch(console.error);
     }
-  }, (error) => {
-    console.error("Firestore listener error:", error);
-  });
+  }, (err) => console.error("Firestore listener error:", err));
 }
 
-/* ==================== PENJADWALAN TANGGAL & BARISTA HARIAN ==================== */
 const getTodayYMD = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`; };
 const getDayKeyFromYMD = ymd => {
   const parts = String(ymd || '').split('-');
   const dt = parts.length === 3 ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) : new Date();
-  const map = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-  return map[dt.getDay()];
+  return ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][dt.getDay()];
 };
 function formatIndoDate(ymd) {
   if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd || '';
   const [y, m, d] = ymd.split('-');
   return `${Number(d)} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][Number(m)-1]} ${y}`;
 }
-function formatFullTodayLabel(ymd = getTodayYMD()) {
-  const dayKey = getDayKeyFromYMD(ymd);
-  return `${DAY_LABELS[dayKey]}, ${formatIndoDate(ymd)}`;
-}
+function formatFullTodayLabel(ymd = getTodayYMD()) { return `${DAY_LABELS[getDayKeyFromYMD(ymd)]}, ${formatIndoDate(ymd)}`; }
 function getBaristaScheduleForDate(c, ymd = getTodayYMD()) {
-  if (c.dateOverrides && c.dateOverrides[ymd]) {
-    return { mode: normalizeShiftMode(c.dateOverrides[ymd], 'Pagi'), source: 'override' };
-  }
-  const dayKey = getDayKeyFromYMD(ymd);
+  if (c.dateOverrides && c.dateOverrides[ymd]) return { mode: normalizeShiftMode(c.dateOverrides[ymd], 'Pagi'), source: 'override' };
   const sched = normalizeWeeklySchedule(c.weeklySchedule);
-  return { mode: normalizeShiftMode(sched[dayKey], 'Pagi'), source: 'weekly' };
+  return { mode: normalizeShiftMode(sched[getDayKeyFromYMD(ymd)], 'Pagi'), source: 'weekly' };
 }
 function getBaristaShiftBadgeText(c, mode) {
   const raw = String(c.shift || '').trim();
   const statusPart = raw.includes('•') ? raw.split('•').slice(1).join('•').trim() : 'Active';
-  if (mode === 'Libur') return `Libur Hari Ini`;
-  return `${mode} • ${statusPart || 'Active'}`;
+  return mode === 'Libur' ? 'Libur Hari Ini' : `${mode} • ${statusPart || 'Active'}`;
 }
-
 function getPromoScheduleStatus(p, today = getTodayYMD()) {
   if (!p.startDate && !p.endDate) return 'unscheduled';
   const start = p.startDate || '0000-01-01', end = p.endDate || '9999-12-31';
@@ -1418,105 +925,50 @@ function getEffectiveTodayPromo() {
 }
 
 function renderWelcomePromoContent() {
-  const body = $('welcomePromoBody');
-  if (!body) return;
+  const body = $('welcomePromoBody'); if (!body) return;
   const p = getEffectiveTodayPromo(), sp = data.specialPopup || defaultSpecialPopup;
   const item = p ? { tag: p.tag || 'PROMO HARI INI', title: p.title || 'Promo Hari Ini', description: p.description || '', price: p.price || '', image: p.image || '' }
                  : { tag: sp.tag || 'ITEM KHUSUS PROMO', title: sp.title || 'Item Khusus Promo', description: sp.description || '', price: sp.price || '', image: sp.image || '' };
   const imgSrc = asset(item.image);
-  body.innerHTML = `
-    <span class="wp-promo-tag">${esc(item.tag)}</span>
-    ${imgSrc ? `<div class="wp-promo-img-box"><img src="${esc(imgSrc)}" alt="${esc(item.title)}" onerror="this.parentElement.style.display='none'"></div>` : ''}
-    <div class="wp-promo-title">${esc(item.title)}</div>
-    ${item.description ? `<p class="wp-promo-desc">${esc(item.description)}</p>` : ''}
-    ${item.price ? `<div class="wp-promo-price">${esc(item.price)}</div>` : ''}
-    <div class="wp-promo-foot"><span class="wp-promo-timer-text">Otomatis tertutup dalam 3 detik</span><a class="wp-promo-cta" href="#promo" onclick="openPromoFromPopup(event)">Lihat Detail ↓</a></div>
-  `;
+  body.innerHTML = `<span class="wp-promo-tag">${esc(item.tag)}</span>${imgSrc ? `<div class="wp-promo-img-box"><img src="${esc(imgSrc)}" alt="${esc(item.title)}" onerror="this.parentElement.style.display='none'"></div>` : ''}<div class="wp-promo-title">${esc(item.title)}</div>${item.description ? `<p class="wp-promo-desc">${esc(item.description)}</p>` : ''}${item.price ? `<div class="wp-promo-price">${esc(item.price)}</div>` : ''}<div class="wp-promo-foot"><span class="wp-promo-timer-text">Otomatis tertutup dalam 3 detik</span><a class="wp-promo-cta" href="#promo" onclick="openPromoFromPopup(event)">Lihat Detail ↓</a></div>`;
 }
-
 function showWelcomePromo(force = false) {
   const sp = data.specialPopup || defaultSpecialPopup;
   if (!force && (sp.enabled === false || welcomePromoDismissed)) return;
-  const modal = $('welcomePromoModal'), bar = $('welcomePromoBar');
-  if (!modal) return;
+  const modal = $('welcomePromoModal'), bar = $('welcomePromoBar'); if (!modal) return;
   renderWelcomePromoContent();
   clearTimeout(welcomePromoTimer);
   if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
   requestAnimationFrame(() => modal.classList.add('show'));
   welcomePromoTimer = setTimeout(closeWelcomePromo, 3000);
 }
+function closeWelcomePromo() { welcomePromoDismissed = true; clearTimeout(welcomePromoTimer); $('welcomePromoModal')?.classList.remove('show'); }
+function openPromoFromPopup(e) { if (e) e.preventDefault(); closeWelcomePromo(); revealFullWebsite('#promo'); }
 
-function closeWelcomePromo() {
-  welcomePromoDismissed = true;
-  clearTimeout(welcomePromoTimer);
-  $('welcomePromoModal')?.classList.remove('show');
-}
-
-function openPromoFromPopup(e) {
-  if (e) e.preventDefault();
-  closeWelcomePromo();
-  revealFullWebsite('#promo');
-}
-
-/* ==================== REVEAL FULL WEBSITE TRANSITION ==================== */
 function revealFullWebsite(targetSelector = null) {
-  if (isFullSiteUnlocked) {
-    if (targetSelector) document.querySelector(targetSelector)?.scrollIntoView({ behavior: 'smooth' });
-    return;
-  }
+  if (isFullSiteUnlocked) { if (targetSelector) document.querySelector(targetSelector)?.scrollIntoView({ behavior: 'smooth' }); return; }
   isFullSiteUnlocked = true;
-
-  const focusStage = $('focusScanStage');
-  if (focusStage) {
-    focusStage.classList.add('leaving');
-  }
-
+  $('focusScanStage')?.classList.add('leaving');
   setTimeout(() => {
     document.body.classList.remove('focus-mode');
     document.body.classList.add('full-revealed');
-    if (focusStage) focusStage.classList.remove('leaving');
+    $('focusScanStage')?.classList.remove('leaving');
     renderAll(false);
     initBarcodeShowcaseAnimation();
-
     requestAnimationFrame(() => {
-      if (targetSelector) {
-        document.querySelector(targetSelector)?.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      if (targetSelector) document.querySelector(targetSelector)?.scrollIntoView({ behavior: 'smooth' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }, 240);
 }
 
-/* ==================== RENDER SECTIONS ==================== */
 function renderFocusBarcodes() {
-  const grid = $('focusBarcodeGrid');
-  if (!grid) return;
+  const grid = $('focusBarcodeGrid'); if (!grid) return;
   const active = (data.barcodes || []).filter(b => b.active !== false);
-  if (!active.length) {
-    grid.innerHTML = `<div class="qr-empty" style="background:#122b1b;border-color:#245236;color:#9cb5a3">Belum ada barcode aktif.<br>Silakan tambahkan melalui <b>Admin Panel → Barcode & QR</b>.</div>`;
-    return;
-  }
+  if (!active.length) { grid.innerHTML = `<div class="qr-empty" style="background:#122b1b;border-color:#245236;color:#9cb5a3">Belum ada barcode aktif saat ini.</div>`; return; }
   grid.innerHTML = active.map(b => {
     const imgSrc = asset(b.image);
-    return `
-      <div class="focus-qr-item">
-        ${imgSrc
-          ? `<div class="focus-qr-img-box" onclick="openZoom('qr','${esc(b.id)}')" title="Klik untuk memperbesar QR">
-               <img src="${esc(imgSrc)}" alt="${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\\'hb-qr-placeholder\\'>QR<br>CODE</span>'">
-               <span class="qr-zoom-badge">ZOOM ⤢</span>
-             </div>`
-          : `<div class="focus-qr-img-box" style="background:#0c1f14;border:1px dashed #285e3d;cursor:default">
-               <span class="hb-qr-placeholder" style="color:#4ade80">QR<br>BELUM ADA</span>
-             </div>`
-        }
-        <div class="focus-qr-name">${esc(b.title)}</div>
-        ${b.subtitle ? `<div class="focus-qr-desc">${esc(b.subtitle)}</div>` : ''}
-        ${b.url
-          ? `<a class="focus-qr-btn" href="${esc(b.url)}" target="_blank" rel="noopener">Buka Link ↗</a>`
-          : (imgSrc ? `<button type="button" class="focus-qr-btn alt" onclick="openZoom('qr','${esc(b.id)}')">Perbesar QR ⤢</button>` : '')
-        }
-      </div>`;
+    return `<div class="focus-qr-item">${imgSrc ? `<div class="focus-qr-img-box" onclick="openZoom('qr','${esc(b.id)}')" title="Klik untuk memperbesar QR"><img src="${esc(imgSrc)}" alt="${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\\'hb-qr-placeholder\\'>QR<br>CODE</span>'"><span class="qr-zoom-badge">ZOOM ⤢</span></div>` : `<div class="focus-qr-img-box" style="background:#0c1f14;border:1px dashed #285e3d;cursor:default"><span class="hb-qr-placeholder" style="color:#4ade80">QR<br>BELUM ADA</span></div>`}<div class="focus-qr-name">${esc(b.title)}</div>${b.subtitle ? `<div class="focus-qr-desc">${esc(b.subtitle)}</div>` : ''}${b.url ? `<a class="focus-qr-btn" href="${esc(b.url)}" target="_blank" rel="noopener">Buka Link ↗</a>` : (imgSrc ? `<button type="button" class="focus-qr-btn alt" onclick="openZoom('qr','${esc(b.id)}')">Perbesar QR ⤢</button>` : '')}</div>`;
   }).join('');
 }
 
@@ -1526,44 +978,22 @@ function renderPromoVideo() {
   const videoSrc = match ? `https://drive.google.com/file/d/${match[1]}/preview` : (v.url || '').trim();
   if (!v.active || !videoSrc) { sec.style.display = 'none'; sec.innerHTML = ''; return; }
   sec.style.display = 'block';
-  sec.innerHTML = `
-    <div class="section-head"><div><div class="kicker">WATCH & CRAVE</div><h2>Promo Showcase<span style="color:#22c55e">.</span></h2></div><div class="section-intro">Tonton kesegaran racikan minuman & promo terbaru dari Point Coffee Diponegoro 2.</div></div>
-    <div class="video-showcase-card">
-      <div class="video-player-wrap"><iframe src="${esc(videoSrc)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
-      <div class="video-caption-row">
-        <div><h3>${esc(v.title || 'Promo Point Coffee Diponegoro 2')}</h3>${v.subtitle ? `<p>${esc(v.subtitle)}</p>` : ''}</div>
-        ${v.ctaUrl ? `<a class="primary" href="${esc(v.ctaUrl)}" target="_blank" rel="noopener">${esc(v.ctaText || 'Lihat Promo ↗')}</a>` : ''}
-      </div>
-    </div>`;
+  sec.innerHTML = `<div class="section-head"><div><div class="kicker">WATCH & CRAVE</div><h2>Promo Showcase<span style="color:#22c55e">.</span></h2></div><div class="section-intro">Tonton kesegaran racikan minuman & promo terbaru dari Point Coffee Diponegoro 2.</div></div><div class="video-showcase-card"><div class="video-player-wrap"><iframe src="${esc(videoSrc)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div><div class="video-caption-row"><div><h3>${esc(v.title || 'Promo Point Coffee Diponegoro 2')}</h3>${v.subtitle ? `<p>${esc(v.subtitle)}</p>` : ''}</div>${v.ctaUrl ? `<a class="primary" href="${esc(v.ctaUrl)}" target="_blank" rel="noopener">${esc(v.ctaText || 'Lihat Promo ↗')}</a>` : ''}</div></div>`;
 }
 
 function renderHeroBarcodes() {
-  const track = $('hbMarqueeTrack');
-  if (!track) return;
+  const track = $('hbMarqueeTrack'); if (!track) return;
   const active = (data.barcodes || []).filter(b => b.active !== false);
-  if (!active.length) {
-    track.innerHTML = `<div class="hb-item" style="min-width:260px"><div class="hb-info"><div class="hb-title">Belum ada barcode aktif</div><span style="font-size:9.5px;color:var(--muted)">Tambahkan via Admin → Barcode & QR</span></div></div>`;
-    return;
-  }
-  let list = [...active];
-  while (list.length < 4) list = list.concat(active);
+  if (!active.length) { track.innerHTML = `<div class="hb-item" style="min-width:260px"><div class="hb-info"><div class="hb-title">Belum ada barcode aktif</div><span style="font-size:9.5px;color:var(--muted)">Scan promo & voucher store</span></div></div>`; return; }
+  let list = [...active]; while (list.length < 4) list = list.concat(active);
   const html = list.map(b => {
     const imgSrc = asset(b.image);
-    return `<div class="hb-item">
-      <div class="hb-qr-box" ${imgSrc ? `onclick="openZoom('qr','${esc(b.id)}')"` : ''} title="${imgSrc ? 'Klik untuk memperbesar QR' : 'Belum ada gambar QR'}">
-        ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\\'hb-qr-placeholder\\'>QR<br>CODE</span>'">` : `<span class="hb-qr-placeholder">QR<br>CODE</span>`}
-      </div>
-      <div class="hb-info">
-        <div class="hb-title" title="${esc(b.title)}">${esc(b.title)}</div>
-        ${b.url ? `<a class="hb-btn" href="${esc(b.url)}" target="_blank" rel="noopener">Buka Link ↗</a>` : (imgSrc ? `<button type="button" class="hb-btn zoom-only" onclick="openZoom('qr','${esc(b.id)}')">Lihat QR ⤢</button>` : `<span style="font-size:9px;color:var(--muted)">Scan langsung</span>`)}
-      </div>
-    </div>`;
+    return `<div class="hb-item"><div class="hb-qr-box" ${imgSrc ? `onclick="openZoom('qr','${esc(b.id)}')"` : ''} title="${imgSrc ? 'Klik untuk memperbesar QR' : 'Belum ada gambar QR'}">${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\\'hb-qr-placeholder\\'>QR<br>CODE</span>'">` : `<span class="hb-qr-placeholder">QR<br>CODE</span>`}</div><div class="hb-info"><div class="hb-title" title="${esc(b.title)}">${esc(b.title)}</div>${b.url ? `<a class="hb-btn" href="${esc(b.url)}" target="_blank" rel="noopener">Buka Link ↗</a>` : (imgSrc ? `<button type="button" class="hb-btn zoom-only" onclick="openZoom('qr','${esc(b.id)}')">Lihat QR ⤢</button>` : `<span style="font-size:9px;color:var(--muted)">Scan langsung</span>`)}</div></div>`;
   }).join('');
   track.innerHTML = html + html;
   track.style.setProperty('--marquee-duration', Math.max(12, list.length * 4.5) + 's');
 }
 
-/* ==================== HERO CAROUSEL & GESTURES ==================== */
 function stopHeroAutoTimers() { clearTimeout(heroIdleTimeout); clearInterval(heroAutoInterval); }
 function resetHeroIdleTimer() {
   stopHeroAutoTimers();
@@ -1577,7 +1007,6 @@ function resetHeroIdleTimer() {
     }, 3500);
   }, 20000);
 }
-
 function renderHeroSlider() {
   const container = $('heroSliderContainer'), dots = $('heroSliderDots'), zoomBtn = $('heroZoomHintBtn'), prevBtn = $('heroPrevBtn'), nextBtn = $('heroNextBtn');
   if (!container) return;
@@ -1585,13 +1014,9 @@ function renderHeroSlider() {
   heroImagesList = (data.heroImages || []).map(img => asset(img.trim())).filter(Boolean);
   const multi = heroImagesList.length > 1;
   if (!heroImagesList.length) {
-    currentHeroSlideIndex = 0;
-    container.classList.add('no-transition');
-    container.style.transform = 'translate3d(0,0,0)';
+    currentHeroSlideIndex = 0; container.classList.add('no-transition'); container.style.transform = 'translate3d(0,0,0)';
     container.innerHTML = `<div class="hero-slide"><div class="hero-slide-fallback"><div class="hero-cup">POINT<br>COFFEE</div></div></div>`;
-    dots.innerHTML = '';
-    [zoomBtn, prevBtn, nextBtn].forEach(el => { if (el) el.style.display = 'none'; });
-    return;
+    dots.innerHTML = ''; [zoomBtn, prevBtn, nextBtn].forEach(el => { if (el) el.style.display = 'none'; }); return;
   }
   if (currentHeroSlideIndex >= heroImagesList.length) currentHeroSlideIndex = 0;
   container.innerHTML = heroImagesList.map((src, i) => `<div class="hero-slide"><img src="${esc(src)}" alt="Freshly Made Point Coffee ${i+1}" loading="lazy" onerror="this.src='https://via.placeholder.com/600x800?text=Point+Coffee+Diponegoro+2'"></div>`).join('');
@@ -1600,59 +1025,36 @@ function renderHeroSlider() {
   if (nextBtn) nextBtn.style.display = multi ? 'grid' : 'none';
   dots.innerHTML = multi ? heroImagesList.map((_, i) => `<div class="hero-dot ${i === currentHeroSlideIndex ? 'active' : ''}" onclick="goToHeroSlide(${i})"></div>`).join('') : '';
   dots.style.display = multi ? 'flex' : 'none';
-  updateHeroSlideUI(false);
-  bindHeroGestures();
-  resetHeroIdleTimer();
+  updateHeroSlideUI(false); bindHeroGestures(); resetHeroIdleTimer();
 }
-
-function goToHeroSlide(index, isManual = true) {
-  if (!heroImagesList.length) return;
-  currentHeroSlideIndex = (index + heroImagesList.length) % heroImagesList.length;
-  updateHeroSlideUI(true);
-  if (isManual) resetHeroIdleTimer();
-}
+function goToHeroSlide(index, isManual = true) { if (!heroImagesList.length) return; currentHeroSlideIndex = (index + heroImagesList.length) % heroImagesList.length; updateHeroSlideUI(true); if (isManual) resetHeroIdleTimer(); }
 const stepHeroSlide = d => goToHeroSlide(currentHeroSlideIndex + d, true);
-
 function updateHeroSlideUI(smooth = true) {
-  const container = $('heroSliderContainer');
-  if (!container) return;
+  const container = $('heroSliderContainer'); if (!container) return;
   container.classList.toggle('no-transition', !smooth);
   container.style.transform = `translate3d(-${currentHeroSlideIndex * 100}%,0,0)`;
   document.querySelectorAll('.hero-dot').forEach((dot, i) => dot.classList.toggle('active', i === currentHeroSlideIndex));
 }
-
 function bindHeroGestures() {
   if (heroGestureBound) return;
-  const vp = $('heroSliderViewport'), ct = $('heroSliderContainer');
-  if (!vp || !ct) return;
+  const vp = $('heroSliderViewport'), ct = $('heroSliderContainer'); if (!vp || !ct) return;
   heroGestureBound = true;
   let isDown = false, startX = 0, startY = 0, deltaX = 0, isHoriz = null;
-
   const onStart = (x, y) => { if (!heroImagesList.length) return; isDown = true; startX = x; startY = y; deltaX = 0; isHoriz = null; stopHeroAutoTimers(); vp.classList.add('is-dragging'); ct.classList.add('no-transition'); };
   const onMove = (x, y, e) => {
     if (!isDown) return;
     const dx = x - startX, dy = y - startY;
     if (isHoriz === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) isHoriz = Math.abs(dx) >= Math.abs(dy);
     if (isHoriz === false) { isDown = false; vp.classList.remove('is-dragging'); updateHeroSlideUI(true); return resetHeroIdleTimer(); }
-    if (isHoriz) {
-      if (e?.cancelable) e.preventDefault();
-      deltaX = dx;
-      const edge = (currentHeroSlideIndex === 0 && dx > 0) || (currentHeroSlideIndex === heroImagesList.length - 1 && dx < 0);
-      ct.style.transform = `translate3d(${-(currentHeroSlideIndex * 100) + ((edge ? dx * .32 : dx) / (vp.offsetWidth || 1)) * 100}%,0,0)`;
-    }
+    if (isHoriz) { if (e?.cancelable) e.preventDefault(); deltaX = dx; const edge = (currentHeroSlideIndex === 0 && dx > 0) || (currentHeroSlideIndex === heroImagesList.length - 1 && dx < 0); ct.style.transform = `translate3d(${-(currentHeroSlideIndex * 100) + ((edge ? dx * .32 : dx) / (vp.offsetWidth || 1)) * 100}%,0,0)`; }
   };
   const onEnd = () => {
-    if (!isDown) return;
-    isDown = false; vp.classList.remove('is-dragging');
+    if (!isDown) return; isDown = false; vp.classList.remove('is-dragging');
     const thresh = Math.min(75, (vp.offsetWidth || 1) * .16);
     if (!isHoriz && Math.abs(deltaX) < 8) { updateHeroSlideUI(false); return openHeroZoom(currentHeroSlideIndex); }
-    if (heroImagesList.length > 1) {
-      if (deltaX <= -thresh && currentHeroSlideIndex < heroImagesList.length - 1) currentHeroSlideIndex++;
-      else if (deltaX >= thresh && currentHeroSlideIndex > 0) currentHeroSlideIndex--;
-    }
+    if (heroImagesList.length > 1) { if (deltaX <= -thresh && currentHeroSlideIndex < heroImagesList.length - 1) currentHeroSlideIndex++; else if (deltaX >= thresh && currentHeroSlideIndex > 0) currentHeroSlideIndex--; }
     updateHeroSlideUI(true); resetHeroIdleTimer();
   };
-
   vp.addEventListener('touchstart', e => e.touches.length === 1 && onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
   vp.addEventListener('touchmove', e => isDown && e.touches.length === 1 && onMove(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
   ['touchend', 'touchcancel'].forEach(ev => vp.addEventListener(ev, onEnd));
@@ -1660,13 +1062,10 @@ function bindHeroGestures() {
   window.addEventListener('mousemove', e => isDown && onMove(e.clientX, e.clientY, e));
   window.addEventListener('mouseup', () => isDown && onEnd());
 }
-
 function openHeroZoom(index) {
-  if (!heroImagesList.length) return;
-  stopHeroAutoTimers();
+  if (!heroImagesList.length) return; stopHeroAutoTimers();
   heroZoomIndex = ((index ?? currentHeroSlideIndex) + heroImagesList.length) % heroImagesList.length;
-  updateHeroZoomUI();
-  $('heroZoomModal').classList.add('show');
+  updateHeroZoomUI(); $('heroZoomModal').classList.add('show');
 }
 function updateHeroZoomUI() {
   if (!heroImagesList.length) return;
@@ -1676,92 +1075,37 @@ function updateHeroZoomUI() {
   $('heroZoomPrevBtn').style.display = multi ? 'inline-block' : 'none';
   $('heroZoomNextBtn').style.display = multi ? 'inline-block' : 'none';
 }
-function stepHeroZoom(d) {
-  if (!heroImagesList.length) return;
-  heroZoomIndex = currentHeroSlideIndex = (heroZoomIndex + d + heroImagesList.length) % heroImagesList.length;
-  updateHeroSlideUI(false); updateHeroZoomUI();
-}
+function stepHeroZoom(d) { if (!heroImagesList.length) return; heroZoomIndex = currentHeroSlideIndex = (heroZoomIndex + d + heroImagesList.length) % heroImagesList.length; updateHeroSlideUI(false); updateHeroZoomUI(); }
 function closeHeroZoom() { $('heroZoomModal')?.classList.remove('show'); resetHeroIdleTimer(); }
 
-/* ==================== PROMO, LIGHTBOX & MENU ==================== */
 function renderPromo() {
   const p = getEffectiveTodayPromo(), activeBarcodes = (data.barcodes || []).filter(b => b.active !== false);
   const dw = data.dailyWalletPromo || defaultDailyWalletPromo, dwImg = asset(dw.image);
   const qrHtml = activeBarcodes.length ? activeBarcodes.map(b => {
     const imgSrc = asset(b.image);
-    return `<div class="qr-card">
-      ${imgSrc ? `<div class="qr-thumb-wrap" onclick="openZoom('qr','${esc(b.id)}')" title="Klik untuk memperbesar barcode"><img src="${esc(imgSrc)}" alt="${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\\'font-size:10px;color:#333;font-weight:700\\'>Gambar QR tidak valid</span>'"><span class="qr-zoom-badge">ZOOM ⤢</span></div>`
-               : `<div class="qr-thumb-wrap" style="background:#f5f9f6;border:1px dashed #c6d9cd;cursor:default"><span style="font-size:9.5px;color:#52695a;padding:6px">Foto barcode belum dipasang</span></div>`}
-      <div class="qr-title">${esc(b.title)}</div>
-      ${b.subtitle ? `<div class="qr-sub">${esc(b.subtitle)}</div>` : ''}
-      ${b.url ? `<a class="qr-open-link" href="${esc(b.url)}" target="_blank" rel="noopener">Buka Link ↗</a>` : ''}
-    </div>`;
-  }).join('') : `<div class="qr-empty">Belum ada foto barcode yang aktif.<br>Silakan tambahkan melalui <b>Admin Panel → Barcode & QR</b>.</div>`;
-
+    return `<div class="qr-card">${imgSrc ? `<div class="qr-thumb-wrap" onclick="openZoom('qr','${esc(b.id)}')" title="Klik untuk memperbesar barcode"><img src="${esc(imgSrc)}" alt="${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\\'font-size:10px;color:#333;font-weight:700\\'>Gambar QR tidak valid</span>'"><span class="qr-zoom-badge">ZOOM ⤢</span></div>` : `<div class="qr-thumb-wrap" style="background:#f5f9f6;border:1px dashed #c6d9cd;cursor:default"><span style="font-size:9.5px;color:#52695a;padding:6px">Foto barcode belum dipasang</span></div>`}<div class="qr-title">${esc(b.title)}</div>${b.subtitle ? `<div class="qr-sub">${esc(b.subtitle)}</div>` : ''}${b.url ? `<a class="qr-open-link" href="${esc(b.url)}" target="_blank" rel="noopener">Buka Link ↗</a>` : ''}</div>`;
+  }).join('') : `<div class="qr-empty">Belum ada foto barcode yang aktif saat ini.</div>`;
   const schedBadge = p ? ((p.startDate || p.endDate) ? `<div class="promo-period-badge">📅 Jadwal Aktif: ${esc(`${p.startDate ? formatIndoDate(p.startDate) : 'Mulai sekarang'} – ${p.endDate ? formatIndoDate(p.endDate) : 'Seterusnya'}`)}</div>` : (p.period ? `<div class="promo-period-badge">✨ ${esc(p.period)}</div>` : '')) : '';
-
-  $('promoView').innerHTML = `
-    <div class="promo-layout">
-      <div class="promo-feature">
-        ${p ? `<span class="promo-label">${esc(p.tag || 'SPECIAL OFFER')}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
-          <div class="promo-meta-row"><div class="promo-value">${esc(p.price)}</div>${schedBadge}</div>
-          ${p.image ? `<div class="promo-poster-box" onclick="openZoom('promo')" title="Klik untuk memperbesar gambar promo"><img class="promo-image" src="${esc(asset(p.image))}" alt="${esc(p.title)}"><span class="promo-zoom-pill">PERBESAR POSTER ⤢</span></div>` : ''}`
-        : `<span class="promo-label">SPECIAL OFFER</span><h3>Promo Point Coffee</h3><p>Belum ada promo aktif saat ini. Cek secara berkala atau scan barcode di samping untuk klaim voucher.</p>`}
-      </div>
-      <div class="promo-side">
-        <div><div class="kicker">SCAN BARCODE</div><h3>Link & Voucher<br>Point Coffee<span style="color:#0c7d32">.</span></h3><p>Scan QR Code untuk akses cepat TikTok Shop, Shopee VIP, Google Maps & lainnya (klik gambar QR untuk memperbesar).</p></div>
-        <div class="qr-grid">${qrHtml}</div>
-        <div class="promo-foot">✳ SCAN BARCODE • POINT COFFEE DIPONEGORO 2</div>
-      </div>
-    </div>
-    ${(dw.enabled !== false && dwImg) ? `
-      <div class="daily-wallet-card">
-        <div class="dw-header">
-          <div class="dw-title-group"><span class="dw-badge">${esc(dw.tag || 'PROMO PEMBAYARAN HARIAN & E-WALLET')}</span><h3>${esc(dw.title || 'Promo Setiap Hari di Point Coffee')}</h3>${dw.subtitle ? `<p>${esc(dw.subtitle)}</p>` : ''}</div>
-          <button type="button" class="dw-zoom-btn" onclick="openZoom('dw')">PERBESAR POSTER ⤢</button>
-        </div>
-        <div class="dw-poster-frame" onclick="openZoom('dw')" title="Klik untuk memperbesar poster promo pembayaran"><img src="${esc(dwImg)}" alt="${esc(dw.title)}" loading="lazy" onerror="this.closest('.daily-wallet-card').style.display='none'"><span class="dw-zoom-pill">KLIK UNTUK PERBESAR DETAIL ⤢</span></div>
-      </div>` : ''}`;
+  $('promoView').innerHTML = `<div class="promo-layout"><div class="promo-feature">${p ? `<span class="promo-label">${esc(p.tag || 'SPECIAL OFFER')}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="promo-meta-row"><div class="promo-value">${esc(p.price)}</div>${schedBadge}</div>${p.image ? `<div class="promo-poster-box" onclick="openZoom('promo')" title="Klik untuk memperbesar gambar promo"><img class="promo-image" src="${esc(asset(p.image))}" alt="${esc(p.title)}"><span class="promo-zoom-pill">PERBESAR POSTER ⤢</span></div>` : ''}` : `<span class="promo-label">SPECIAL OFFER</span><h3>Promo Point Coffee</h3><p>Belum ada promo aktif saat ini. Cek secara berkala atau scan barcode di samping untuk klaim voucher.</p>`}</div><div class="promo-side"><div><div class="kicker">SCAN BARCODE</div><h3>Link & Voucher<br>Point Coffee<span style="color:#0c7d32">.</span></h3><p>Scan QR Code untuk akses cepat TikTok Shop, Shopee VIP, Google Maps & lainnya (klik gambar QR untuk memperbesar).</p></div><div class="qr-grid">${qrHtml}</div><div class="promo-foot">✳ SCAN BARCODE • POINT COFFEE DIPONEGORO 2</div></div></div>${(dw.enabled !== false && dwImg) ? `<div class="daily-wallet-card"><div class="dw-header"><div class="dw-title-group"><span class="dw-badge">${esc(dw.tag || 'PROMO PEMBAYARAN HARIAN & E-WALLET')}</span><h3>${esc(dw.title || 'Promo Setiap Hari di Point Coffee')}</h3>${dw.subtitle ? `<p>${esc(dw.subtitle)}</p>` : ''}</div><button type="button" class="dw-zoom-btn" onclick="openZoom('dw')">PERBESAR POSTER ⤢</button></div><div class="dw-poster-frame" onclick="openZoom('dw')" title="Klik untuk memperbesar poster promo pembayaran"><img src="${esc(dwImg)}" alt="${esc(dw.title)}" loading="lazy" onerror="this.closest('.daily-wallet-card').style.display='none'"><span class="dw-zoom-pill">KLIK UNTUK PERBESAR DETAIL ⤢</span></div></div>` : ''}`;
 }
-
 function openZoom(type, id) {
   let cfg = null;
-  if (type === 'qr') {
-    const b = (data.barcodes || []).find(x => x.id === id);
-    if (b?.image) cfg = { kicker: 'SCAN BARCODE', title: b.title, sub: b.subtitle, src: asset(b.image), url: b.url, dark: false };
-  } else if (type === 'dw') {
-    const dw = data.dailyWalletPromo || defaultDailyWalletPromo;
-    if (dw?.image) cfg = { kicker: dw.tag || 'PROMO PEMBAYARAN HARIAN', title: dw.title, sub: dw.subtitle, src: asset(dw.image), dark: true };
-  } else if (type === 'promo') {
-    const p = getEffectiveTodayPromo();
-    if (p?.image) cfg = { kicker: p.tag || 'PROMO HARI INI', title: p.title, sub: p.price, src: asset(p.image), dark: true };
-  } else if (type === 'cat') {
-    const c = (data.categories || []).find(x => x.id === id);
-    if (c?.image) cfg = { kicker: 'KATALOG POSTER', title: c.name, sub: 'Point Coffee Diponegoro 2', src: asset(c.image), dark: true };
-  }
+  if (type === 'qr') { const b = (data.barcodes || []).find(x => x.id === id); if (b?.image) cfg = { kicker: 'SCAN BARCODE', title: b.title, sub: b.subtitle, src: asset(b.image), url: b.url, dark: false }; }
+  else if (type === 'dw') { const dw = data.dailyWalletPromo || defaultDailyWalletPromo; if (dw?.image) cfg = { kicker: dw.tag || 'PROMO PEMBAYARAN HARIAN', title: dw.title, sub: dw.subtitle, src: asset(dw.image), dark: true }; }
+  else if (type === 'promo') { const p = getEffectiveTodayPromo(); if (p?.image) cfg = { kicker: p.tag || 'PROMO HARI INI', title: p.title, sub: p.price, src: asset(p.image), dark: true }; }
+  else if (type === 'cat') { const c = (data.categories || []).find(x => x.id === id); if (c?.image) cfg = { kicker: 'KATALOG POSTER', title: c.name, sub: 'Point Coffee Diponegoro 2', src: asset(c.image), dark: true }; }
   if (!cfg) return;
-  $('qrZoomKicker').textContent = cfg.kicker;
-  $('qrZoomTitle').textContent = cfg.title || 'Detail Gambar';
-  $('qrZoomSub').textContent = cfg.sub || '';
-  const wrap = $('qrZoomImgWrap');
-  wrap.style.background = cfg.dark ? '#07120a' : '#fff';
-  wrap.style.padding = cfg.dark ? '8px' : '14px';
+  $('qrZoomKicker').textContent = cfg.kicker; $('qrZoomTitle').textContent = cfg.title || 'Detail Gambar'; $('qrZoomSub').textContent = cfg.sub || '';
+  const wrap = $('qrZoomImgWrap'); wrap.style.background = cfg.dark ? '#07120a' : '#fff'; wrap.style.padding = cfg.dark ? '8px' : '14px';
   $('qrZoomImg').src = cfg.src;
-  const link = $('qrZoomLink');
-  link.style.display = cfg.url ? 'inline-flex' : 'none';
-  if (cfg.url) link.href = cfg.url;
+  const link = $('qrZoomLink'); link.style.display = cfg.url ? 'inline-flex' : 'none'; if (cfg.url) link.href = cfg.url;
   $('qrZoomModal').classList.add('show');
 }
 const closeQrZoom = () => $('qrZoomModal').classList.remove('show');
-
-function renderPills() {
-  const cats = (data.categories || []).filter(c => c.active !== false);
-  $('categoryPills').innerHTML = ['All', ...cats.map(c => c.name)].map(c => `<button type="button" class="pill ${activeFilter === c ? 'active' : ''}" onclick="setFilter('${esc(c)}')">${c === 'All' ? 'Semua Kategori' : esc(c)}</button>`).join('');
-}
+function renderPills() { const cats = (data.categories || []).filter(c => c.active !== false); $('categoryPills').innerHTML = ['All', ...cats.map(c => c.name)].map(c => `<button type="button" class="pill ${activeFilter === c ? 'active' : ''}" onclick="setFilter('${esc(c)}')">${c === 'All' ? 'Semua Kategori' : esc(c)}</button>`).join(''); }
 function setFilter(c) {
   activeFilter = c; renderPills(); renderMenu();
-  const catalog = $('menuCatalog');
-  if (!catalog) return;
+  const catalog = $('menuCatalog'); if (!catalog) return;
   if (c === 'All') { catalog.scrollTo({ left: 0, behavior: 'smooth' }); catalog.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
   const target = (data.categories || []).find(cat => cat.active !== false && cat.name === c);
   if (target) $('cat-' + target.id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -1770,71 +1114,15 @@ function renderMenu() {
   const cats = (data.categories || []).filter(c => c.active !== false);
   $('menuCatalog').innerHTML = cats.map(cat => {
     const img = asset(cat.image);
-    return `<div class="category-card ${activeFilter !== 'All' && activeFilter === cat.name ? 'is-highlighted' : ''}" id="cat-${esc(cat.id)}">
-      <div class="category-header"><h3>${esc(cat.name)}</h3><span>KATALOG POSTER</span></div>
-      <div class="category-poster ${img ? 'has-zoom' : ''}" ${img ? `onclick="openZoom('cat','${esc(cat.id)}')" title="Klik untuk memperbesar poster ${esc(cat.name)}"` : ''}>
-        ${img ? `<img src="${esc(img)}" alt="${esc(cat.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.remove('has-zoom');this.parentElement.onclick=null;this.nextElementSibling.style.display='none';this.nextElementSibling.nextElementSibling.style.display='block'"><span class="poster-zoom-pill">PERBESAR ⤢</span><div class="no-poster" style="display:none">Poster belum diunggah atau link gambar tidak valid.</div>`
-              : '<div class="no-poster">Belum ada poster untuk kategori ini. Silakan upload melalui Admin Panel.</div>'}
-      </div></div>`;
+    return `<div class="category-card ${activeFilter !== 'All' && activeFilter === cat.name ? 'is-highlighted' : ''}" id="cat-${esc(cat.id)}"><div class="category-header"><h3>${esc(cat.name)}</h3><span>KATALOG POSTER</span></div><div class="category-poster ${img ? 'has-zoom' : ''}" ${img ? `onclick="openZoom('cat','${esc(cat.id)}')" title="Klik untuk memperbesar poster ${esc(cat.name)}"` : ''}>${img ? `<img src="${esc(img)}" alt="${esc(cat.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.remove('has-zoom');this.parentElement.onclick=null;this.nextElementSibling.style.display='none';this.nextElementSibling.nextElementSibling.style.display='block'"><span class="poster-zoom-pill">PERBESAR ⤢</span><div class="no-poster" style="display:none">Poster belum diunggah atau link gambar tidak valid.</div>` : '<div class="no-poster">Belum ada poster untuk kategori ini.</div>'}</div></div>`;
   }).join('') || '<div class="no-poster">Kategori tidak ditemukan.</div>';
 }
 
-/* ==================== RENDER BARISTA ON DUTY (REAL-TIME SCHEDULE) ==================== */
 function getCoffeeEquipmentSvg(type) {
-  if (type === 'v60') {
-    return `<svg viewBox="0 0 210 155" fill="none" stroke="#e4c686" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M26 24H96L74 66H48L26 24Z" fill="rgba(228,198,134,0.06)"/>
-      <path d="M23 24H99" stroke-width="2.2"/>
-      <path d="M36 26C48 39 54 51 56 64" stroke-opacity="0.7"/>
-      <path d="M51 26C59 39 63 51 64 64" stroke-opacity="0.7"/>
-      <path d="M67 26C71 39 73 51 72 64" stroke-opacity="0.7"/>
-      <path d="M82 26C80 39 77 51 74 64" stroke-opacity="0.7"/>
-      <path d="M35 67H87" stroke-width="2.3"/>
-      <path d="M87 34C99 34 103 48 93 56C88 60 82 60 78 60" stroke-width="2"/>
-      <path d="M44 68L31 124C29 131 34 136 42 136H80C88 136 93 131 91 124L78 68"/>
-      <path d="M35 106C51 111 71 102 87 107" stroke-opacity="0.75" fill="rgba(228,198,134,0.09)"/>
-      <path d="M82 77C98 77 104 97 96 113C92 121 86 123 81 123" stroke-width="2.2"/>
-      <path d="M126 64H168L177 125C178 131 173 136 166 136H128C121 136 116 131 117 125L126 64Z" fill="rgba(228,198,134,0.07)"/>
-      <path d="M123 64H171" stroke-width="2.1"/>
-      <path d="M132 64C135 55 159 55 162 64"/>
-      <circle cx="147" cy="51" r="4.5" fill="#17422b"/>
-      <path d="M118 116C106 115 104 98 103 82C102 68 96 63 91 63" stroke-width="2"/>
-      <path d="M170 72C187 72 194 92 188 112C184 122 178 126 174 126" stroke-width="2.3"/>
-      <path d="M120 96H174" stroke-opacity="0.45"/>
-    </svg>`;
-  }
-  if (type === 'portafilter') {
-    return `<svg viewBox="0 0 210 155" fill="none" stroke="#e4c686" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M62 21C62 12 86 12 86 21C86 28 81 33 80 41H68C67 33 62 28 62 21Z" fill="rgba(228,198,134,0.1)"/>
-      <path d="M66 41H82L84 48H64L66 41Z"/>
-      <rect x="47" y="48" width="54" height="10" rx="2.5" fill="rgba(228,198,134,0.12)"/>
-      <path d="M40 60H108V82C108 93 98 101 86 101H62C50 101 40 93 40 82V60Z" fill="rgba(228,198,134,0.08)"/>
-      <path d="M36 60H112" stroke-width="2.3"/>
-      <path d="M40 70H108" stroke-opacity="0.6"/>
-      <path d="M66 101V115C66 121 59 124 54 124" stroke-width="2.1"/>
-      <path d="M82 101V115C82 121 89 124 94 124" stroke-width="2.1"/>
-      <path d="M108 71H124V85H108"/>
-      <path d="M124 72L178 68C186 67 192 72 192 78C192 84 186 89 178 88L124 84V72Z" fill="rgba(228,198,134,0.12)"/>
-      <path d="M174 69V87" stroke-opacity="0.7"/>
-      <ellipse cx="184" cy="78" rx="3" ry="5" stroke-opacity="0.7"/>
-    </svg>`;
-  }
-  return `<svg viewBox="0 0 135 155" fill="none" stroke="#e4c686" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="66" cy="14" r="5" fill="#143b26"/>
-    <line x1="66" y1="19" x2="66" y2="78" stroke-width="2"/>
-    <path d="M38 30C38 23 94 23 94 30H38Z" fill="rgba(228,198,134,0.1)"/>
-    <rect x="35" y="30" width="62" height="7" rx="2"/>
-    <rect x="40" y="37" width="52" height="92" rx="4" fill="rgba(228,198,134,0.06)"/>
-    <line x1="40" y1="56" x2="92" y2="56" stroke-opacity="0.6"/>
-    <line x1="40" y1="108" x2="92" y2="108" stroke-opacity="0.6"/>
-    <rect x="42" y="78" width="48" height="5" rx="1.5" fill="rgba(228,198,134,0.16)"/>
-    <line x1="42" y1="86" x2="90" y2="86" stroke-dasharray="3 3"/>
-    <path d="M36 129H96L99 138H33L36 129Z" fill="rgba(228,198,134,0.12)"/>
-    <path d="M92 46H107C113 46 116 51 116 58V106C116 113 113 118 107 118H92" stroke-width="2.4"/>
-    <path d="M92 52H104C108 52 110 55 110 60V104C110 109 108 112 104 112H92" stroke-opacity="0.6"/>
-  </svg>`;
+  if (type === 'v60') return `<svg viewBox="0 0 210 155" fill="none" stroke="#e4c686" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 24H96L74 66H48L26 24Z" fill="rgba(228,198,134,0.06)"/><path d="M23 24H99" stroke-width="2.2"/><path d="M35 67H87" stroke-width="2.3"/><path d="M87 34C99 34 103 48 93 56C88 60 82 60 78 60" stroke-width="2"/><path d="M44 68L31 124C29 131 34 136 42 136H80C88 136 93 131 91 124L78 68"/><path d="M82 77C98 77 104 97 96 113C92 121 86 123 81 123" stroke-width="2.2"/><path d="M126 64H168L177 125C178 131 173 136 166 136H128C121 136 116 131 117 125L126 64Z" fill="rgba(228,198,134,0.07)"/><path d="M123 64H171" stroke-width="2.1"/><circle cx="147" cy="51" r="4.5" fill="#17422b"/><path d="M170 72C187 72 194 92 188 112C184 122 178 126 174 126" stroke-width="2.3"/></svg>`;
+  if (type === 'portafilter') return `<svg viewBox="0 0 210 155" fill="none" stroke="#e4c686" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M62 21C62 12 86 12 86 21C86 28 81 33 80 41H68C67 33 62 28 62 21Z" fill="rgba(228,198,134,0.1)"/><rect x="47" y="48" width="54" height="10" rx="2.5" fill="rgba(228,198,134,0.12)"/><path d="M40 60H108V82C108 93 98 101 86 101H62C50 101 40 93 40 82V60Z" fill="rgba(228,198,134,0.08)"/><path d="M36 60H112" stroke-width="2.3"/><path d="M66 101V115C66 121 59 124 54 124" stroke-width="2.1"/><path d="M82 101V115C82 121 89 124 94 124" stroke-width="2.1"/><path d="M124 72L178 68C186 67 192 72 192 78C192 84 186 89 178 88L124 84V72Z" fill="rgba(228,198,134,0.12)"/></svg>`;
+  return `<svg viewBox="0 0 135 155" fill="none" stroke="#e4c686" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="66" cy="14" r="5" fill="#143b26"/><line x1="66" y1="19" x2="66" y2="78" stroke-width="2"/><rect x="40" y="37" width="52" height="92" rx="4" fill="rgba(228,198,134,0.06)"/><path d="M36 129H96L99 138H33L36 129Z" fill="rgba(228,198,134,0.12)"/><path d="M92 46H107C113 46 116 51 116 58V106C116 113 113 118 107 118H92" stroke-width="2.4"/></svg>`;
 }
-
 function getContactActionUrl(c) {
   const raw = String(c.phone || '').trim();
   if ((c.platform || '').toLowerCase() === 'telegram') {
@@ -1845,171 +1133,74 @@ function getContactActionUrl(c) {
   const digits = raw.replace(/\D/g, '');
   return digits ? `https://wa.me/${digits}` : '#';
 }
-
 function getPlatformIconSvg(platform, isMore = false) {
-  if ((platform || '').toLowerCase() === 'telegram') {
-    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.8 10.7c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6z"/></svg>`;
-  }
-  if (isMore) {
-    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`;
-  }
+  if ((platform || '').toLowerCase() === 'telegram') return `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.8 10.7c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6z"/></svg>`;
+  if (isMore) return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`;
   return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`;
 }
-
 function renderContacts() {
   const today = getTodayYMD();
   const allList = data.contacts || [];
-  const activeToday = allList
-    .map(c => ({ ...c, _sched: getBaristaScheduleForDate(c, today) }))
-    .filter(c => c._sched.mode !== 'Libur');
-
-  if (!activeToday.length) {
-    $('contactView').innerHTML = `
-      <h3 class="barista-sub-heading"><span>Barista On Duty Hari Ini</span><span class="bd-today-badge">📅 ${esc(formatFullTodayLabel(today))}</span></h3>
-      <div class="no-poster">Semua barista dijadwalkan Libur hari ini atau jadwal belum diatur di Admin → Kontak & Jadwal Barista.</div>`;
-    return;
-  }
-
+  const activeToday = allList.map(c => ({ ...c, _sched: getBaristaScheduleForDate(c, today) })).filter(c => c._sched.mode !== 'Libur');
+  if (!activeToday.length) { $('contactView').innerHTML = `<h3 class="barista-sub-heading"><span>Barista On Duty Hari Ini</span><span class="bd-today-badge">📅 ${esc(formatFullTodayLabel(today))}</span></h3><div class="no-poster">Semua barista dijadwalkan Libur hari ini.</div>`; return; }
   const pagiList = activeToday.filter(c => c._sched.mode === 'Pagi');
   const soreList = activeToday.filter(c => c._sched.mode === 'Sore');
-
   let leftBarista = pagiList.find(c => c.slot === 'left') || pagiList[0] || null;
   let rightBarista = soreList.find(c => c.slot === 'right') || soreList.find(c => c.id !== leftBarista?.id) || null;
-
   if (!leftBarista || !rightBarista) {
     const others = activeToday.filter(c => c.id !== leftBarista?.id && c.id !== rightBarista?.id);
     if (!leftBarista && others.length) leftBarista = others.shift();
     if (!rightBarista && others.length) rightBarista = others.shift();
   }
-
   const featuredIds = new Set([leftBarista?.id, rightBarista?.id].filter(Boolean));
   const moreBaristas = activeToday.filter(c => !featuredIds.has(c.id));
-
   const renderShiftCard = (c, side) => {
     if (!c) return '';
-    const isLeft = side === 'left';
-    const shiftLabel = getBaristaShiftBadgeText(c, c._sched.mode);
-    const isTg = (c.platform || '').toLowerCase() === 'telegram';
-    const btnText = c.label || (isTg ? 'Chat via Telegram' : 'Hubungi via WhatsApp');
-    const url = getContactActionUrl(c);
-
-    return `
-      <div class="bd-card ${isLeft ? 'left-shift' : 'right-shift'}">
-        <div>
-          <div class="bd-shift-pill">
-            <strong>${c._sched.mode === 'Pagi' ? 'SHIFT PAGI' : (c._sched.mode === 'Sore' ? 'SHIFT SORE' : (isLeft ? 'LEFT SHIFT' : 'RIGHT SHIFT'))}</strong>
-            <span>(${esc(shiftLabel)}</span>
-            <i class="bd-status-dot ${isLeft ? 'online' : 'white'}"></i><span>)</span>
-          </div>
-          <div class="bd-art-box">${getCoffeeEquipmentSvg(isLeft ? 'v60' : 'portafilter')}</div>
-          <div class="bd-info">
-            <div class="bd-name-line">
-              <strong>${esc(c.name)}</strong>
-              <span>(${esc(shiftLabel)}</span>
-              <i class="bd-status-dot ${isLeft ? 'online' : 'white'}" style="width:8px;height:8px"></i><span>)</span>
-            </div>
-            <div class="bd-specialty">Specialty: ${esc(c.specialty || (isLeft ? 'Latte Art' : 'Manual Brew'))}</div>
-          </div>
-        </div>
-        <a class="bd-cta-btn" href="${esc(url)}" target="_blank" rel="noopener">
-          ${getPlatformIconSvg(c.platform, false)}
-          <span>${esc(btnText)} ↗</span>
-        </a>
-      </div>`;
+    const isLeft = side === 'left', shiftLabel = getBaristaShiftBadgeText(c, c._sched.mode), isTg = (c.platform || '').toLowerCase() === 'telegram';
+    return `<div class="bd-card ${isLeft ? 'left-shift' : 'right-shift'}"><div><div class="bd-shift-pill"><strong>${c._sched.mode === 'Pagi' ? 'SHIFT PAGI' : (c._sched.mode === 'Sore' ? 'SHIFT SORE' : (isLeft ? 'LEFT SHIFT' : 'RIGHT SHIFT'))}</strong><span>(${esc(shiftLabel)}</span><i class="bd-status-dot ${isLeft ? 'online' : 'white'}"></i><span>)</span></div><div class="bd-art-box">${getCoffeeEquipmentSvg(isLeft ? 'v60' : 'portafilter')}</div><div class="bd-info"><div class="bd-name-line"><strong>${esc(c.name)}</strong><span>(${esc(shiftLabel)}</span><i class="bd-status-dot ${isLeft ? 'online' : 'white'}" style="width:8px;height:8px"></i><span>)</span></div><div class="bd-specialty">Specialty: ${esc(c.specialty || (isLeft ? 'Latte Art' : 'Manual Brew'))}</div></div></div><a class="bd-cta-btn" href="${esc(getContactActionUrl(c))}" target="_blank" rel="noopener">${getPlatformIconSvg(c.platform, false)}<span>${esc(c.label || (isTg ? 'Chat via Telegram' : 'Hubungi via WhatsApp'))} ↗</span></a></div>`;
   };
-
-  const moreHtml = moreBaristas.length ? `
-    <div class="bd-more-section">
-      <h3 class="barista-sub-heading"><span>More On Duty</span></h3>
-      <div class="bd-more-stack">
-        ${moreBaristas.map(c => {
-          const url = getContactActionUrl(c);
-          const btnText = c.label || 'Chat via';
-          const shiftText = getBaristaShiftBadgeText(c, c._sched.mode);
-          return `
-            <div class="bd-more-card">
-              <div class="bd-more-art">${getCoffeeEquipmentSvg('frenchpress')}</div>
-              <div class="bd-more-body">
-                <div class="bd-more-badge">Sedang Tugas • Shift ${esc(c._sched.mode)} ☕</div>
-                <h4 class="bd-more-name">${esc(c.name)}</h4>
-                <div class="bd-more-shift">${esc(shiftText)} 💬</div>
-                <a class="bd-more-btn" href="${esc(url)}" target="_blank" rel="noopener">
-                  ${getPlatformIconSvg(c.platform, true)}
-                  <span>${esc(btnText)}</span>
-                </a>
-              </div>
-            </div>`;
-        }).join('')}
-      </div>
-    </div>` : '';
-
-  $('contactView').innerHTML = `
-    <h3 class="barista-sub-heading"><span>Barista On Duty Hari Ini</span><span class="bd-today-badge">📅 ${esc(formatFullTodayLabel(today))} • Real-Time</span></h3>
-    <div class="barista-duty-grid">
-      ${renderShiftCard(leftBarista, 'left')}
-      ${renderShiftCard(rightBarista, 'right')}
-    </div>
-    ${moreHtml}
-  `;
+  const moreHtml = moreBaristas.length ? `<div class="bd-more-section"><h3 class="barista-sub-heading"><span>More On Duty</span></h3><div class="bd-more-stack">${moreBaristas.map(c => `<div class="bd-more-card"><div class="bd-more-art">${getCoffeeEquipmentSvg('frenchpress')}</div><div class="bd-more-body"><div class="bd-more-badge">Sedang Tugas • Shift ${esc(c._sched.mode)} ☕</div><h4 class="bd-more-name">${esc(c.name)}</h4><div class="bd-more-shift">${esc(getBaristaShiftBadgeText(c, c._sched.mode))} 💬</div><a class="bd-more-btn" href="${esc(getContactActionUrl(c))}" target="_blank" rel="noopener">${getPlatformIconSvg(c.platform, true)}<span>${esc(c.label || 'Chat via')}</span></a></div></div>`).join('')}</div></div>` : '';
+  $('contactView').innerHTML = `<h3 class="barista-sub-heading"><span>Barista On Duty Hari Ini</span><span class="bd-today-badge">📅 ${esc(formatFullTodayLabel(today))} • Real-Time</span></h3><div class="barista-duty-grid">${renderShiftCard(leftBarista, 'left')}${renderShiftCard(rightBarista, 'right')}</div>${moreHtml}`;
 }
-
 function startExtraYourWayAnimationCycle() {
   extraAnimTimers.forEach(clearTimeout); extraAnimTimers = [];
-  const cards = Array.from(document.querySelectorAll('#additionalView .add-on'));
-  if (!cards.length) return;
+  const cards = Array.from(document.querySelectorAll('#additionalView .add-on')); if (!cards.length) return;
   const runCycle = () => {
     const cols = window.innerWidth <= 570 ? 2 : 4, half = cols / 2;
-    cards.forEach((card, idx) => {
-      const col = idx % cols, row = Math.floor(idx / cols), left = col < half;
-      card.className = 'add-on extra-hidden'; card.style.animationDelay = '0ms'; void card.offsetWidth;
-      extraAnimTimers.push(setTimeout(() => { card.className = 'add-on ' + (left ? 'extra-in-left' : 'extra-in-right'); }, row * 95 + (left ? col : cols - 1 - col) * 65));
-    });
+    cards.forEach((card, idx) => { const col = idx % cols, row = Math.floor(idx / cols), left = col < half; card.className = 'add-on extra-hidden'; card.style.animationDelay = '0ms'; void card.offsetWidth; extraAnimTimers.push(setTimeout(() => { card.className = 'add-on ' + (left ? 'extra-in-left' : 'extra-in-right'); }, row * 95 + (left ? col : cols - 1 - col) * 65)); });
     extraAnimTimers.push(setTimeout(() => cards.forEach((c, i) => { c.className = 'add-on ' + (i % 2 === 0 ? 'extra-float-a' : 'extra-float-b'); c.style.animationDelay = -(i * .38) + 's'; }), 1150));
-    extraAnimTimers.push(setTimeout(() => {
-      const cCols = window.innerWidth <= 570 ? 2 : 4;
-      cards.forEach((c, i) => { c.style.animationDelay = '0ms'; void c.offsetWidth; c.className = 'add-on ' + ((i % cCols) < (cCols / 2) ? 'extra-out-left' : 'extra-out-right'); });
-    }, 11150));
+    extraAnimTimers.push(setTimeout(() => { const cCols = window.innerWidth <= 570 ? 2 : 4; cards.forEach((c, i) => { c.style.animationDelay = '0ms'; void c.offsetWidth; c.className = 'add-on ' + ((i % cCols) < (cCols / 2) ? 'extra-out-left' : 'extra-out-right'); }); }, 11150));
     extraAnimTimers.push(setTimeout(runCycle, 16350));
   };
   runCycle();
 }
-
 function renderExtras() {
   const list = normalizeExtrasList(data.extras);
   $('additionalView').innerHTML = list.map(x => `<div class="add-on extra-hidden"><div class="add-on-top"><strong>${esc(x.name)}</strong><span>${esc(x.price)}</span></div><small>${esc(x.desc || '')}</small></div>`).join('');
   startExtraYourWayAnimationCycle();
 }
-
-function renderLinks() {}
-
 function renderAll(skipHero = false) {
-  renderFocusBarcodes();
-  renderHeroBarcodes(); if (!skipHero) renderHeroSlider();
-  renderPromo(); renderPills(); renderMenu(); renderContacts(); renderExtras(); renderLinks(); renderPromoVideo();
+  renderFocusBarcodes(); renderHeroBarcodes(); if (!skipHero) renderHeroSlider();
+  renderPromo(); renderPills(); renderMenu(); renderContacts(); renderExtras(); renderPromoVideo();
   $('year').textContent = new Date().getFullYear();
 }
-
 function initBarcodeShowcaseAnimation() {
-  const showcase = $('heroBarcodeShowcase'), inner = $('hbInnerBox'), track = $('hbMarqueeTrack');
-  if (!showcase || !inner) return;
+  const showcase = $('heroBarcodeShowcase'), inner = $('hbInnerBox'), track = $('hbMarqueeTrack'); if (!showcase || !inner) return;
   let lastFx = 0;
   const pickFx = () => { let fx; do { fx = Math.floor(Math.random() * 6) + 1; } while (fx === lastFx); return (lastFx = fx); };
   const cycle = () => {
     if (track) { track.style.animation = 'none'; void track.offsetWidth; track.style.animation = ''; }
-    inner.className = 'hb-inner fx-in-' + pickFx();
-    showcase.classList.add('active');
+    inner.className = 'hb-inner fx-in-' + pickFx(); showcase.classList.add('active');
     setTimeout(() => { inner.className = 'hb-inner fx-out-' + pickFx(); setTimeout(() => showcase.classList.remove('active'), 550); }, 20000);
   };
   setTimeout(cycle, 800); setInterval(cycle, 25000);
 }
 
-/* ==================== LOGIKA VIP STAMP CARD & BARISTA MEMBER DIRECTORY ==================== */
 const VIP_SECRET_QR = "POINTCOFFEE_DIPONEGORO2_SECRET";
 const VIP_UNIQUE_CODES = new Set(["2015703939", "2015154703", "2015574701"]);
-const VIP_BARISTA_PIN = "2Udr7j$*1";
 const VIP_HISTORY_STORE = "pointcoffee_vip_history_v1";
 
-let currentVipUser = null, vipQrScanner = null, vipQrGenerated = false, whitePopupCb = null, savedScrollY = 0, vipCountdownInterval = null, avgServerLatency = 1.0;
+let currentVipUser = null, vipQrScanner = null, whitePopupCb = null, savedScrollY = 0, vipCountdownInterval = null, avgServerLatency = 1.0;
 let isVipScannerBusy = false, isVipClaimBusy = false, isVipStampBusy = false;
 
 function normalizePhoneLocal(raw) {
@@ -2029,69 +1220,24 @@ function recordVipHistoryEvent(phone, label, delta) {
     localStorage.setItem(VIP_HISTORY_STORE, JSON.stringify(all));
   } catch (e) {}
 }
-
-function getFirestoreTimestampMillis(ts) {
-  if (!ts) return 0;
-  try {
-    if (typeof ts.toMillis === 'function') return ts.toMillis();
-    if (typeof ts.toDate === 'function') return ts.toDate().getTime();
-    if (typeof ts.seconds === 'number') return (ts.seconds * 1000) + Math.floor((ts.nanoseconds || 0) / 1e6);
-    const parsed = new Date(ts).getTime();
-    return isNaN(parsed) ? 0 : parsed;
-  } catch (e) {
-    return 0;
-  }
-}
-
-function formatFirestoreJoinedDate(ts) {
-  const ms = getFirestoreTimestampMillis(ts);
-  if (!ms) return 'Baru bergabung';
-  try {
-    const dt = new Date(ms);
-    return dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-  } catch (e) {
-    return 'Baru bergabung';
-  }
-}
-
 function getPostageStampGraphic(index) {
   const v = index % 4;
   if (v < 2) return `<div class="vip-postage-inner theme-${v}"><svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M9.5 11.5H22.5L21 25.5C20.85 26.6 19.95 27.5 18.85 27.5H13.15C12.05 27.5 11.15 26.6 11 25.5L9.5 11.5Z" fill="#fff"/><path d="M10.1 16H21.9L21.3 21.5H10.7L10.1 16Z" fill="#16a34a"/><circle cx="16" cy="18.7" r="2.1" fill="#fff"/><path d="M8 9.5C8 8.67 8.67 8 9.5 8H22.5C23.33 8 24 8.67 24 9.5V11H8V9.5Z" fill="${v===0?'#e5e7eb':'#fde68a'}"/></svg></div>`;
   if (v === 2) return `<div class="vip-postage-inner theme-2"><span style="font:800 14.5px 'Space Grotesk',sans-serif;color:#fff;letter-spacing:.5px">PC</span></div>`;
   return `<div class="vip-postage-inner theme-3"><div style="display:flex;flex-direction:column;align-items:center;line-height:1"><div style="width:15px;height:15px;border-radius:50%;background:#fff;color:#15803d;font:900 9px 'Space Grotesk',sans-serif;display:grid;place-items:center;margin-bottom:2px">P</div><span style="font:800 6.5px 'Space Grotesk',sans-serif;color:#fff;letter-spacing:.3px">point</span></div></div>`;
 }
-
-function handleVipCardScroll() {
-  const c = $('vipMemberCarousel');
-  if (!c) return;
-  const idx = Math.round(c.scrollLeft / (c.offsetWidth || 1));
-  document.querySelectorAll('#vipCardDots .vip-card-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
-}
+function handleVipCardScroll() { const c = $('vipMemberCarousel'); if (!c) return; const idx = Math.round(c.scrollLeft / (c.offsetWidth || 1)); document.querySelectorAll('#vipCardDots .vip-card-dot').forEach((d, i) => d.classList.toggle('active', i === idx)); }
 function scrollVipCardTo(i) { const c = $('vipMemberCarousel'); if (c) c.scrollTo({ left: i * ((c.offsetWidth || 1) + 12), behavior: 'smooth' }); }
-function toggleVipUniqueCodeDrawer() {
-  const d = $('vipUniqueCodeDrawer'), show = d.style.display === 'none';
-  d.style.display = show ? 'block' : 'none';
-  if (show) setTimeout(() => $('vipUniqueCodeInput')?.focus(), 80);
-}
-function toggleVipHistoryList() {
-  const l = $('vipHistoryList'), show = l.style.display === 'none';
-  l.style.display = show ? 'grid' : 'none';
-  $('vipHistoryChevron').style.transform = show ? 'rotate(90deg)' : 'rotate(0deg)';
-}
-
+function toggleVipUniqueCodeDrawer() { const d = $('vipUniqueCodeDrawer'), show = d.style.display === 'none'; d.style.display = show ? 'block' : 'none'; if (show) setTimeout(() => $('vipUniqueCodeInput')?.focus(), 80); }
+function toggleVipHistoryList() { const l = $('vipHistoryList'), show = l.style.display === 'none'; l.style.display = show ? 'grid' : 'none'; $('vipHistoryChevron').style.transform = show ? 'rotate(90deg)' : 'rotate(0deg)'; }
 function renderVipHistorySection() {
   if (!currentVipUser) return;
   const history = getVipHistoryForPhone(currentVipUser.phone);
   $('vipHistorySubtitle').textContent = history.length ? `${history.length} aktivitas tercatat • Klik untuk detail` : 'Penukaran dan stamp terkumpul';
-  $('vipHistoryList').innerHTML = history.length
-    ? history.map(h => `<div class="vip-history-item"><div><strong style="color:#fff;font-size:11.5px;display:block">${esc(h.label)}</strong><span style="color:#8ca696;font-size:10px">${esc(h.time)}</span></div><span style="color:#4ade80;font:800 11.5px 'Space Grotesk',sans-serif">${esc(h.delta)}</span></div>`).join('')
-    : `<div class="vip-history-item"><div><strong style="color:#fff;font-size:11.5px;display:block">Saldo Stamp Aktif</strong><span style="color:#8ca696;font-size:10px">Point Coffee Diponegoro 2</span></div><span style="color:#4ade80;font:800 11.5px 'Space Grotesk',sans-serif">${currentVipUser.stamps} / 10 Stamp</span></div>`;
+  $('vipHistoryList').innerHTML = history.length ? history.map(h => `<div class="vip-history-item"><div><strong style="color:#fff;font-size:11.5px;display:block">${esc(h.label)}</strong><span style="color:#8ca696;font-size:10px">${esc(h.time)}</span></div><span style="color:#4ade80;font:800 11.5px 'Space Grotesk',sans-serif">${esc(h.delta)}</span></div>`).join('') : `<div class="vip-history-item"><div><strong style="color:#fff;font-size:11.5px;display:block">Saldo Stamp Aktif</strong><span style="color:#8ca696;font-size:10px">Point Coffee Diponegoro 2</span></div><span style="color:#4ade80;font:800 11.5px 'Space Grotesk',sans-serif">${currentVipUser.stamps} / 10 Stamp</span></div>`;
 }
-
 function startVipSyncCountdown(title, est) {
-  clearInterval(vipCountdownInterval);
-  $('vipSyncTitle').textContent = title;
-  $('vipSyncOverlay').classList.add('show');
+  clearInterval(vipCountdownInterval); $('vipSyncTitle').textContent = title; $('vipSyncOverlay').classList.add('show');
   const t0 = performance.now(), target = Math.max(0.8, Number(est.toFixed(1)));
   vipCountdownInterval = setInterval(() => {
     const el = (performance.now() - t0) / 1000, rem = target - el;
@@ -2105,339 +1251,74 @@ function stopVipSyncCountdown(t0) {
   if (t0) avgServerLatency = (avgServerLatency * .6) + (((performance.now() - t0) / 1000) * .4);
   $('vipSyncOverlay').classList.remove('show');
 }
-
 function showWhitePopup({ title, message, type = 'alert', icon = '✨', callback }) {
-  $('wpTitle').textContent = title;
-  $('wpMsg').textContent = message;
-  $('wpIcon').textContent = icon;
-  const inp = $('wpInput'), cancel = $('wpCancelBtn'), act = $('wpActions');
-  whitePopupCb = callback;
-  inp.style.display = type === 'prompt' ? 'block' : 'none';
-  if (type === 'prompt') { inp.value = ''; setTimeout(() => inp.focus(), 80); }
-  const twoBtn = type === 'prompt' || type === 'confirm';
-  cancel.style.display = twoBtn ? 'block' : 'none';
-  act.style.gridTemplateColumns = twoBtn ? '1fr 1fr' : '1fr';
+  $('wpTitle').textContent = title; $('wpMsg').textContent = message; $('wpIcon').textContent = icon;
+  const cancel = $('wpCancelBtn'), act = $('wpActions'); whitePopupCb = callback;
+  const twoBtn = type === 'confirm'; cancel.style.display = twoBtn ? 'block' : 'none'; act.style.gridTemplateColumns = twoBtn ? '1fr 1fr' : '1fr';
   $('whitePopup').classList.add('show');
 }
 function closeWhitePopup(ok) {
-  const val = $('wpInput').value;
   $('whitePopup').classList.remove('show');
-  if (whitePopupCb) {
-    const cb = whitePopupCb;
-    whitePopupCb = null;
-    cb(ok ? (val || true) : false);
-  }
+  if (whitePopupCb) { const cb = whitePopupCb; whitePopupCb = null; cb(ok); }
 }
-
 function openVipModal() {
   closeWelcomePromo();
-  if (!document.body.classList.contains('vip-locked')) {
-    savedScrollY = window.scrollY;
-    document.body.style.top = `-${savedScrollY}px`;
-    document.body.classList.add('vip-locked');
-  }
+  if (!document.body.classList.contains('vip-locked')) { savedScrollY = window.scrollY; document.body.style.top = `-${savedScrollY}px`; document.body.classList.add('vip-locked'); }
   $('vipModal').classList.add('show');
 }
 async function closeVipModal() {
-  stopVipSyncCountdown(null);
-  stopBaristaMemberListener();
-  $('vipModal')?.classList.remove('show');
-  if (document.body.classList.contains('vip-locked')) {
-    document.body.classList.remove('vip-locked');
-    document.body.style.top = '';
-    window.scrollTo(0, savedScrollY || 0);
-  }
+  stopVipSyncCountdown(null); $('vipModal')?.classList.remove('show');
+  if (document.body.classList.contains('vip-locked')) { document.body.classList.remove('vip-locked'); document.body.style.top = ''; window.scrollTo(0, savedScrollY || 0); }
   await stopVipScanner();
 }
-
 const openVipInfo = () => showWhitePopup({ title: "Ketentuan VIP PASS Diponegoro 2", icon: "☕", message: "Kartu VIP ini khusus dan hanya berlaku untuk pembelian di Point Coffee Diponegoro 2.\n\n Setiap 1x transaksi mendapat 1 stamp dengan minimal pembelian adalah Rp 20.000 (Voucher Shopee VIP tidak bisa mendapatkan Stamp).\n\n Kumpulkan 10 stamp untuk 1 Free Palm Sugar Latte. Penukaran wajib dilakukan pada hari yang sama saat Stamp ke-10." });
-
-function startBaristaMemberListener() {
-  if (unsubscribeAllVipMembers) unsubscribeAllVipMembers();
-  baristaMemberCurrentPage = 1;
-  unsubscribeAllVipMembers = onSnapshot(VIP_COLLECTION_REF, (snap) => {
-    const rows = [];
-    snap.forEach((d) => {
-      const val = d.data() || {};
-      const createdMs = getFirestoreTimestampMillis(val.createdAt);
-      const updatedMs = getFirestoreTimestampMillis(val.updatedAt);
-      rows.push({
-        id: d.id,
-        phone: val.phone || d.id,
-        name: val.name || 'Member Tanpa Nama',
-        stamps: Number(val.stamps) || 0,
-        redeemCount: Number(val.redeemCount) || 0,
-        createdAt: val.createdAt || val.updatedAt || null,
-        sortTimeMs: createdMs || updatedMs || 0
-      });
-    });
-    rows.sort((a, b) => {
-      if (b.sortTimeMs !== a.sortTimeMs) return b.sortTimeMs - a.sortTimeMs;
-      return String(b.id).localeCompare(String(a.id));
-    });
-    allVipMembersCache = rows;
-    renderBaristaMemberDirectory();
-  }, (err) => {
-    const box = $('baristaMemberList');
-    if (box) box.innerHTML = `<div class="no-poster" style="padding:14px;color:#fca5a5">Gagal memuat daftar member: ${esc(err.message)}</div>`;
-  });
-}
-
-function stopBaristaMemberListener() {
-  if (unsubscribeAllVipMembers) {
-    unsubscribeAllVipMembers();
-    unsubscribeAllVipMembers = null;
-  }
-}
-
-function onBaristaMemberSearchInput() {
-  baristaMemberCurrentPage = 1;
-  renderBaristaMemberDirectory();
-}
-
-function changeBaristaMemberPage(delta) {
-  baristaMemberCurrentPage += delta;
-  renderBaristaMemberDirectory();
-  const listEl = $('baristaMemberList');
-  if (listEl) listEl.scrollTop = 0;
-}
-
-function renderBaristaMemberDirectory() {
-  const listEl = $('baristaMemberList');
-  const badgeEl = $('baristaMemberCountBadge');
-  const pagEl = $('baristaMemberPagination');
-  const prevBtn = $('bmPrevPageBtn');
-  const nextBtn = $('bmNextPageBtn');
-  const infoEl = $('bmPageInfo');
-  if (!listEl) return;
-
-  const q = String($('baristaMemberSearch')?.value || '').trim().toLowerCase();
-  const filtered = allVipMembersCache.filter(m =>
-    String(m.name).toLowerCase().includes(q) || String(m.phone).toLowerCase().includes(q)
-  );
-
-  if (badgeEl) {
-    badgeEl.textContent = q ? `${filtered.length} / ${allVipMembersCache.length} Member` : `${allVipMembersCache.length} Member`;
-  }
-
-  if (!filtered.length) {
-    listEl.innerHTML = `<div class="no-poster" style="padding:18px 10px">${q ? 'Tidak ada member yang cocok dengan pencarian.' : 'Belum ada member VIP yang terdaftar.'}</div>`;
-    if (pagEl) pagEl.style.display = 'none';
-    return;
-  }
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / BARISTA_MEMBERS_PER_PAGE));
-  if (baristaMemberCurrentPage < 1) baristaMemberCurrentPage = 1;
-  if (baristaMemberCurrentPage > totalPages) baristaMemberCurrentPage = totalPages;
-
-  const startIdx = (baristaMemberCurrentPage - 1) * BARISTA_MEMBERS_PER_PAGE;
-  const pageItems = filtered.slice(startIdx, startIdx + BARISTA_MEMBERS_PER_PAGE);
-
-  listEl.innerHTML = pageItems.map((m, idx) => {
-    const rankNum = startIdx + idx + 1;
-    return `
-      <div class="barista-member-item">
-        <div class="barista-member-top">
-          <div>
-            <strong class="barista-member-name">#${rankNum} • ${esc(m.name)}</strong>
-            <span class="barista-member-phone">${esc(m.phone)}</span>
-          </div>
-          <button type="button" class="bm-del-btn" data-member-doc="${esc(m.id)}" onclick="deleteVipMemberByDocId(this.dataset.memberDoc)">Hapus Member</button>
-        </div>
-        <div class="barista-member-badges">
-          <span class="bm-badge stamp">Stamp: ${m.stamps} / 10</span>
-          <span class="bm-badge redeem">Penukaran: ${m.redeemCount}x</span>
-        </div>
-        <div class="barista-member-foot">
-          <span>Gabung: ${esc(formatFirestoreJoinedDate(m.createdAt))}</span>
-          <span>Status: VIP Aktif</span>
-        </div>
-      </div>`;
-  }).join('');
-
-  if (pagEl) {
-    pagEl.style.display = 'flex';
-    if (prevBtn) prevBtn.disabled = baristaMemberCurrentPage <= 1;
-    if (nextBtn) nextBtn.disabled = baristaMemberCurrentPage >= totalPages;
-    if (infoEl) {
-      const endNum = Math.min(startIdx + BARISTA_MEMBERS_PER_PAGE, filtered.length);
-      infoEl.textContent = `Hal ${baristaMemberCurrentPage} / ${totalPages} (${startIdx + 1}-${endNum} dari ${filtered.length})`;
-    }
-  }
-}
-
-function deleteVipMemberByDocId(docId) {
-  const member = allVipMembersCache.find(item => item.id === docId);
-  const name = member?.name || 'Member VIP';
-  const phone = member?.phone || docId;
-  deleteVipMemberStatus(docId, name, phone);
-}
-
-function deleteVipMemberStatus(docId, name, phone) {
-  if (!docId) return;
-  showWhitePopup({
-    title: "Hapus Status Member VIP",
-    message: `Hapus permanen status VIP member berikut?\n\nNama: ${name}\nNo. WA: ${phone}\n\nData stamp & riwayat di akun ini akan terhapus dari database.`,
-    type: "confirm",
-    icon: "🗑️",
-    callback: async (yes) => {
-      if (!yes) return;
-      const t0 = startVipSyncCountdown("Menghapus Status Member...", avgServerLatency);
-      try {
-        await deleteDoc(getVipMemberRef(docId));
-        try {
-          const histAll = JSON.parse(localStorage.getItem(VIP_HISTORY_STORE) || '{}');
-          delete histAll[phone];
-          delete histAll[docId];
-          localStorage.setItem(VIP_HISTORY_STORE, JSON.stringify(histAll));
-        } catch (e) {}
-
-        if (currentVipUser && (currentVipUser.phone === phone || currentVipUser.phone === docId)) {
-          if (unsubscribeVipMember) { unsubscribeVipMember(); unsubscribeVipMember = null; }
-          currentVipUser = null;
-          ['vipDashSec','vipNameWrap','vipUniqueCodeDrawer','vipHistoryList'].forEach(id => { if ($(id)) $(id).style.display = 'none'; });
-          if ($('vipHistoryChevron')) $('vipHistoryChevron').style.transform = 'rotate(0deg)';
-        }
-
-        stopVipSyncCountdown(t0);
-        notify(`Status member ${name} (${phone}) berhasil dihapus.`);
-      } catch (err) {
-        stopVipSyncCountdown(null);
-        showWhitePopup({ title: "Gagal Menghapus", message: "Gagal menghapus data member: " + err.message, icon: "❌" });
-      }
-    }
-  });
-}
-
-function openBaristaPinPopup() {
-  showWhitePopup({
-    title: "Otorisasi Barista",
-    message: "Masukkan PIN Rahasia Barista:",
-    type: "prompt",
-    icon: "🔒",
-    callback: res => {
-      if (res === VIP_BARISTA_PIN) {
-        $('vipLoginSec').style.display = 'none';
-        $('vipDashSec').style.display = 'none';
-        $('vipBaristaSec').style.display = 'block';
-        if ($('baristaMemberSearch')) $('baristaMemberSearch').value = '';
-        baristaMemberCurrentPage = 1;
-        if (!vipQrGenerated && $('vipBaristaQrCanvas')) {
-          $('vipBaristaQrCanvas').innerHTML = '';
-          new QRCode($('vipBaristaQrCanvas'), { text: VIP_SECRET_QR, width: 160, height: 160, colorDark: "#000", colorLight: "#fff" });
-          vipQrGenerated = true;
-        }
-        startBaristaMemberListener();
-      } else if (res !== false) {
-        showWhitePopup({ title: "PIN Salah", message: "PIN Barista tidak sesuai!", icon: "❌" });
-      }
-    }
-  });
-}
-function backFromBaristaQr() {
-  stopBaristaMemberListener();
-  $('vipBaristaSec').style.display = 'none';
-  if (currentVipUser) {
-    renderVipDashboard();
-  } else {
-    $('vipLoginSec').style.display = 'block';
-  }
-}
-function resetVipRegisterState() {
-  if ($('vipNameWrap').style.display === 'block') {
-    $('vipNameWrap').style.display = 'none'; $('vipNameInput').value = ''; $('vipLoginBtn').textContent = "MASUK / CEK KARTU VIP ↗";
-  }
-}
+function resetVipRegisterState() { if ($('vipNameWrap').style.display === 'block') { $('vipNameWrap').style.display = 'none'; $('vipNameInput').value = ''; $('vipLoginBtn').textContent = "MASUK / CEK KARTU VIP ↗"; } }
 
 function listenToCurrentVipMember(phone) {
   if (unsubscribeVipMember) unsubscribeVipMember();
   unsubscribeVipMember = onSnapshot(getVipMemberRef(phone), (snap) => {
     if (snap.exists() && currentVipUser?.phone === phone) {
-      const d = snap.data();
-      currentVipUser.name = d.name || currentVipUser.name;
-      currentVipUser.stamps = Number(d.stamps) || 0;
-      currentVipUser.redeemCount = Number(d.redeemCount) || 0;
-      if ($('vipBaristaSec').style.display !== 'block') {
-        renderVipDashboard();
-      }
+      const d = snap.data(); currentVipUser.name = d.name || currentVipUser.name; currentVipUser.stamps = Number(d.stamps) || 0; currentVipUser.redeemCount = Number(d.redeemCount) || 0;
+      renderVipDashboard();
+    } else if (!snap.exists() && currentVipUser?.phone === phone) {
+      logoutVip();
     }
   });
 }
 
 async function handleVipAuth() {
-  const phone = normalizePhoneLocal($('vipPhoneInput').value);
-  const isReg = $('vipNameWrap').style.display === 'block';
-  const name = $('vipNameInput').value.trim();
-  const btn = $('vipLoginBtn');
-
-  if (!phone || phone.length < 9) {
-    return showWhitePopup({ title: "Perhatian", message: "Masukkan nomor WhatsApp yang valid (minimal 9 digit)!", icon: "⚠️" });
-  }
-  if (isReg && !name) {
-    return showWhitePopup({ title: "Nama Wajib Diisi", message: "Silakan masukkan nama lengkap kamu untuk mendaftar.", icon: "⚠️" });
-  }
-
+  const phone = normalizePhoneLocal($('vipPhoneInput').value), isReg = $('vipNameWrap').style.display === 'block', name = $('vipNameInput').value.trim(), btn = $('vipLoginBtn');
+  if (!phone || phone.length < 9) return showWhitePopup({ title: "Perhatian", message: "Masukkan nomor WhatsApp yang valid (minimal 9 digit)!", icon: "⚠️" });
+  if (isReg && !name) return showWhitePopup({ title: "Nama Wajib Diisi", message: "Silakan masukkan nama lengkap kamu untuk mendaftar.", icon: "⚠️" });
   btn.disabled = true;
   const t0 = startVipSyncCountdown(isReg ? "Mendaftarkan Member VIP..." : "Memeriksa Database Firebase...", avgServerLatency);
-
   try {
-    const memberRef = getVipMemberRef(phone);
-    const snap = await getDoc(memberRef);
-
+    const memberRef = getVipMemberRef(phone), snap = await getDoc(memberRef);
     if (snap.exists()) {
-      stopVipSyncCountdown(t0);
-      const memberData = snap.data();
-      currentVipUser = {
-        phone,
-        name: memberData.name,
-        stamps: Number(memberData.stamps) || 0,
-        redeemCount: Number(memberData.redeemCount) || 0
-      };
-      listenToCurrentVipMember(phone);
-      renderVipDashboard();
+      stopVipSyncCountdown(t0); const m = snap.data();
+      currentVipUser = { phone, name: m.name, stamps: Number(m.stamps) || 0, redeemCount: Number(m.redeemCount) || 0 };
+      listenToCurrentVipMember(phone); renderVipDashboard();
     } else if (isReg) {
-      await setDoc(memberRef, {
-        phone,
-        name,
-        stamps: 0,
-        redeemCount: 0,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
-      stopVipSyncCountdown(t0);
-      currentVipUser = { phone, name, stamps: 0, redeemCount: 0 };
+      await setDoc(memberRef, { phone, name, stamps: 0, redeemCount: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      stopVipSyncCountdown(t0); currentVipUser = { phone, name, stamps: 0, redeemCount: 0 };
       recordVipHistoryEvent(phone, "Registrasi VIP Member", "AKTIF");
       showWhitePopup({ title: "Pendaftaran Berhasil! 🎉", message: `Halo ${name}! Kartu VIP Point Coffee Diponegoro 2 kamu siap digunakan.`, icon: "⭐" });
-      listenToCurrentVipMember(phone);
-      renderVipDashboard();
+      listenToCurrentVipMember(phone); renderVipDashboard();
     } else {
-      stopVipSyncCountdown(t0);
-      $('vipNameWrap').style.display = 'block';
-      btn.textContent = "DAFTAR SEKARANG ↗";
-      setTimeout(() => $('vipNameInput').focus(), 100);
+      stopVipSyncCountdown(t0); $('vipNameWrap').style.display = 'block'; btn.textContent = "DAFTAR SEKARANG ↗"; setTimeout(() => $('vipNameInput').focus(), 100);
     }
   } catch (err) {
-    stopVipSyncCountdown(null);
-    showWhitePopup({ title: "Koneksi Gagal", message: "Gagal terhubung ke Firebase: " + err.message, icon: "⚠️" });
-  } finally {
-    btn.disabled = false;
-  }
+    stopVipSyncCountdown(null); showWhitePopup({ title: "Koneksi Gagal", message: "Gagal terhubung ke Firebase: " + err.message, icon: "⚠️" });
+  } finally { btn.disabled = false; }
 }
 
 function renderVipDashboard() {
   if (!currentVipUser) return;
-  $('vipLoginSec').style.display = 'none';
-  $('vipBaristaSec').style.display = 'none';
-  $('vipDashSec').style.display = 'block';
+  $('vipLoginSec').style.display = 'none'; $('vipDashSec').style.display = 'block';
   const stamps = Math.max(0, Math.min(10, Number(currentVipUser.stamps) || 0)), rem = 10 - stamps;
-  $('vipUserName').textContent = currentVipUser.name;
-  $('vipUserPhone').textContent = currentVipUser.phone;
-  $('vipUserLevel').textContent = stamps >= 10 ? 2 : 1;
-  $('vipCardStampCount').textContent = `${stamps}/10`;
-  $('vipStampGrid').innerHTML = Array.from({ length: 10 }, (_, idx) => {
-    const i = idx + 1;
-    return i <= stamps ? `<div class="vip-postage-stamp" style="animation-delay:${idx*45}ms">${getPostageStampGraphic(idx)}<span class="vip-stamp-check">✓</span></div>` : `<div class="vip-stamp-circle">${i}</div>`;
-  }).join('');
+  $('vipUserName').textContent = currentVipUser.name; $('vipUserPhone').textContent = currentVipUser.phone;
+  $('vipUserLevel').textContent = stamps >= 10 ? 2 : 1; $('vipCardStampCount').textContent = `${stamps}/10`;
+  $('vipStampGrid').innerHTML = Array.from({ length: 10 }, (_, idx) => { const i = idx + 1; return i <= stamps ? `<div class="vip-postage-stamp" style="animation-delay:${idx*45}ms">${getPostageStampGraphic(idx)}<span class="vip-stamp-check">✓</span></div>` : `<div class="vip-stamp-circle">${i}</div>`; }).join('');
   $('vipProgressFill').style.width = `${stamps * 10}%`;
   const lbl = $('vipStampText'); lbl.textContent = `${stamps} / 10 Stamps`; lbl.classList.toggle('is-low', stamps < 3);
   $('vipProgressHint').textContent = rem > 0 ? `${rem} more stamp${rem > 1 ? 's' : ''} to get your FREE Palm Sugar Latte!` : `Congratulations! You unlocked 1 FREE Palm Sugar Latte!`;
@@ -2446,70 +1327,36 @@ function renderVipDashboard() {
 }
 
 async function startVipScanner() {
-  if (isVipScannerBusy) return;
-  isVipScannerBusy = true;
-  if ($('vipScanBtn')) $('vipScanBtn').disabled = true;
-  $('vipScannerWrap').style.display = 'block';
-
+  if (isVipScannerBusy) return; isVipScannerBusy = true;
+  if ($('vipScanBtn')) $('vipScanBtn').disabled = true; $('vipScannerWrap').style.display = 'block';
   await stopVipScanner();
-
   try {
-    const readerEl = $('vipQrReader');
-    if (readerEl) readerEl.innerHTML = '';
+    const readerEl = $('vipQrReader'); if (readerEl) readerEl.innerHTML = '';
     vipQrScanner = new Html5Qrcode("vipQrReader");
-    await vipQrScanner.start(
-      { facingMode: "environment" },
-      { fps: 10, qrbox: { width: 200, height: 200 } },
-      async (txt) => {
-        await stopVipScanner();
-        if (txt.trim() === VIP_SECRET_QR) {
-          executeVipAddStamp();
-        } else {
-          showWhitePopup({ title: "QR Tidak Valid", message: "Pastikan men-scan QR Code resmi Barista Point Coffee Diponegoro 2.", icon: "❌" });
-        }
-      },
-      () => {}
-    );
+    await vipQrScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 200, height: 200 } }, async (txt) => {
+      await stopVipScanner();
+      if (txt.trim() === VIP_SECRET_QR) executeVipAddStamp();
+      else showWhitePopup({ title: "QR Tidak Valid", message: "Pastikan men-scan QR Code resmi Barista Point Coffee Diponegoro 2.", icon: "❌" });
+    }, () => {});
   } catch (e) {
-    if ($('vipScannerWrap')) $('vipScannerWrap').style.display = 'none';
-    vipQrScanner = null;
+    if ($('vipScannerWrap')) $('vipScannerWrap').style.display = 'none'; vipQrScanner = null;
     showWhitePopup({ title: "Kamera Diblokir", message: "Izinkan akses kamera di browser atau gunakan Kode Unik Barista di bawah.", icon: "📷" });
-  } finally {
-    isVipScannerBusy = false;
-    if ($('vipScanBtn')) $('vipScanBtn').disabled = false;
-  }
+  } finally { isVipScannerBusy = false; if ($('vipScanBtn')) $('vipScanBtn').disabled = false; }
 }
-
 async function stopVipScanner() {
   if ($('vipScannerWrap')) $('vipScannerWrap').style.display = 'none';
-  const s = vipQrScanner;
-  vipQrScanner = null;
-  if (!s) return;
-  try {
-    if (s.isScanning) {
-      await s.stop();
-    }
-  } catch (e) {}
-  try {
-    await s.clear();
-  } catch (e) {}
+  const s = vipQrScanner; vipQrScanner = null; if (!s) return;
+  try { if (s.isScanning) await s.stop(); } catch (e) {}
+  try { await s.clear(); } catch (e) {}
 }
-
 function submitVipUniqueCode() {
   const code = String($('vipUniqueCodeInput').value || '').replace(/\s+/g, '');
   if (!code) return showWhitePopup({ title: "Kode Kosong", message: "Masukkan 10 digit kode unik dari barista.", icon: "⚠️" });
-  if (VIP_UNIQUE_CODES.has(code)) {
-    $('vipUniqueCodeInput').value = '';
-    $('vipUniqueCodeDrawer').style.display = 'none';
-    executeVipAddStamp();
-  } else {
-    showWhitePopup({ title: "Kode Salah", message: "Kode unik barista tidak sesuai! Pastikan memasukkan salah satu dari 3 kode resmi barista.", icon: "❌" });
-  }
+  if (VIP_UNIQUE_CODES.has(code)) { $('vipUniqueCodeInput').value = ''; $('vipUniqueCodeDrawer').style.display = 'none'; executeVipAddStamp(); }
+  else showWhitePopup({ title: "Kode Salah", message: "Kode unik barista tidak sesuai!", icon: "❌" });
 }
-
 async function executeVipAddStamp() {
-  if (!currentVipUser?.phone || isVipStampBusy) return;
-  isVipStampBusy = true;
+  if (!currentVipUser?.phone || isVipStampBusy) return; isVipStampBusy = true;
   const t0 = startVipSyncCountdown("Menambahkan +1 Stamp ke Firebase...", avgServerLatency);
   try {
     const memberRef = getVipMemberRef(currentVipUser.phone);
@@ -2523,454 +1370,46 @@ async function executeVipAddStamp() {
       return updated;
     });
     stopVipSyncCountdown(t0);
-    if (newStamps === "FULL") {
-      currentVipUser.stamps = 10; renderVipDashboard();
-      showWhitePopup({ title: "Stamp Penuh!", message: "Stamp sudah 10/10! Silakan klaim Free Palm Sugar Latte kamu terlebih dahulu.", icon: "🎁" });
-    } else {
-      currentVipUser.stamps = newStamps;
-      recordVipHistoryEvent(currentVipUser.phone, "Transaksi Diponegoro 2", "+1 STAMP");
-      renderVipDashboard();
-      showWhitePopup({ title: "Stamp Bertambah! 🎉", message: `1 Stamp berhasil tercatat real-time!\nKoleksi kamu sekarang: ${newStamps} / 10 Stamp`, icon: "☕" });
-    }
+    if (newStamps === "FULL") { currentVipUser.stamps = 10; renderVipDashboard(); showWhitePopup({ title: "Stamp Penuh!", message: "Stamp sudah 10/10! Silakan klaim Free Palm Sugar Latte kamu terlebih dahulu.", icon: "🎁" }); }
+    else { currentVipUser.stamps = newStamps; recordVipHistoryEvent(currentVipUser.phone, "Transaksi Diponegoro 2", "+1 STAMP"); renderVipDashboard(); showWhitePopup({ title: "Stamp Bertambah! 🎉", message: `1 Stamp berhasil tercatat real-time!\nKoleksi kamu sekarang: ${newStamps} / 10 Stamp`, icon: "☕" }); }
   } catch (err) {
-    stopVipSyncCountdown(null);
-    showWhitePopup({ title: "Gagal Menambah Stamp", message: err.message || "Terjadi kendala saat menyimpan stamp. Coba lagi.", icon: "❌" });
-  } finally {
-    isVipStampBusy = false;
-  }
+    stopVipSyncCountdown(null); showWhitePopup({ title: "Gagal Menambah Stamp", message: err.message || "Terjadi kendala saat menyimpan stamp.", icon: "❌" });
+  } finally { isVipStampBusy = false; }
 }
-
 function confirmVipClaim() {
   if (isVipClaimBusy) return;
   showWhitePopup({
-    title: "Klaim Palm Sugar Latte",
-    message: "Tukar 10 stamp dengan 1 Free Palm Sugar Latte sekarang?\n\n(Wajib ditukar hari ini di depan barista dan stamp akan kembali ke 0)",
-    type: "confirm",
-    icon: "🎁",
+    title: "Klaim Palm Sugar Latte", message: "Tukar 10 stamp dengan 1 Free Palm Sugar Latte sekarang?\n\n(Wajib ditukar hari ini di depan barista dan stamp akan kembali ke 0)", type: "confirm", icon: "🎁",
     callback: async (yes) => {
-      if (!yes || isVipClaimBusy) return;
-      isVipClaimBusy = true;
-      if ($('vipClaimBtn')) $('vipClaimBtn').disabled = true;
+      if (!yes || isVipClaimBusy) return; isVipClaimBusy = true; if ($('vipClaimBtn')) $('vipClaimBtn').disabled = true;
       const t0 = startVipSyncCountdown("Memproses Klaim Hadiah...", avgServerLatency);
       try {
-        await updateDoc(getVipMemberRef(currentVipUser.phone), {
-          stamps: 0,
-          redeemCount: increment(1),
-          lastClaimedAt: serverTimestamp(),
-          updatedAt: serverTimestamp()
-        });
-        stopVipSyncCountdown(t0);
-        currentVipUser.stamps = 0;
-        currentVipUser.redeemCount = (Number(currentVipUser.redeemCount) || 0) + 1;
-        recordVipHistoryEvent(currentVipUser.phone, "Klaim Free Palm Sugar Latte", "-10 STAMPS");
-        renderVipDashboard();
+        await updateDoc(getVipMemberRef(currentVipUser.phone), { stamps: 0, redeemCount: increment(1), lastClaimedAt: serverTimestamp(), updatedAt: serverTimestamp() });
+        stopVipSyncCountdown(t0); currentVipUser.stamps = 0; currentVipUser.redeemCount = (Number(currentVipUser.redeemCount) || 0) + 1;
+        recordVipHistoryEvent(currentVipUser.phone, "Klaim Free Palm Sugar Latte", "-10 STAMPS"); renderVipDashboard();
         showWhitePopup({ title: "Berhasil Diklaim! 🎉", message: "Tunjukkan layar ini kepada Barista Point Coffee Diponegoro 2 untuk mengambil Free Palm Sugar Latte kamu!", icon: "☕" });
       } catch (err) {
-        stopVipSyncCountdown(null);
-        showWhitePopup({ title: "Gagal Klaim", message: err.message || "Gagal memproses klaim hadiah.", icon: "❌" });
-      } finally {
-        isVipClaimBusy = false;
-        if ($('vipClaimBtn')) $('vipClaimBtn').disabled = false;
-      }
+        stopVipSyncCountdown(null); showWhitePopup({ title: "Gagal Klaim", message: err.message || "Gagal memproses klaim hadiah.", icon: "❌" });
+      } finally { isVipClaimBusy = false; if ($('vipClaimBtn')) $('vipClaimBtn').disabled = false; }
     }
   });
 }
-
 async function logoutVip() {
   await stopVipScanner();
   if (unsubscribeVipMember) { unsubscribeVipMember(); unsubscribeVipMember = null; }
   currentVipUser = null;
-  ['vipDashSec','vipBaristaSec','vipNameWrap','vipUniqueCodeDrawer','vipHistoryList'].forEach(id => { if ($(id)) $(id).style.display = 'none'; });
+  ['vipDashSec','vipNameWrap','vipUniqueCodeDrawer','vipHistoryList'].forEach(id => { if ($(id)) $(id).style.display = 'none'; });
   if ($('vipHistoryChevron')) $('vipHistoryChevron').style.transform = 'rotate(0deg)';
-  $('vipLoginSec').style.display = 'block';
-  $('vipLoginBtn').textContent = "MASUK / CEK KARTU VIP ↗";
-  $('vipPhoneInput').value = '';
-  $('vipNameInput').value = '';
-  if ($('vipUniqueCodeInput')) $('vipUniqueCodeInput').value = '';
-}
-
-/* ==================== ADMIN PANEL & LIVE PREVIEW ==================== */
-function updateAdminImagePreview(inputId, boxId) {
-  const inp = $(inputId), box = $(boxId);
-  if (!inp || !box) return;
-  const src = asset(inp.value.trim());
-  box.classList.toggle('has-img', Boolean(src));
-  box.innerHTML = src ? `<img src="${esc(src)}" alt="Preview" onload="this.nextElementSibling.textContent='✓ Foto berhasil dimuat & siap ditampilkan';this.nextElementSibling.className='admin-preview-status ok'" onerror="this.style.display='none';this.nextElementSibling.textContent='✕ Link gambar tidak valid atau belum diatur publik di Google Drive';this.nextElementSibling.className='admin-preview-status err'"><span class="admin-preview-status">Memuat preview foto...</span>`
-                      : `<span class="admin-preview-status">Tempel link foto di atas untuk melihat preview otomatis</span>`;
-}
-function updateAdminHeroMultiPreview() {
-  const inp = $('heroImagesInput'), box = $('heroMultiPreviewBox');
-  if (!inp || !box) return;
-  const urls = inp.value.split('\n').map(s => s.trim()).filter(Boolean);
-  box.classList.toggle('has-img', Boolean(urls.length));
-  box.innerHTML = urls.length ? `<div class="admin-hero-preview-grid">${urls.map((u, i) => `<div class="admin-hero-thumb"><img src="${esc(asset(u))}" alt="Slide ${i+1}" onerror="this.style.opacity='.25';this.nextElementSibling.textContent='Slide #${i+1} (Error)'"><span>Slide #${i+1}</span></div>`).join('')}</div>`
-                              : `<span class="admin-preview-status">Masukkan minimal 1 link foto di atas untuk melihat preview</span>`;
-}
-
-function openAdmin() { closeWelcomePromo(); $('adminModal').classList.add('show'); $('loginView').style.display = 'block'; $('dashboard').style.display = 'none'; $('adminPin').value = ''; setTimeout(() => $('adminPin')?.focus(), 80); }
-const closeAdmin = () => $('adminModal').classList.remove('show');
-function loginAdmin() {
-  const pin = $('adminPin').value.trim();
-  if (pin.length < 4) return notify('Masukkan PIN admin minimal 4 karakter.');
-  if (pin !== (data.settings?.pin || '123456')) return notify('PIN salah! Akses ditolak.');
-  adminPinSession = pin; $('loginView').style.display = 'none'; $('dashboard').style.display = 'block'; switchTab('hero');
-  syncCloudNow(true);
-}
-function switchTab(tab) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  ({ hero: adminHero, promos: adminPromos, barcodes: adminBarcodes, categories: adminCategories, contacts: adminContacts, extras: adminExtras, video: adminVideo, settings: adminSettings })[tab]();
-}
-
-function adminHero() {
-  $('adminContent').innerHTML = `<div class="admin-row"><h3>Kelola Foto Carousel "Freshly Made" (Hero Atas)</h3></div><div class="form-grid"><div class="field full"><label>DAFTAR LINK FOTO HERO (1 BARIS = 1 FOTO, URL GOOGLE DRIVE / DIRECT LINK)</label><textarea id="heroImagesInput" placeholder="https://lh3.googleusercontent.com/d/..." oninput="updateAdminHeroMultiPreview()">${esc((data.heroImages||[]).join('\n'))}</textarea></div><div class="field full"><label>LIVE PREVIEW FOTO CAROUSEL</label><div class="admin-preview-box" id="heroMultiPreviewBox"></div></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveHeroImages()">SIMPAN FOTO HERO</button></div>`;
-  updateAdminHeroMultiPreview();
-}
-function saveHeroImages() { data.heroImages = $('heroImagesInput').value.split('\n').map(s => s.trim()).filter(Boolean); persist('Foto Hero Freshly Made berhasil diperbarui!'); adminHero(); }
-
-function adminPromos() {
-  const sp = data.specialPopup || clone(defaultSpecialPopup), dw = data.dailyWalletPromo || clone(defaultDailyWalletPromo), today = getTodayYMD();
-  const listHtml = (data.promos || []).map(p => {
-    const st = getPromoScheduleStatus(p, today), rng = `${p.startDate ? formatIndoDate(p.startDate) : 'Awal'} – ${p.endDate ? formatIndoDate(p.endDate) : 'Seterusnya'}`;
-    const pill = (p.startDate || p.endDate) ? (st === 'scheduled_now' ? `<span class="schedule-pill live">TERJADWAL HARI INI (${rng})</span>` : st === 'upcoming' ? `<span class="schedule-pill upcoming">JADWAL: ${rng}</span>` : `<span class="schedule-pill expired">SELESAI: ${rng}</span>`) : `<span class="schedule-pill upcoming">DEFAULT (TANPA JADWAL TANGGAL)</span>`;
-    return `<div class="admin-item"><div><strong>${esc(p.title)}</strong>${pill}<small>${esc(p.tag)} · ${esc(p.price||'-')} · ${p.active?'AKTIF':'NONAKTIF'}</small></div><div class="admin-actions"><button type="button" class="mini-btn" onclick="editPromo('${p.id}')">Edit</button><button type="button" class="mini-btn danger" onclick="delItem('promos','${p.id}',adminPromos)">Hapus</button></div></div>`;
-  }).join('') || '<div class="no-poster">Belum ada promo.</div>';
-
-  $('adminContent').innerHTML = `
-    <div class="admin-row"><div><h3>Promo Hari Ini & Penjadwalan Tanggal</h3><p class="hint" style="margin:4px 0 0">Jika ada promo aktif dengan jadwal tanggal cocok hari ini, promo tersebut otomatis tampil. Jika tidak, tampil promo default.</p></div><button type="button" class="add-btn" onclick="editPromo()">＋ TAMBAH PROMO / JADWAL</button></div>
-    <div class="admin-list">${listHtml}</div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-    <div class="admin-row"><div><h3>Poster "Promo Harian & E-Wallet" (Di Bawah Promo Utama)</h3></div></div>
-    <div class="form-grid">
-      <div class="field full"><label class="check"><input id="dwEnabled" type="checkbox" ${dw.enabled !== false ? 'checked' : ''}> Tampilkan kartu Poster Promo Harian & E-Wallet</label></div>
-      <div class="field"><label>JUDUL KARTU POSTER</label><input id="dwTitle" value="${esc(dw.title)}"></div>
-      <div class="field"><label>LABEL BADGE</label><input id="dwTag" value="${esc(dw.tag)}"></div>
-      <div class="field full"><label>KETERANGAN SINGKAT</label><input id="dwSubtitle" value="${esc(dw.subtitle)}"></div>
-      <div class="field full"><label>LINK FOTO POSTER (URL GOOGLE DRIVE)</label><input id="dwImage" value="${esc(dw.image)}" oninput="updateAdminImagePreview('dwImage','dwPreviewBox')"><div class="admin-preview-box" id="dwPreviewBox"></div></div>
-    </div>
-    <div class="form-actions"><button type="button" class="add-btn" onclick="saveDailyWalletPromo()">SIMPAN POSTER PROMO HARIAN</button></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-    <div class="admin-row"><div><h3>Popup Awal Buka / Refresh (Auto-Close 3 Detik)</h3></div><button type="button" class="mini-btn" onclick="closeAdmin();showWelcomePromo(true)">👁 PREVIEW POPUP</button></div>
-    <div class="form-grid">
-      <div class="field full"><label class="check"><input id="spEnabled" type="checkbox" ${sp.enabled !== false ? 'checked' : ''}> Tampilkan popup promo halus saat halaman dibuka</label></div>
-      <div class="field"><label>JUDUL ITEM KHUSUS (CADANGAN)</label><input id="spTitle" value="${esc(sp.title)}"></div>
-      <div class="field"><label>LABEL BADGE</label><input id="spTag" value="${esc(sp.tag)}"></div>
-      <div class="field"><label>HARGA / PENAWARAN</label><input id="spPrice" value="${esc(sp.price)}"></div>
-      <div class="field"><label>FOTO ITEM KHUSUS (URL GOOGLE DRIVE)</label><input id="spImage" value="${esc(sp.image)}" oninput="updateAdminImagePreview('spImage','spPreviewBox')"></div>
-      <div class="field full"><div class="admin-preview-box" id="spPreviewBox"></div></div>
-      <div class="field full"><label>DESKRIPSI SINGKAT</label><textarea id="spDesc">${esc(sp.description)}</textarea></div>
-    </div>
-    <div class="form-actions"><button type="button" class="add-btn" onclick="saveSpecialPopup()">SIMPAN PENGATURAN POPUP</button></div>`;
-  updateAdminImagePreview('dwImage', 'dwPreviewBox'); updateAdminImagePreview('spImage', 'spPreviewBox');
-}
-
-function saveDailyWalletPromo() {
-  data.dailyWalletPromo = { enabled: $('dwEnabled').checked, title: $('dwTitle').value.trim() || 'Promo Setiap Hari di Point Coffee', tag: $('dwTag').value.trim() || 'PROMO PEMBAYARAN HARIAN & E-WALLET', subtitle: $('dwSubtitle').value.trim(), image: $('dwImage').value.trim() };
-  persist('Poster Promo Harian & E-Wallet berhasil disimpan!'); adminPromos();
-}
-function saveSpecialPopup() {
-  data.specialPopup = { enabled: $('spEnabled').checked, title: $('spTitle').value.trim() || 'Item Khusus Promo', tag: $('spTag').value.trim() || 'ITEM KHUSUS PROMO', price: $('spPrice').value.trim(), image: $('spImage').value.trim(), description: $('spDesc').value.trim() };
-  persist('Pengaturan popup promo berhasil disimpan!'); adminPromos();
-}
-function editPromo(id) {
-  const p = (data.promos || []).find(x => x.id === id) || { id: 'promo_' + Date.now(), title: '', tag: 'PROMO TERJADWAL', description: '', price: '', period: '', startDate: '', endDate: '', image: '', active: true };
-  $('adminContent').innerHTML = `
-    <div class="admin-row"><h3>${id ? 'Edit' : 'Tambah'} Promo & Jadwal Tanggal</h3><button type="button" class="close-btn" onclick="adminPromos()">← Kembali</button></div>
-    <div class="form-grid">
-      <div class="field"><label>JUDUL PROMO</label><input id="pTitle" value="${esc(p.title)}"></div>
-      <div class="field"><label>TAG / LABEL</label><input id="pTag" value="${esc(p.tag)}"></div>
-      <div class="field"><label>TANGGAL MULAI (OPSIONAL)</label><input id="pStartDate" type="date" value="${esc(p.startDate||'')}"></div>
-      <div class="field"><label>TANGGAL SELESAI (OPSIONAL)</label><input id="pEndDate" type="date" value="${esc(p.endDate||'')}"></div>
-      <div class="field"><label>HARGA / KETERANGAN</label><input id="pPrice" value="${esc(p.price)}"></div>
-      <div class="field"><label>LABEL PERIODE TEKS</label><input id="pPeriod" value="${esc(p.period)}" placeholder="Contoh: Berlaku hari ini"></div>
-      <div class="field full"><label>FOTO POSTER PROMO (URL GOOGLE DRIVE)</label><input id="pImage" value="${esc(p.image)}" oninput="updateAdminImagePreview('pImage','pPreviewBox')"><div class="admin-preview-box" id="pPreviewBox"></div></div>
-      <div class="field full"><label>DESKRIPSI</label><textarea id="pDesc">${esc(p.description)}</textarea></div>
-      <div class="field full"><label class="check"><input id="pActive" type="checkbox" ${p.active !== false ? 'checked' : ''}> Aktifkan promo ini</label></div>
-    </div>
-    <div class="form-actions"><button type="button" class="add-btn" onclick="savePromo('${p.id}')">SIMPAN PROMO</button></div>`;
-  updateAdminImagePreview('pImage', 'pPreviewBox');
-}
-function savePromo(id) {
-  const title = $('pTitle').value.trim();
-  if (!title) return notify('Judul promo wajib diisi.');
-  const startDate = $('pStartDate').value, endDate = $('pEndDate').value;
-  if (startDate && endDate && startDate > endDate) return notify('Tanggal mulai tidak boleh lebih besar dari tanggal selesai.');
-  const item = { id, title, tag: $('pTag').value.trim() || 'SPECIAL OFFER', startDate, endDate, price: $('pPrice').value.trim(), period: $('pPeriod').value.trim(), image: $('pImage').value.trim(), description: $('pDesc').value.trim(), active: $('pActive').checked };
-  data.promos = data.promos || [];
-  const idx = data.promos.findIndex(x => x.id === id);
-  if (idx >= 0) data.promos[idx] = item; else data.promos.push(item);
-  persist('Promo & jadwal tanggal berhasil disimpan!'); adminPromos();
-}
-
-function adminBarcodes() {
-  const list = data.barcodes || [];
-  $('adminContent').innerHTML = `<div class="admin-row"><h3>Kelola Foto Barcode / QR Code (TikTok, Shopee, Maps, dll)</h3><button type="button" class="add-btn" onclick="editBarcode()">＋ TAMBAH BARCODE</button></div><div class="admin-list">${list.map(b => `<div class="admin-item"><div><strong>${esc(b.title)}</strong><small>${esc(b.subtitle||'-')} · ${b.image?'Foto QR Terpasang':'Belum ada foto QR'} · ${b.active!==false?'AKTIF':'NONAKTIF'}</small></div><div class="admin-actions"><button type="button" class="mini-btn" onclick="editBarcode('${b.id}')">Edit</button><button type="button" class="mini-btn danger" onclick="delItem('barcodes','${b.id}',adminBarcodes)">Hapus</button></div></div>`).join('') || '<div class="no-poster">Belum ada barcode.</div>'}</div>`;
-}
-function editBarcode(id) {
-  const b = (data.barcodes || []).find(x => x.id === id) || { id: 'qr_' + Date.now(), title: '', subtitle: '', image: '', url: '', active: true };
-  $('adminContent').innerHTML = `<div class="admin-row"><h3>${id ? 'Edit' : 'Tambah'} Barcode / QR</h3><button type="button" class="close-btn" onclick="adminBarcodes()">← Kembali</button></div><div class="form-grid"><div class="field"><label>JUDUL BARCODE</label><input id="bTitle" value="${esc(b.title)}" placeholder="Contoh: TikTok Shop & Voucher"></div><div class="field"><label>KETERANGAN SINGKAT</label><input id="bSub" value="${esc(b.subtitle)}" placeholder="Contoh: Scan untuk klaim voucher"></div><div class="field"><label>LINK TUJUAN (OPSIONAL)</label><input id="bUrl" value="${esc(b.url)}" placeholder="https://..."></div><div class="field"><label>LINK FOTO GAMBAR QR CODE (URL GOOGLE DRIVE)</label><input id="bImage" value="${esc(b.image)}" oninput="updateAdminImagePreview('bImage','bPreviewBox')"></div><div class="field full"><label>PREVIEW GAMBAR QR CODE</label><div class="admin-preview-box" id="bPreviewBox"></div></div><div class="field full"><label class="check"><input id="bActive" type="checkbox" ${b.active !== false ? 'checked' : ''}> Tampilkan barcode ini di halaman depan</label></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveBarcode('${b.id}')">SIMPAN BARCODE</button></div>`;
-  updateAdminImagePreview('bImage', 'bPreviewBox');
-}
-function saveBarcode(id) {
-  const title = $('bTitle').value.trim();
-  if (!title) return notify('Judul barcode wajib diisi.');
-  const item = { id, title, subtitle: $('bSub').value.trim(), url: $('bUrl').value.trim(), image: $('bImage').value.trim(), active: $('bActive').checked };
-  data.barcodes = data.barcodes || [];
-  const idx = data.barcodes.findIndex(x => x.id === id);
-  if (idx >= 0) data.barcodes[idx] = item; else data.barcodes.push(item);
-  persist('Barcode berhasil disimpan!'); adminBarcodes();
-}
-
-function adminCategories() {
-  $('adminContent').innerHTML = `<div class="admin-row"><h3>Poster Per Kategori Menu (Geser Kanan-Kiri & Klik Perbesar)</h3></div><div class="admin-list">${(data.categories||[]).map(c => `<div class="admin-item"><div><strong>${esc(c.name)}</strong><small>${c.image?'Poster terpasang':'Belum ada poster'}</small></div><div class="admin-actions"><button type="button" class="mini-btn" onclick="editCategoryPoster('${c.id}')">Atur Poster</button></div></div>`).join('')}</div>`;
-}
-function editCategoryPoster(id) {
-  const c = (data.categories || []).find(x => x.id === id);
-  if (!c) return;
-  $('adminContent').innerHTML = `<div class="admin-row"><h3>Poster Kategori: ${esc(c.name)}</h3><button type="button" class="close-btn" onclick="adminCategories()">← Kembali</button></div><div class="form-grid"><div class="field full"><label>LINK FOTO POSTER KATEGORI (URL GOOGLE DRIVE)</label><input id="catImg" value="${esc(c.image)}" placeholder="https://lh3.googleusercontent.com/d/..." oninput="updateAdminImagePreview('catImg','catPreviewBox')"></div><div class="field full"><label>LIVE PREVIEW POSTER KATEGORI</label><div class="admin-preview-box" id="catPreviewBox"></div></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveCategoryPoster('${c.id}')">SIMPAN POSTER</button></div>`;
-  updateAdminImagePreview('catImg', 'catPreviewBox');
-}
-function saveCategoryPoster(id) { const c = (data.categories || []).find(x => x.id === id); if (!c) return; c.image = $('catImg').value.trim(); persist('Poster kategori berhasil disimpan!'); adminCategories(); }
-
-/* ==================== ADMIN KONTAK & JADWAL BARISTA HARIAN ==================== */
-function adminContacts() {
-  const today = getTodayYMD();
-  const list = data.contacts || [];
-  $('adminContent').innerHTML = `
-    <div class="admin-row">
-      <div>
-        <h3>Kelola Barista & Jadwal Shift Harian</h3>
-        <p class="hint" style="margin:4px 0 0">Atur jadwal shift mingguan (Pagi, Sore, Libur) serta override tanggal tertentu. Halaman depan otomatis menampilkan barista yang bertugas pada <b>${esc(formatFullTodayLabel(today))}</b>.</p>
-      </div>
-      <button type="button" class="add-btn" onclick="editContact()">＋ TAMBAH BARISTA</button>
-    </div>
-    <div class="admin-list">
-      ${list.map((c, idx) => {
-        const schedToday = getBaristaScheduleForDate(c, today);
-        const sched = normalizeWeeklySchedule(c.weeklySchedule, idx);
-        const weekSummary = DAY_KEYS.map(k => `${DAY_LABELS[k].slice(0,3)}:${sched[k]}`).join(' · ');
-        const pillClass = schedToday.mode === 'Libur' ? 'off' : 'live';
-        return `<div class="admin-item">
-          <div>
-            <strong>${esc(c.name)}</strong>
-            <span class="schedule-pill ${pillClass}">HARI INI: ${esc(schedToday.mode.toUpperCase())}${schedToday.source === 'override' ? ' (OVERRIDE)' : ''}</span>
-            <small>Specialty: ${esc(c.specialty || '-')} · ${esc((c.platform || 'whatsapp').toUpperCase())}: ${esc(c.phone || '-')}</small>
-            <small style="color:#b7cebe">Jadwal Mingguan: ${esc(weekSummary)}</small>
-          </div>
-          <div class="admin-actions">
-            <button type="button" class="mini-btn" onclick="editContact('${c.id}')">Edit & Jadwal</button>
-            <button type="button" class="mini-btn danger" onclick="delItem('contacts','${c.id}',adminContacts)">Hapus</button>
-          </div>
-        </div>`;
-      }).join('') || '<div class="no-poster">Belum ada barista.</div>'}
-    </div>`;
-}
-
-function editContact(id) {
-  const existingIdx = (data.contacts || []).findIndex(x => x.id === id);
-  const c = existingIdx >= 0 ? data.contacts[existingIdx] : {
-    id: 'c_' + Date.now(), name: '', role: 'Barista', shift: 'Pagi • Active', slot: 'left',
-    specialty: 'Latte Art', platform: 'whatsapp', phone: '', label: 'Hubungi via WhatsApp',
-    weeklySchedule: normalizeWeeklySchedule(null, (data.contacts || []).length),
-    dateOverrides: {}
-  };
-  const sched = normalizeWeeklySchedule(c.weeklySchedule, existingIdx >= 0 ? existingIdx : 0);
-  const overridesObj = (c.dateOverrides && typeof c.dateOverrides === 'object') ? c.dateOverrides : {};
-  const overrideEntries = Object.entries(overridesObj).sort((a, b) => b[0].localeCompare(a[0]));
-  const defaultOverrideDate = getTodayYMD();
-
-  $('adminContent').innerHTML = `
-    <div class="admin-row">
-      <h3>${id ? 'Edit Barista & Jadwal' : 'Tambah Barista Baru'}</h3>
-      <button type="button" class="close-btn" onclick="adminContacts()">← Kembali</button>
-    </div>
-    <div class="form-grid">
-      <div class="field"><label>NAMA BARISTA</label><input id="cName" value="${esc(c.name)}" placeholder="Contoh: Fauzan"></div>
-      <div class="field"><label>SPECIALTY / KEAHLIAN</label><input id="cSpec" value="${esc(c.specialty || '')}" placeholder="Contoh: Latte Art / Manual Brew"></div>
-      <div class="field"><label>PLATFORM CHAT</label><select id="cPlat"><option value="whatsapp" ${c.platform !== 'telegram' ? 'selected' : ''}>WhatsApp</option><option value="telegram" ${c.platform === 'telegram' ? 'selected' : ''}>Telegram</option></select></div>
-      <div class="field"><label>NOMOR WHATSAPP / USERNAME TELEGRAM</label><input id="cPhone" value="${esc(c.phone)}" placeholder="628123456789 atau @username"></div>
-      <div class="field"><label>POSISI KARTU UTAMA</label><select id="cSlot"><option value="left" ${c.slot === 'left' ? 'selected' : ''}>Kartu Kiri (Shift Pagi)</option><option value="right" ${c.slot === 'right' ? 'selected' : ''}>Kartu Kanan (Shift Sore)</option><option value="more" ${c.slot === 'more' ? 'selected' : ''}>More On Duty (Daftar Tambahan)</option></select></div>
-      <div class="field"><label>STATUS / SHIFT DEFAULT</label><input id="cShift" value="${esc(c.shift)}" placeholder="Contoh: Pagi • Active atau Sore • Online"></div>
-      <div class="field full"><label>TEKS TOMBOL CHAT</label><input id="cLabel" value="${esc(c.label)}" placeholder="Contoh: Hubungi via WhatsApp atau Chat via"></div>
-
-      <div class="field full">
-        <div class="shift-matrix-box">
-          <div class="shift-matrix-head">
-            <label style="margin:0;color:#4ade80;font-size:10px;letter-spacing:.7px">JADWAL SHIFT MINGGUAN (SENIN – MINGGU)</label>
-            <span class="hint" style="margin:0">Pilih Pagi, Sore, atau Libur per hari</span>
-          </div>
-          <div class="shift-matrix-grid">
-            ${DAY_KEYS.map(dayKey => `
-              <div class="shift-day-cell">
-                <label for="sched_${dayKey}">${DAY_LABELS[dayKey]}</label>
-                <select id="sched_${dayKey}">
-                  <option value="Pagi" ${sched[dayKey] === 'Pagi' ? 'selected' : ''}>Pagi</option>
-                  <option value="Sore" ${sched[dayKey] === 'Sore' ? 'selected' : ''}>Sore</option>
-                  <option value="Libur" ${sched[dayKey] === 'Libur' ? 'selected' : ''}>Libur</option>
-                </select>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-
-      <div class="field full">
-        <div class="shift-matrix-box">
-          <div class="shift-matrix-head">
-            <label style="margin:0;color:#4ade80;font-size:10px;letter-spacing:.7px">OVERRIDE TANGGAL TERTENTU (TUKAR SHIFT / LIBUR KHUSUS)</label>
-            <span class="hint" style="margin:0">Prioritas tertinggi pada tanggal yang dipilih</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-            <input type="date" id="overrideDateInp" value="${defaultOverrideDate}" style="background:#07120a;border:1px solid #24452d;color:#fff;border-radius:8px;padding:8px 10px;font-size:11px;color-scheme:dark">
-            <select id="overrideModeInp" style="background:#07120a;border:1px solid #24452d;color:#fff;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700">
-              <option value="Pagi">Pagi</option>
-              <option value="Sore">Sore</option>
-              <option value="Libur">Libur</option>
-            </select>
-            <button type="button" class="add-btn" onclick="addContactDateOverride()">+ SET TANGGAL</button>
-          </div>
-          <div id="overrideListBox" class="admin-list">
-            ${renderOverrideRowsHtml(overridesObj)}
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="form-actions"><button type="button" class="add-btn" onclick="saveContact('${c.id}')">SIMPAN BARISTA & JADWAL</button></div>`;
-
-  window.__tempContactOverrides = { ...overridesObj };
-}
-
-function renderOverrideRowsHtml(overridesObj) {
-  const entries = Object.entries(overridesObj || {}).sort((a, b) => b[0].localeCompare(a[0]));
-  if (!entries.length) {
-    return `<div class="hint" style="margin:0">Belum ada override tanggal khusus untuk barista ini.</div>`;
-  }
-  return entries.map(([ymd, mode]) => `
-    <div class="admin-item" style="padding:8px 10px">
-      <div><strong>${esc(formatFullTodayLabel(ymd))}</strong> <span class="schedule-pill ${mode === 'Libur' ? 'off' : 'live'}">${esc(mode.toUpperCase())}</span></div>
-      <button type="button" class="mini-btn danger" onclick="removeContactDateOverride('${esc(ymd)}')">Hapus</button>
-    </div>
-  `).join('');
-}
-
-function addContactDateOverride() {
-  const ymd = $('overrideDateInp')?.value;
-  const mode = $('overrideModeInp')?.value || 'Pagi';
-  if (!ymd) return notify('Pilih tanggal terlebih dahulu.');
-  window.__tempContactOverrides = window.__tempContactOverrides || {};
-  window.__tempContactOverrides[ymd] = normalizeShiftMode(mode, 'Pagi');
-  $('overrideListBox').innerHTML = renderOverrideRowsHtml(window.__tempContactOverrides);
-}
-
-function removeContactDateOverride(ymd) {
-  if (!window.__tempContactOverrides) return;
-  delete window.__tempContactOverrides[ymd];
-  $('overrideListBox').innerHTML = renderOverrideRowsHtml(window.__tempContactOverrides);
-}
-
-function saveContact(id) {
-  const name = $('cName').value.trim();
-  if (!name) return notify('Nama barista wajib diisi.');
-  const weeklySchedule = {};
-  DAY_KEYS.forEach(k => {
-    weeklySchedule[k] = normalizeShiftMode($(`sched_${k}`)?.value, 'Pagi');
-  });
-  const dateOverrides = { ...(window.__tempContactOverrides || {}) };
-
-  const item = {
-    id,
-    name,
-    role: 'Barista',
-    specialty: $('cSpec').value.trim() || 'Coffee & Beverages',
-    platform: $('cPlat').value,
-    phone: $('cPhone').value.trim(),
-    slot: $('cSlot').value,
-    shift: $('cShift').value.trim() || 'Pagi • Active',
-    label: $('cLabel').value.trim() || ($('cPlat').value === 'telegram' ? 'Chat via Telegram' : 'Hubungi via WhatsApp'),
-    weeklySchedule,
-    dateOverrides
-  };
-  data.contacts = data.contacts || [];
-  const idx = data.contacts.findIndex(x => x.id === id);
-  if (idx >= 0) data.contacts[idx] = item; else data.contacts.push(item);
-  window.__tempContactOverrides = null;
-  persist('Data barista & jadwal shift berhasil disimpan!');
-  adminContacts();
-}
-
-function adminExtras() {
-  const list = normalizeExtrasList(data.extras);
-  $('adminContent').innerHTML = `
-    <div class="admin-row"><div><h3>Kelola Menu Tambahan ("Extra Your Way")</h3><p class="hint" style="margin:4px 0 0">Total ${list.length} item aktif. Tambah, edit, atau hapus item tambahan secara langsung.</p></div><button type="button" class="add-btn" onclick="editExtra(-1)">＋ TAMBAH EXTRA</button></div>
-    <div class="admin-list">${list.map((x, i) => `<div class="admin-item"><div><strong>${esc(x.name)} (${esc(x.price)})</strong><small>${esc(x.desc||'-')}</small></div><div class="admin-actions"><button type="button" class="mini-btn" onclick="editExtra(${i})">Edit</button><button type="button" class="mini-btn danger" onclick="deleteExtraItem(${i})">Hapus</button></div></div>`).join('')}</div>`;
-}
-function editExtra(idx) {
-  const list = normalizeExtrasList(data.extras);
-  const item = idx >= 0 && list[idx] ? list[idx] : { name: '', price: '+3K', desc: '' };
-  $('adminContent').innerHTML = `
-    <div class="admin-row"><h3>${idx >= 0 ? 'Edit' : 'Tambah'} Item Extra Your Way</h3><button type="button" class="close-btn" onclick="adminExtras()">← Kembali</button></div>
-    <div class="form-grid">
-      <div class="field"><label>NAMA ITEM EXTRA</label><input id="exName" value="${esc(item.name)}" placeholder="Contoh: Oat Milk"></div>
-      <div class="field"><label>HARGA / TAMBAHAN</label><input id="exPrice" value="${esc(item.price)}" placeholder="Contoh: +4K"></div>
-      <div class="field full"><label>KETERANGAN SINGKAT</label><input id="exDesc" value="${esc(item.desc)}" placeholder="Contoh: Milk alternative"></div>
-    </div>
-    <div class="form-actions"><button type="button" class="add-btn" onclick="saveExtraItem(${idx})">SIMPAN EXTRA</button></div>`;
-}
-function saveExtraItem(idx) {
-  const name = $('exName').value.trim(), price = $('exPrice').value.trim(), desc = $('exDesc').value.trim();
-  if (!name || !price) return notify('Nama dan harga item extra wajib diisi.');
-  const list = normalizeExtrasList(data.extras);
-  const entry = { name, price, desc };
-  if (idx >= 0 && idx < list.length) list[idx] = entry; else list.push(entry);
-  data.extras = list;
-  persist('Item Extra Your Way berhasil disimpan!'); adminExtras();
-}
-function deleteExtraItem(idx) {
-  const list = normalizeExtrasList(data.extras);
-  if (idx < 0 || idx >= list.length) return;
-  list.splice(idx, 1);
-  data.extras = list;
-  persist('Item Extra Your Way berhasil dihapus!'); adminExtras();
-}
-
-function adminVideo() {
-  const v = data.promoVideo || {};
-  $('adminContent').innerHTML = `<div class="admin-row"><h3>Kelola Video Promo</h3></div><div class="form-grid"><div class="field full"><label class="check"><input id="vActive" type="checkbox" ${v.active !== false ? 'checked' : ''}> Tampilkan bagian Video Promo di halaman depan</label></div><div class="field"><label>JUDUL VIDEO</label><input id="vTitle" value="${esc(v.title||'')}"></div><div class="field"><label>TEKS TOMBOL CTA</label><input id="vCtaText" value="${esc(v.ctaText||'')}"></div><div class="field full"><label>LINK GOOGLE DRIVE VIDEO (PREVIEW / VIEW LINK)</label><input id="vUrl" value="${esc(v.url||'')}"></div><div class="field full"><label>LINK TOMBOL CTA</label><input id="vCtaUrl" value="${esc(v.ctaUrl||'')}"></div><div class="field full"><label>DESKRIPSI SINGKAT</label><textarea id="vSub">${esc(v.subtitle||'')}</textarea></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveVideo()">SIMPAN VIDEO PROMO</button></div>`;
-}
-function saveVideo() { data.promoVideo = { active: $('vActive').checked, title: $('vTitle').value.trim(), subtitle: $('vSub').value.trim(), url: $('vUrl').value.trim(), ctaText: $('vCtaText').value.trim(), ctaUrl: $('vCtaUrl').value.trim() }; persist('Video promo berhasil disimpan!'); adminVideo(); }
-
-function adminSettings() {
-  const s = data.settings || {};
-  $('adminContent').innerHTML = `<div class="admin-row"><h3>Pengaturan Link & PIN</h3></div><div class="form-grid"><div class="field"><label>LINK TIKTOK</label><input id="sTiktok" value="${esc(s.tiktok||'')}"></div><div class="field"><label>LINK SHOPEE</label><input id="sShopee" value="${esc(s.shopee||'')}"></div><div class="field"><label>LINK GOOGLE MAPS</label><input id="sMaps" value="${esc(s.maps||'')}"></div><div class="field"><label>PIN BARU ADMIN (MIN. 4 KARAKTER)</label><input id="sPin" value="${esc(s.pin||'123456')}"></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveSettings()">SIMPAN PENGATURAN</button><button type="button" class="mini-btn danger" onclick="resetDemo()">RESET DEFAULT</button></div>`;
-}
-function saveSettings() {
-  const pin = $('sPin').value.trim();
-  if (pin.length < 4) return notify('PIN minimal 4 karakter.');
-  data.settings = { tiktok: $('sTiktok').value.trim(), shopee: $('sShopee').value.trim(), maps: $('sMaps').value.trim(), pin };
-  adminPinSession = pin; persist('Pengaturan tersimpan!');
-}
-function delItem(col, id, cb) { data[col] = (data[col] || []).filter(x => x.id !== id); persist('Item dihapus.'); cb(); }
-function resetDemo() {
-  if (confirm('Kembalikan data ke pengaturan awal?')) {
-    data = clone(starter);
-    localStorage.setItem(STORE, JSON.stringify(sanitizeFirestorePayload(data)));
-    renderAll(); adminSettings(); notify('Direset ke default.');
-  }
+  $('vipLoginSec').style.display = 'block'; $('vipLoginBtn').textContent = "MASUK / CEK KARTU VIP ↗";
+  $('vipPhoneInput').value = ''; $('vipNameInput').value = ''; if ($('vipUniqueCodeInput')) $('vipUniqueCodeInput').value = '';
 }
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    if ($('whitePopup')?.classList.contains('show')) {
-      const canCancel = !$('wpCancelBtn')?.style.display.includes('none');
-      if (canCancel) closeWhitePopup(false);
-    } else if ($('heroZoomModal')?.classList.contains('show')) {
-      closeHeroZoom();
-    } else if ($('qrZoomModal')?.classList.contains('show')) {
-      closeQrZoom();
-    } else if ($('welcomePromoModal')?.classList.contains('show')) {
-      closeWelcomePromo();
-    } else if ($('adminModal')?.classList.contains('show')) {
-      closeAdmin();
-    }
+    if ($('whitePopup')?.classList.contains('show')) { if (!$('wpCancelBtn')?.style.display.includes('none')) closeWhitePopup(false); }
+    else if ($('heroZoomModal')?.classList.contains('show')) closeHeroZoom();
+    else if ($('qrZoomModal')?.classList.contains('show')) closeQrZoom();
+    else if ($('welcomePromoModal')?.classList.contains('show')) closeWelcomePromo();
   }
   if ($('heroZoomModal')?.classList.contains('show')) {
     if (e.key === 'ArrowLeft') stepHeroZoom(-1);
@@ -2979,16 +1418,11 @@ document.addEventListener('keydown', e => {
 });
 
 Object.assign(window, {
-  openAdmin, closeAdmin, loginAdmin, switchTab, saveHeroImages, editPromo, savePromo, saveDailyWalletPromo, saveSpecialPopup,
-  editBarcode, saveBarcode, editCategoryPoster, saveCategoryPoster, editContact, saveContact,
-  addContactDateOverride, removeContactDateOverride,
-  editExtra, saveExtraItem, deleteExtraItem, saveVideo, saveSettings, delItem, resetDemo,
   setFilter, openZoom, closeQrZoom, openHeroZoom, stepHeroZoom, closeHeroZoom, stepHeroSlide, goToHeroSlide,
   closeWelcomePromo, openPromoFromPopup, showWelcomePromo, revealFullWebsite,
   openVipModal, closeVipModal, openVipInfo, handleVipAuth, resetVipRegisterState, startVipScanner, stopVipScanner,
-  toggleVipUniqueCodeDrawer, submitVipUniqueCode, confirmVipClaim, logoutVip, openBaristaPinPopup, backFromBaristaQr,
-  toggleVipHistoryList, handleVipCardScroll, scrollVipCardTo, closeWhitePopup,
-  onBaristaMemberSearchInput, changeBaristaMemberPage, deleteVipMemberByDocId, deleteVipMemberStatus
+  toggleVipUniqueCodeDrawer, submitVipUniqueCode, confirmVipClaim, logoutVip,
+  toggleVipHistoryList, handleVipCardScroll, scrollVipCardTo, closeWhitePopup
 });
 
 renderAll();
