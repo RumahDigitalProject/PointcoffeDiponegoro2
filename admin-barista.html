@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07120a">
+<title>Portal Barista & Dashboard — Point Coffee Diponegoro 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#07120a;--surface:#0c1c11;--surface2:#122818;--line:#1f3d27;--text:#f3f8f4;--muted:#9cb5a3;--lime:#16a34a;--lime2:#15803d;--shadow:0 18px 55px #0007}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100dvh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#0c7d32 .6px,transparent .6px);background-size:22px 22px;z-index:-1}
+a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.topbar{height:4px;background:linear-gradient(90deg,#0c7d32,#22c55e,#ffad72)}
+.container{width:min(1060px,calc(100% - 32px));margin:auto;padding:22px 0 48px}
+.portal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 18px;box-shadow:var(--shadow)}
+.brand-box{display:flex;align-items:center;gap:11px}
+.brand-badge{width:40px;height:40px;border-radius:12px;background:#0c7d32;color:#fff;font:800 17px "Space Grotesk";display:grid;place-items:center}
+.brand-box strong{display:block;font:700 14px "Space Grotesk"}
+.brand-box small{display:block;font-size:10px;color:var(--muted)}
+.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-pill{background:var(--surface2);color:#e2f5e9;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:10.5px;font-weight:800;text-decoration:none}
+.nav-pill:hover{border-color:#22c55e;color:#4ade80}
+.nav-pill.danger{background:#3b1917;border-color:#7f2d27;color:#fca5a5}
+
+.auth-card{max-width:410px;margin:42px auto;background:var(--surface);border:1px solid #285435;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.kicker{color:#4ade80;font-size:9.5px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.auth-card h1{font:700 22px "Space Grotesk";margin:6px 0 6px}
+.hint{color:var(--muted);font-size:10.5px;line-height:1.6}
+.field{display:grid;gap:6px;margin-top:12px}
+.field label{font-size:9.5px;letter-spacing:.7px;color:#bdd2c3;font-weight:900}
+.field input,.field select,.field textarea{width:100%;background:#07120a;border:1px solid #24452d;color:#fff;border-radius:10px;padding:11px;outline:none;font-size:11.5px}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#22c55e}
+.field input[type=checkbox]{width:auto;accent-color:#16a34a}
+.field input[type=date]{color-scheme:dark}
+.check{display:flex;align-items:center;gap:8px;color:#c4d8ca;font-size:11px}
+
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 14px}
+.mode-btn{background:var(--surface);color:#c3d6c8;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;text-align:left;transition:.2s}
+.mode-btn strong{display:block;font:700 14px "Space Grotesk";color:#fff}
+.mode-btn small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.mode-btn.active{background:#0e2918;border-color:#22c55e;box-shadow:0 8px 24px rgba(12,125,50,.22)}
+.mode-btn.active small{color:#4ade80}
+
+.panel-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.barista-box{max-width:560px;margin:0 auto;text-align:center}
+.barista-code-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.barista-code-chip{background:#07140d;border:1px solid #245439;border-radius:10px;padding:8px 6px;font:800 11.5px monospace;color:#4ade80;letter-spacing:.7px;text-align:center}
+.code-editor-row{display:flex;gap:8px;margin-top:10px}
+.code-editor-row input{flex:1;background:#07140d;border:1px solid #24452d;color:#fff;border-radius:10px;padding:9px 11px;font-size:11px;font-family:monospace}
+
+.barista-member-panel{margin-top:18px;padding-top:16px;border-top:1px dashed #214531;text-align:left}
+.barista-member-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.barista-member-head strong{font:700 14px "Space Grotesk"}
+.barista-member-count{font-size:10px;font-weight:800;color:#4ade80;background:#122d1e;border:1px solid #245439;padding:3px 9px;border-radius:999px}
+.barista-search-input{width:100%;padding:9px 12px;background:#07140d;border:1px solid #214632;border-radius:11px;color:#fff;font-size:11.5px;outline:none;margin-bottom:10px}
+.barista-member-list{display:grid;gap:8px;max-height:360px;overflow-y:auto}
+.barista-member-item{background:#08170f;border:1px solid #1a3a28;border-radius:13px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.barista-member-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.barista-member-name{font:700 12.5px "Space Grotesk";display:block}
+.barista-member-phone{font-size:10.5px;color:var(--muted);font-family:monospace}
+.barista-member-badges{display:flex;flex-wrap:wrap;gap:5px}
+.bm-badge{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:7px;background:#11291c;color:#d6eee0;border:1px solid #244b35}
+.bm-badge.stamp{color:#4ade80;background:#0e2b1b;border-color:#1c5937}
+.bm-badge.redeem{color:#fde68a;background:#2b220d;border-color:#695119}
+.barista-member-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9.5px;color:#8ca696}
+.bm-del-btn{background:#471c19;color:#fca5a5;border:1px solid #7f2d27;border-radius:8px;padding:5px 9px;font-size:9.5px;font-weight:800}
+.bm-del-btn:hover{background:#991b1b;color:#fff}
+.barista-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #183525}
+.bm-page-btn{background:#122b1d;color:#4ade80;border:1px solid #245439;border-radius:9px;padding:6px 11px;font-size:10.5px;font-weight:800}
+.bm-page-btn:hover:not(:disabled){background:#0c7d32;color:#fff}
+.bm-page-info{font-size:10.5px;font-weight:700;color:#b7cebe}
+
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn,.mini-btn,.close-btn{background:transparent;color:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:10px;font-weight:800}
+.tab-btn.active{background:#0c7d32;border-color:#0c7d32}
+.add-btn{background:#0c7d32;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:10.5px;font-weight:900}
+.add-btn:hover{background:#096528}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.admin-row h2,.admin-row h3{font:700 17px "Space Grotesk";margin:0}
+.admin-list{display:grid;gap:8px}
+.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#132919;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.admin-item strong{font-size:11.5px}.admin-item small{display:block;color:var(--muted);font-size:9.5px;margin-top:4px;line-height:1.45}
+.admin-actions{display:flex;gap:6px;flex-shrink:0}
+.mini-btn.danger{background:#492b27;color:#ffb4a8}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field.full{grid-column:1/-1}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;flex-wrap:wrap}
+.admin-preview-box{margin-top:6px;background:#07120a;border:1px dashed #285435;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:90px;text-align:center}
+.admin-preview-box.has-img{border-style:solid;border-color:#16a34a66}
+.admin-preview-box img{max-width:100%;max-height:200px;border-radius:10px;object-fit:contain;display:block;background:#040b06}
+.admin-preview-status{font-size:9.5px;color:var(--muted);font-weight:700}.admin-preview-status.ok{color:#4ade80}.admin-preview-status.err{color:#fca5a5}
+.admin-hero-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;width:100%}
+.admin-hero-thumb{background:#0b1a10;border:1px solid #1f3d27;border-radius:11px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.admin-hero-thumb img{width:100%;height:105px;object-fit:contain;border-radius:7px;background:#040b06}.admin-hero-thumb span{font-size:9px;font-weight:800;color:#4ade80}
+.schedule-pill{display:inline-block;padding:2px 7px;border-radius:6px;font-size:8.5px;font-weight:900;margin-left:5px}
+.schedule-pill.live{background:#0c7d32;color:#fff}.schedule-pill.upcoming{background:#1e3a2f;color:#4ade80;border:1px solid #16a34a55}.schedule-pill.expired{background:#3f2220;color:#fca5a5}.schedule-pill.off{background:#332619;color:#fbbf24;border:1px solid #d9770655}
+.shift-matrix-box{background:#07120a;border:1px solid #24452d;border-radius:14px;padding:12px}
+.shift-matrix-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.shift-matrix-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.shift-day-cell{background:#102416;border:1px solid #1f3d27;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.shift-day-cell label{font-size:9.5px;font-weight:900;color:#4ade80}
+.shift-day-cell select{width:100%;background:#07120a;border:1px solid #285435;color:#fff;border-radius:7px;padding:7px 6px;font-size:10px;font-weight:700}
+.no-poster{padding:28px 14px;text-align:center;color:var(--muted);font-size:11.5px}
+.toast{position:fixed;z-index:100;bottom:22px;left:50%;transform:translateX(-50%);background:#0c7d32;color:#fff;border:1px solid #4ade8040;border-radius:12px;padding:11px 16px;font-size:11px;font-weight:900;display:none;box-shadow:var(--shadow)}.toast.show{display:block}
+@media(max-width:760px){.form-grid,.mode-switch{grid-template-columns:1fr}.shift-matrix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="container">
+  <div class="portal-head">
+    <div class="brand-box">
+      <div class="brand-badge">PC</div>
+      <div>
+        <strong>OTORISASI BARISTA & DASHBOARD</strong>
+        <small>Point Coffee Diponegoro 2 • Terhubung Firebase Auth & Firestore</small>
+      </div>
+    </div>
+    <div class="head-actions">
+      <a class="nav-pill" href="index.html">← Kembali ke Web Utama</a>
+      <button type="button" class="nav-pill danger" id="logoutPortalBtn" style="display:none" onclick="logoutPortal()">Keluar Sesi</button>
+    </div>
+  </div>
+
+  <!-- FORM LOGIN TERAUTENTIKASI FIREBASE -->
+  <div class="auth-card" id="authCard">
+    <div class="kicker">RESTRICTED ACCESS</div>
+    <h1>Login Barista & Admin</h1>
+    <p class="hint">Sandi diverifikasi langsung melalui <b>Firebase Authentication</b> dan aturan keamanan Firestore—tidak disimpan di kode HTML publik.</p>
+    <div class="field">
+      <label>EMAIL AKUN (BARISTA / ADMIN)</label>
+      <input type="email" id="authEmail" placeholder="contoh: barista@pointcoffee.local" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>SANDI / PIN RAHASIA</label>
+      <input type="password" id="authPassword" placeholder="Masukkan sandi dari database Auth" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();handlePortalLogin();}">
+    </div>
+    <button type="button" class="add-btn" id="authSubmitBtn" style="width:100%;padding:13px;margin-top:16px" onclick="handlePortalLogin()">MASUK KE PORTAL AMAN ↗</button>
+  </div>
+
+  <!-- AREA SETELAH LOGIN BERHASIL -->
+  <div id="portalWorkspace" style="display:none">
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="btnModeBarista" onclick="setWorkspaceMode('barista')">
+        <strong>1. Otorisasi & Portal Barista</strong>
+        <small>QR resmi, kode unik tersimpan di DB & kelola member VIP</small>
+      </button>
+      <button type="button" class="mode-btn" id="btnModeAdmin" onclick="setWorkspaceMode('admin')">
+        <strong>2. Dashboard Pengaturan Web</strong>
+        <small>Hero, promo, jadwal shift barista, poster menu & extra</small>
+      </button>
+    </div>
+
+    <!-- FITUR 1: OTORISASI BARISTA -->
+    <div class="panel-card" id="baristaWorkspace">
+      <div class="barista-box">
+        <div style="background:#0c7d322b;border:1px solid #16a34a55;border-radius:14px;padding:12px;margin-bottom:14px">
+          <div style="font-weight:900;font-size:13.5px;color:#4ade80">QR Code Resmi Barista</div>
+          <div style="font-size:11px;color:#9cb5a3;margin-top:3px">Scan QR di bawah menggunakan HP customer untuk menambah stamp.</div>
+        </div>
+        <div style="background:#fff;padding:14px;border-radius:18px;display:inline-block;margin:auto">
+          <div id="baristaQrCanvas"></div>
+        </div>
+
+        <div style="background:#0a180f;border:1px solid #1b3b29;border-radius:14px;padding:13px;margin-top:14px;text-align:left">
+          <div style="font-size:9.5px;color:#9cb5a3;letter-spacing:1px;font-weight:800">KODE UNIK BARISTA (TERSIMPAN DI FIRESTORE):</div>
+          <div class="barista-code-chips" id="dbCodeChips"></div>
+          <div class="code-editor-row">
+            <input type="text" id="newUniqueCodeInput" maxlength="20" placeholder="Tambah/ubah kode unik (pisah koma)">
+            <button type="button" class="add-btn" onclick="saveUniqueCodesToDb()">Simpan Kode</button>
+          </div>
+        </div>
+
+        <div class="barista-member-panel">
+          <div class="barista-member-head">
+            <strong>Daftar Member VIP</strong>
+            <span class="barista-member-count" id="baristaMemberCountBadge">0 Member</span>
+          </div>
+          <input type="text" id="baristaMemberSearch" class="barista-search-input" placeholder="Cari nama atau nomor WhatsApp member..." oninput="onBaristaMemberSearchInput()">
+          <div class="barista-member-list" id="baristaMemberList">
+            <div class="no-poster" style="padding:18px 10px">Memuat data member VIP...</div>
+          </div>
+          <div class="barista-pagination" id="baristaMemberPagination" style="display:none">
+            <button type="button" class="bm-page-btn" id="bmPrevPageBtn" onclick="changeBaristaMemberPage(-1)">← Prev</button>
+            <span class="bm-page-info" id="bmPageInfo">Hal 1 / 1</span>
+            <button type="button" class="bm-page-btn" id="bmNextPageBtn" onclick="changeBaristaMemberPage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FITUR 2: DASHBOARD WEB -->
+    <div class="panel-card" id="adminWorkspace" style="display:none">
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="hero" onclick="switchTab('hero')">Hero Freshly Made</button>
+        <button type="button" class="tab-btn" data-tab="promos" onclick="switchTab('promos')">Promo Hari Ini</button>
+        <button type="button" class="tab-btn" data-tab="barcodes" onclick="switchTab('barcodes')">Barcode & QR</button>
+        <button type="button" class="tab-btn" data-tab="categories" onclick="switchTab('categories')">Poster Kategori</button>
+        <button type="button" class="tab-btn" data-tab="contacts" onclick="switchTab('contacts')">Kontak & Jadwal Barista</button>
+        <button type="button" class="tab-btn" data-tab="extras" onclick="switchTab('extras')">Additional</button>
+        <button type="button" class="tab-btn" data-tab="video" onclick="switchTab('video')">Video Promo</button>
+        <button type="button" class="tab-btn" data-tab="settings" onclick="switchTab('settings')">Pengaturan Link</button>
+      </div>
+      <div id="adminContent"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDFzNlA4DWy-CFYrEstMX1ylhJ0iRzW2ZM",
+  authDomain: "poin-coffee-web.firebaseapp.com",
+  projectId: "poin-coffee-web",
+  storageBucket: "poin-coffee-web.firebasestorage.app",
+  messagingSenderId: "28264873600",
+  appId: "1:28264873600:web:33483a8b2790ad78c9f065"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const STORE_DOC_REF = doc(db, "storeConfig", "diponegoro2");
+const SECRETS_DOC_REF = doc(db, "adminSecrets", "baristaAuth");
+const VIP_COLLECTION_REF = collection(db, "vipMembers");
+const getVipMemberRef = (phone) => doc(db, "vipMembers", phone);
+const VIP_SECRET_QR = "POINTCOFFEE_DIPONEGORO2_SECRET";
+const VIP_HISTORY_STORE = "pointcoffee_vip_history_v1";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const asset = p => p ? (p.startsWith('data:') || p.startsWith('http') ? p : 'assets/' + p) : '';
+const clone = x => JSON.parse(JSON.stringify(x));
+
+let isAuthenticated = false;
+let unsubStore = null, unsubMembers = null, unsubSecrets = null;
+let allVipMembersCache = [], baristaMemberCurrentPage = 1;
+const BARISTA_MEMBERS_PER_PAGE = 20;
+let baristaCodesList = ["2015703939", "2015154703", "2015574701"];
+let qrGenerated = false;
+
+const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+const DAY_LABELS = { mon: 'Senin', tue: 'Selasa', wed: 'Rabu', thu: 'Kamis', fri: 'Jumat', sat: 'Sabtu', sun: 'Minggu' };
+
+const categoriesList = [
+  { id: 'cat2', name: 'Coffee Series', image: '', active: true },
+  { id: 'cat3', name: 'Kopikano', image: '', active: true },
+  { id: 'cat4', name: 'Milk Series', image: 'https://lh3.googleusercontent.com/d/1TNuy0S9ZBMM7y_kB3R-hOE4cm3w5RFHM', active: true },
+  { id: 'cat5', name: 'Frappe Series', image: '', active: true },
+  { id: 'cat6', name: 'Tea & Refresher', image: '', active: true }
+];
+const defaultSpecialPopup = { enabled: true, title: 'Item Khusus Promo — Palm Sugar Latte', tag: 'ITEM KHUSUS PROMO', description: 'Nikmati kesegaran Palm Sugar Latte favorit Diponegoro 2 dengan penawaran spesial & voucher hemat hari ini!', price: 'Special Price', image: '' };
+const defaultDailyWalletPromo = { enabled: true, title: 'Promo Setiap Hari di Point Coffee', tag: 'PROMO PEMBAYARAN HARIAN & E-WALLET', subtitle: "Nikmati cashback, diskon langsung, hingga Free Upsize menggunakan Allo Bank, Bina Digital, Livin' by Mandiri, Mandiri e-money, Kredivo, DANA, Indodana, & Bale by BTN.", image: '' };
+const defaultContactsList = [
+  { id: 'c1', name: 'Fauzan', role: 'Barista', shift: 'Pagi • Active', slot: 'left', specialty: 'Latte Art', platform: 'whatsapp', phone: '628123456789', label: 'Hubungi via WhatsApp', weeklySchedule: { mon: 'Pagi', tue: 'Pagi', wed: 'Sore', thu: 'Pagi', fri: 'Libur', sat: 'Pagi', sun: 'Sore' }, dateOverrides: {} },
+  { id: 'c2', name: 'Mazda', role: 'Barista', shift: 'Sore • Online', slot: 'right', specialty: 'Manual Brew', platform: 'telegram', phone: '628123456789', label: 'Chat via Telegram', weeklySchedule: { mon: 'Sore', tue: 'Libur', wed: 'Pagi', thu: 'Sore', fri: 'Sore', sat: 'Libur', sun: 'Pagi' }, dateOverrides: {} },
+  { id: 'c3', name: 'Erly', role: 'Barista', shift: 'Sore • Online', slot: 'more', specialty: 'Espresso & Frappe', platform: 'whatsapp', phone: '628123456789', label: 'Chat via', weeklySchedule: { mon: 'Libur', tue: 'Sore', wed: 'Sore', thu: 'Libur', fri: 'Pagi', sat: 'Sore', sun: 'Libur' }, dateOverrides: {} }
+];
+const defaultExtrasList = [
+  { name: 'Syrup', price: '+3K', desc: 'Caramel / Vanilla / Matcha' }, { name: 'Sauce', price: '+3K', desc: 'Caramel / Chocolate' },
+  { name: 'Toppings', price: '+3K', desc: 'Coffee Jelly / Frappe Jelly' }, { name: 'Palm Sugar', price: '+3K', desc: 'Tambahan palm sugar' },
+  { name: 'Natural Honey', price: '+5K', desc: 'Tambahan natural honey' }, { name: 'Espresso', price: '+5K', desc: 'Extra espresso shot' },
+  { name: 'Whipped Cream', price: '+5K', desc: 'Extra whipped cream' }, { name: 'Upsize', price: '+5K', desc: 'Ukuran lebih besar' },
+  { name: 'Oat Milk', price: '+4K', desc: 'Milk alternative' }, { name: 'Cashew Milk', price: '+4K', desc: 'Milk alternative' },
+  { name: 'Coconut Milk', price: '+10K', desc: 'Milk alternative' }, { name: 'Decaf', price: '+8K', desc: 'Decaffeinated coffee' }
+];
+const starter = {
+  categories: categoriesList, heroImages: [],
+  promos: [{ id: 'promo1', title: 'Promo Spesial Point Coffee', tag: 'TIKTOK & SHOPEE VIP', description: 'Gunakan voucher diskon menarik di TikTok Shop atau klaim voucher spesial Rp 1 Rupiah dengan Shopee VIP untuk pemesanan lebih hemat.', price: 'Voucher Mulai Rp 1', period: 'Berlaku hari ini', startDate: '', endDate: '', image: '', active: true }],
+  dailyWalletPromo: clone(defaultDailyWalletPromo), specialPopup: clone(defaultSpecialPopup),
+  barcodes: [
+    { id: 'qr1', title: 'TikTok Shop & Voucher', subtitle: 'Scan untuk klaim voucher TikTok', image: '', url: 'https://vt.tiktok.com/ZS9fUVAdewXEn-8OUCG/?poisharing=Point-Coffee---Indomaret-Diponegoro-2-%28TLQG%29', active: true },
+    { id: 'qr2', title: 'Shopee VIP Rp 1', subtitle: 'Scan voucher hemat Shopee', image: '', url: 'https://shopee.co.id/', active: true },
+    { id: 'qr3', title: 'Google Maps & Review', subtitle: 'Scan lokasi & ulasan store', image: '', url: 'https://maps.google.com/', active: true }
+  ],
+  contacts: clone(defaultContactsList), extras: clone(defaultExtrasList),
+  promoVideo: { active: true, title: 'Freshly Brewed Every Day — Point Coffee Diponegoro 2', subtitle: 'Tekan tombol play untuk menyaksikan kesegaran racikan minuman kami!', url: 'https://drive.google.com/file/d/1kY3KPR6Wsgh9eZrwRWJSMYEWAibw9Zfr/view?usp=drivesdk', ctaText: 'Klaim Voucher TikTok ↗', ctaUrl: 'https://vt.tiktok.com/ZS9fUVAdewXEn-8OUCG/?poisharing=Point-Coffee---Indomaret-Diponegoro-2-%28TLQG%29' },
+  settings: { tiktok: 'https://vt.tiktok.com/ZS9fUVAdewXEn-8OUCG/?poisharing=Point-Coffee---Indomaret-Diponegoro-2-%28TLQG%29', shopee: 'https://shopee.co.id/', maps: 'https://maps.google.com/' }
+};
+
+function notify(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
+function normalizeShiftMode(val, fallback = 'Pagi') {
+  const s = String(val || '').trim().toLowerCase();
+  if (s.includes('libur') || s === 'off') return 'Libur';
+  if (s.includes('sore') || s === 'right') return 'Sore';
+  if (s.includes('pagi') || s === 'left') return 'Pagi';
+  return fallback;
+}
+function normalizeWeeklySchedule(sched, idx = 0) {
+  const base = {};
+  DAY_KEYS.forEach((k, dIdx) => {
+    const raw = sched && sched[k];
+    if (raw) base[k] = normalizeShiftMode(raw, 'Pagi');
+    else {
+      const cycle = idx === 0 ? ['Pagi','Pagi','Sore','Pagi','Libur','Pagi','Sore'] : idx === 1 ? ['Sore','Libur','Pagi','Sore','Sore','Libur','Pagi'] : ['Libur','Sore','Sore','Libur','Pagi','Sore','Libur'];
+      base[k] = cycle[dIdx];
+    }
+  });
+  return base;
+}
+function normalizeExtrasList(rawExtras) {
+  const list = Array.isArray(rawExtras) && rawExtras.length ? rawExtras : clone(defaultExtrasList);
+  return list.map(x => Array.isArray(x) ? { name: String(x[0] || ''), price: String(x[1] || ''), desc: String(x[2] || '') } : { name: String(x?.name || ''), price: String(x?.price || ''), desc: String(x?.desc || '') }).filter(x => x.name);
+}
+function normalizeDataDefaults(d) {
+  const safe = d && typeof d === 'object' ? clone(d) : clone(starter);
+  delete safe.updatedAt;
+  if (safe.settings) delete safe.settings.pin;
+  safe.categories = (safe.categories || clone(categoriesList)).filter(c => c && c.id !== 'cat1' && String(c.name || '').trim().toLowerCase() !== 'signature');
+  safe.heroImages = Array.isArray(safe.heroImages) ? safe.heroImages : [];
+  safe.barcodes = Array.isArray(safe.barcodes) ? safe.barcodes : clone(starter.barcodes);
+  safe.promoVideo = safe.promoVideo || clone(starter.promoVideo);
+  safe.specialPopup = safe.specialPopup || clone(defaultSpecialPopup);
+  safe.dailyWalletPromo = safe.dailyWalletPromo || clone(defaultDailyWalletPromo);
+  safe.promos = (Array.isArray(safe.promos) ? safe.promos : []).map(p => ({ startDate: '', endDate: '', ...p }));
+  safe.extras = normalizeExtrasList(safe.extras);
+  safe.settings = { ...clone(starter.settings), ...(safe.settings || {}) };
+  safe.contacts = (Array.isArray(safe.contacts) && safe.contacts.length ? safe.contacts : clone(defaultContactsList)).map((c, idx) => ({
+    shift: idx === 0 ? 'Pagi • Active' : 'Sore • Online',
+    slot: idx === 0 ? 'left' : (idx === 1 ? 'right' : 'more'),
+    specialty: idx === 0 ? 'Latte Art' : (idx === 1 ? 'Manual Brew' : 'Signature Coffee'),
+    platform: idx === 1 ? 'telegram' : 'whatsapp',
+    ...c,
+    weeklySchedule: normalizeWeeklySchedule(c.weeklySchedule, idx),
+    dateOverrides: (c.dateOverrides && typeof c.dateOverrides === 'object' && !Array.isArray(c.dateOverrides)) ? c.dateOverrides : {}
+  }));
+  return safe;
+}
+let data = clone(starter);
+
+const getTodayYMD = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`; };
+const getDayKeyFromYMD = ymd => { const p = String(ymd || '').split('-'); const dt = p.length === 3 ? new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])) : new Date(); return ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][dt.getDay()]; };
+function formatIndoDate(ymd) { if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd || ''; const [y, m, d] = ymd.split('-'); return `${Number(d)} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][Number(m)-1]} ${y}`; }
+function formatFullTodayLabel(ymd = getTodayYMD()) { return `${DAY_LABELS[getDayKeyFromYMD(ymd)]}, ${formatIndoDate(ymd)}`; }
+function getBaristaScheduleForDate(c, ymd = getTodayYMD()) {
+  if (c.dateOverrides && c.dateOverrides[ymd]) return { mode: normalizeShiftMode(c.dateOverrides[ymd], 'Pagi'), source: 'override' };
+  return { mode: normalizeShiftMode(normalizeWeeklySchedule(c.weeklySchedule)[getDayKeyFromYMD(ymd)], 'Pagi'), source: 'weekly' };
+}
+function getPromoScheduleStatus(p, today = getTodayYMD()) {
+  if (!p.startDate && !p.endDate) return 'unscheduled';
+  const start = p.startDate || '0000-01-01', end = p.endDate || '9999-12-31';
+  return today >= start && today <= end ? 'scheduled_now' : (today < start ? 'upcoming' : 'expired');
+}
+
+async function persist(message = 'Perubahan disimpan ke Firestore!') {
+  if (!isAuthenticated) return notify('Silakan login terlebih dahulu.');
+  try {
+    data = normalizeDataDefaults(data);
+    const clean = JSON.parse(JSON.stringify(data));
+    delete clean.updatedAt;
+    await setDoc(STORE_DOC_REF, { ...clean, updatedAt: serverTimestamp() }, { merge: true });
+    notify(message);
+  } catch (e) {
+    notify('Gagal menyimpan ke Firestore: ' + e.message);
+  }
+}
+
+async function handlePortalLogin() {
+  const email = String($('authEmail').value || '').trim();
+  const pass = String($('authPassword').value || '');
+  if (!email || !pass) return notify('Masukkan email dan sandi terlebih dahulu.');
+  $('authSubmitBtn').disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    notify('Login berhasil! Terautentikasi Firebase.');
+  } catch (e) {
+    notify('Login gagal: ' + (e.code || e.message));
+  } finally {
+    $('authSubmitBtn').disabled = false;
+  }
+}
+
+async function logoutPortal() {
+  await signOut(auth);
+  notify('Sesi keluar.');
+}
+
+function startAuthenticatedListeners() {
+  if (unsubStore) unsubStore();
+  unsubStore = onSnapshot(STORE_DOC_REF, (snap) => {
+    if (snap.exists()) data = normalizeDataDefaults(snap.data());
+  });
+
+  if (unsubSecrets) unsubSecrets();
+  unsubSecrets = onSnapshot(SECRETS_DOC_REF, async (snap) => {
+    if (snap.exists()) {
+      const codes = snap.data()?.uniqueCodes;
+      if (Array.isArray(codes) && codes.length) baristaCodesList = codes.map(String);
+      renderBaristaCodesUI();
+    } else {
+      try {
+        await setDoc(SECRETS_DOC_REF, { uniqueCodes: baristaCodesList, updatedAt: serverTimestamp() }, { merge: true });
+        renderBaristaCodesUI();
+      } catch (e) {}
+    }
+  });
+
+  if (unsubMembers) unsubMembers();
+  unsubMembers = onSnapshot(VIP_COLLECTION_REF, (snap) => {
+    const rows = [];
+    snap.forEach((d) => {
+      const v = d.data() || {};
+      const ms = v.createdAt?.toMillis ? v.createdAt.toMillis() : (v.updatedAt?.toMillis ? v.updatedAt.toMillis() : 0);
+      rows.push({ id: d.id, phone: v.phone || d.id, name: v.name || 'Member Tanpa Nama', stamps: Number(v.stamps) || 0, redeemCount: Number(v.redeemCount) || 0, createdAt: v.createdAt || v.updatedAt || null, sortTimeMs: ms });
+    });
+    rows.sort((a, b) => b.sortTimeMs - a.sortTimeMs || String(b.id).localeCompare(String(a.id)));
+    allVipMembersCache = rows;
+    renderBaristaMemberDirectory();
+  });
+}
+
+function stopAuthenticatedListeners() {
+  [unsubStore, unsubMembers, unsubSecrets].forEach(fn => { if (typeof fn === 'function') fn(); });
+  unsubStore = unsubMembers = unsubSecrets = null;
+}
+
+function renderBaristaCodesUI() {
+  const chips = $('dbCodeChips');
+  if (chips) {
+    chips.innerHTML = baristaCodesList.map(code => `<div class="barista-code-chip">${esc(code)}</div>`).join('');
+  }
+  const inp = $('newUniqueCodeInput');
+  if (inp && document.activeElement !== inp) inp.value = baristaCodesList.join(', ');
+}
+
+async function saveUniqueCodesToDb() {
+  const raw = String($('newUniqueCodeInput')?.value || '');
+  const codes = raw.split(',').map(s => s.trim()).filter(Boolean);
+  if (!codes.length) return notify('Masukkan minimal 1 kode unik.');
+  try {
+    await setDoc(SECRETS_DOC_REF, { uniqueCodes: codes, updatedAt: serverTimestamp() }, { merge: true });
+    baristaCodesList = codes;
+    renderBaristaCodesUI();
+    notify('Kode unik barista tersimpan aman di database!');
+  } catch (e) {
+    notify('Gagal menyimpan kode unik: ' + e.message);
+  }
+}
+
+function formatJoined(ts) {
+  const ms = ts?.toMillis ? ts.toMillis() : (ts?.seconds ? ts.seconds * 1000 : 0);
+  if (!ms) return 'Baru bergabung';
+  return new Date(ms).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function onBaristaMemberSearchInput() { baristaMemberCurrentPage = 1; renderBaristaMemberDirectory(); }
+function changeBaristaMemberPage(d) { baristaMemberCurrentPage += d; renderBaristaMemberDirectory(); }
+
+function renderBaristaMemberDirectory() {
+  const listEl = $('baristaMemberList'), badgeEl = $('baristaMemberCountBadge'), pagEl = $('baristaMemberPagination');
+  if (!listEl) return;
+  const q = String($('baristaMemberSearch')?.value || '').trim().toLowerCase();
+  const filtered = allVipMembersCache.filter(m => String(m.name).toLowerCase().includes(q) || String(m.phone).toLowerCase().includes(q));
+  if (badgeEl) badgeEl.textContent = q ? `${filtered.length} / ${allVipMembersCache.length} Member` : `${allVipMembersCache.length} Member`;
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="no-poster" style="padding:18px 10px">${q ? 'Tidak ada member yang cocok.' : 'Belum ada member VIP terdaftar.'}</div>`;
+    if (pagEl) pagEl.style.display = 'none';
+    return;
+  }
+  const totalPages = Math.max(1, Math.ceil(filtered.length / BARISTA_MEMBERS_PER_PAGE));
+  baristaMemberCurrentPage = Math.max(1, Math.min(totalPages, baristaMemberCurrentPage));
+  const startIdx = (baristaMemberCurrentPage - 1) * BARISTA_MEMBERS_PER_PAGE;
+  const pageItems = filtered.slice(startIdx, startIdx + BARISTA_MEMBERS_PER_PAGE);
+  listEl.innerHTML = pageItems.map((m, idx) => `
+    <div class="barista-member-item">
+      <div class="barista-member-top">
+        <div><strong class="barista-member-name">#${startIdx + idx + 1} • ${esc(m.name)}</strong><span class="barista-member-phone">${esc(m.phone)}</span></div>
+        <button type="button" class="bm-del-btn" data-doc="${esc(m.id)}" onclick="deleteMemberById(this.dataset.doc)">Hapus Member</button>
+      </div>
+      <div class="barista-member-badges">
+        <span class="bm-badge stamp">Stamp: ${m.stamps} / 10</span>
+        <span class="bm-badge redeem">Penukaran: ${m.redeemCount}x</span>
+      </div>
+      <div class="barista-member-foot"><span>Gabung: ${esc(formatJoined(m.createdAt))}</span><span>Status: VIP Aktif</span></div>
+    </div>`).join('');
+  if (pagEl) {
+    pagEl.style.display = 'flex';
+    $('bmPrevPageBtn').disabled = baristaMemberCurrentPage <= 1;
+    $('bmNextPageBtn').disabled = baristaMemberCurrentPage >= totalPages;
+    $('bmPageInfo').textContent = `Hal ${baristaMemberCurrentPage} / ${totalPages} (${filtered.length} total)`;
+  }
+}
+
+async function deleteMemberById(docId) {
+  const m = allVipMembersCache.find(x => x.id === docId);
+  if (!confirm(`Hapus permanen member ${m?.name || docId} (${m?.phone || docId}) dari Firestore?`)) return;
+  try {
+    await deleteDoc(getVipMemberRef(docId));
+    try { const h = JSON.parse(localStorage.getItem(VIP_HISTORY_STORE) || '{}'); delete h[docId]; localStorage.setItem(VIP_HISTORY_STORE, JSON.stringify(h)); } catch (e) {}
+    notify('Member VIP berhasil dihapus.');
+  } catch (e) {
+    notify('Gagal menghapus member: ' + e.message);
+  }
+}
+
+function setWorkspaceMode(mode) {
+  const isBarista = mode === 'barista';
+  $('btnModeBarista').classList.toggle('active', isBarista);
+  $('btnModeAdmin').classList.toggle('active', !isBarista);
+  $('baristaWorkspace').style.display = isBarista ? 'block' : 'none';
+  $('adminWorkspace').style.display = isBarista ? 'none' : 'block';
+  if (isBarista && !qrGenerated && $('baristaQrCanvas')) {
+    $('baristaQrCanvas').innerHTML = '';
+    new QRCode($('baristaQrCanvas'), { text: VIP_SECRET_QR, width: 164, height: 164, colorDark: "#000", colorLight: "#fff" });
+    qrGenerated = true;
+  }
+  if (!isBarista && !$('adminContent').innerHTML) switchTab('hero');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ({ hero: adminHero, promos: adminPromos, barcodes: adminBarcodes, categories: adminCategories, contacts: adminContacts, extras: adminExtras, video: adminVideo, settings: adminSettings })[tab]();
+}
+
+function updateAdminImagePreview(inputId, boxId) {
+  const inp = $(inputId), box = $(boxId); if (!inp || !box) return;
+  const src = asset(inp.value.trim());
+  box.classList.toggle('has-img', Boolean(src));
+  box.innerHTML = src ? `<img src="${esc(src)}" alt="Preview" onload="this.nextElementSibling.textContent='✓ Foto berhasil dimuat';this.nextElementSibling.className='admin-preview-status ok'" onerror="this.style.display='none';this.nextElementSibling.textContent='✕ Link gambar tidak valid';this.nextElementSibling.className='admin-preview-status err'"><span class="admin-preview-status">Memuat preview...</span>` : `<span class="admin-preview-status">Tempel link foto untuk melihat preview</span>`;
+}
+function updateAdminHeroMultiPreview() {
+  const inp = $('heroImagesInput'), box = $('heroMultiPreviewBox'); if (!inp || !box) return;
+  const urls = inp.value.split('\n').map(s => s.trim()).filter(Boolean);
+  box.classList.toggle('has-img', Boolean(urls.length));
+  box.innerHTML = urls.length ? `<div class="admin-hero-preview-grid">${urls.map((u, i) => `<div class="admin-hero-thumb"><img src="${esc(asset(u))}" alt="Slide ${i+1}"><span>Slide #${i+1}</span></div>`).join('')}</div>` : `<span class="admin-preview-status">Masukkan link foto hero</span>`;
+}
+
+function adminHero() {
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Kelola Foto Carousel "Freshly Made"</h3></div><div class="form-grid"><div class="field full"><label>DAFTAR LINK FOTO HERO (1 BARIS = 1 FOTO)</label><textarea id="heroImagesInput" oninput="updateAdminHeroMultiPreview()">${esc((data.heroImages||[]).join('\n'))}</textarea></div><div class="field full"><label>LIVE PREVIEW</label><div class="admin-preview-box" id="heroMultiPreviewBox"></div></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveHeroImages()">SIMPAN FOTO HERO</button></div>`;
+  updateAdminHeroMultiPreview();
+}
+function saveHeroImages() { data.heroImages = $('heroImagesInput').value.split('\n').map(s => s.trim()).filter(Boolean); persist('Foto Hero diperbarui!'); }
+
+function adminPromos() {
+  const sp = data.specialPopup || clone(defaultSpecialPopup), dw = data.dailyWalletPromo || clone(defaultDailyWalletPromo), today = getTodayYMD();
+  const listHtml = (data.promos || []).map(p => {
+    const st = getPromoScheduleStatus(p, today), rng = `${p.startDate ? formatIndoDate(p.startDate) : 'Awal'} – ${p.endDate ? formatIndoDate(p.endDate) : 'Seterusnya'}`;
+    const pill = (p.startDate || p.endDate) ? (st === 'scheduled_now' ? `<span class="schedule-pill live">AKTIF HARI INI (${rng})</span>` : st === 'upcoming' ? `<span class="schedule-pill upcoming">JADWAL: ${rng}</span>` : `<span class="schedule-pill expired">SELESAI: ${rng}</span>`) : `<span class="schedule-pill upcoming">DEFAULT</span>`;
+    return `<div class="admin-item"><div><strong>${esc(p.title)}</strong>${pill}<small>${esc(p.tag)} · ${esc(p.price||'-')} · ${p.active?'AKTIF':'NONAKTIF'}</small></div><div class="admin-actions"><button type="button" class="mini-btn" onclick="editPromo('${p.id}')">Edit</button><button type="button" class="mini-btn danger" onclick="delItem('promos','${p.id}',adminPromos)">Hapus</button></div></div>`;
+  }).join('') || '<div class="no-poster">Belum ada promo.</div>';
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Promo Hari Ini & Jadwal</h3><button type="button" class="add-btn" onclick="editPromo()">＋ TAMBAH PROMO</button></div><div class="admin-list">${listHtml}</div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="admin-row"><h3>Poster Promo Harian & E-Wallet</h3></div><div class="form-grid"><div class="field full"><label class="check"><input id="dwEnabled" type="checkbox" ${dw.enabled !== false ? 'checked' : ''}> Tampilkan Poster Promo Harian</label></div><div class="field"><label>JUDUL</label><input id="dwTitle" value="${esc(dw.title)}"></div><div class="field"><label>BADGE</label><input id="dwTag" value="${esc(dw.tag)}"></div><div class="field full"><label>KETERANGAN</label><input id="dwSubtitle" value="${esc(dw.subtitle)}"></div><div class="field full"><label>LINK FOTO POSTER</label><input id="dwImage" value="${esc(dw.image)}" oninput="updateAdminImagePreview('dwImage','dwPreviewBox')"></div><div class="field full"><div class="admin-preview-box" id="dwPreviewBox"></div></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveDailyWalletPromo()">SIMPAN POSTER HARIAN</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="admin-row"><h3>Popup Promo Awal (3 Detik)</h3></div><div class="form-grid"><div class="field full"><label class="check"><input id="spEnabled" type="checkbox" ${sp.enabled !== false ? 'checked' : ''}> Tampilkan Popup Saat Web Dibuka</label></div><div class="field"><label>JUDUL</label><input id="spTitle" value="${esc(sp.title)}"></div><div class="field"><label>TAG</label><input id="spTag" value="${esc(sp.tag)}"></div><div class="field"><label>HARGA / LABEL</label><input id="spPrice" value="${esc(sp.price)}"></div><div class="field"><label>LINK FOTO</label><input id="spImage" value="${esc(sp.image)}" oninput="updateAdminImagePreview('spImage','spPreviewBox')"></div><div class="field full"><label>DESKRIPSI</label><textarea id="spDesc">${esc(sp.description)}</textarea></div><div class="field full"><div class="admin-preview-box" id="spPreviewBox"></div></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveSpecialPopup()">SIMPAN POPUP AWAL</button></div>`;
+  updateAdminImagePreview('dwImage', 'dwPreviewBox'); updateAdminImagePreview('spImage', 'spPreviewBox');
+}
+function saveDailyWalletPromo() { data.dailyWalletPromo = { enabled: $('dwEnabled').checked, title: $('dwTitle').value.trim(), tag: $('dwTag').value.trim(), subtitle: $('dwSubtitle').value.trim(), image: $('dwImage').value.trim() }; persist('Poster harian disimpan!'); }
+function saveSpecialPopup() { data.specialPopup = { enabled: $('spEnabled').checked, title: $('spTitle').value.trim(), tag: $('spTag').value.trim(), price: $('spPrice').value.trim(), description: $('spDesc').value.trim(), image: $('spImage').value.trim() }; persist('Popup awal disimpan!'); }
+function editPromo(id) {
+  const p = (data.promos||[]).find(x => x.id === id) || { id: 'p'+Date.now(), title:'', tag:'SPECIAL OFFER', description:'', price:'', period:'', startDate:'', endDate:'', image:'', active:true };
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>${id ? 'Edit' : 'Tambah'} Promo</h3></div><div class="form-grid"><div class="field"><label>JUDUL PROMO</label><input id="fTitle" value="${esc(p.title)}"></div><div class="field"><label>TAG / BADGE</label><input id="fTag" value="${esc(p.tag)}"></div><div class="field"><label>TANGGAL MULAI</label><input id="fStartDate" type="date" value="${esc(p.startDate||'')}"></div><div class="field"><label>TANGGAL SELESAI</label><input id="fEndDate" type="date" value="${esc(p.endDate||'')}"></div><div class="field"><label>HARGA / KETERANGAN</label><input id="fPrice" value="${esc(p.price)}"></div><div class="field"><label>TEKS PERIODE</label><input id="fPeriod" value="${esc(p.period)}"></div><div class="field full"><label>LINK FOTO POSTER</label><input id="fImage" value="${esc(p.image)}" oninput="updateAdminImagePreview('fImage','promoImgPrev')"></div><div class="field full"><div class="admin-preview-box" id="promoImgPrev"></div></div><div class="field full"><label>DESKRIPSI</label><textarea id="fDesc">${esc(p.description)}</textarea></div><div class="field full"><label class="check"><input id="fActive" type="checkbox" ${p.active?'checked':''}> Aktif</label></div></div><div class="form-actions"><button type="button" class="close-btn" onclick="adminPromos()">Batal</button><button type="button" class="add-btn" onclick="savePromo('${p.id}')">Simpan</button></div>`;
+  updateAdminImagePreview('fImage', 'promoImgPrev');
+}
+function savePromo(id) {
+  const title = $('fTitle').value.trim(); if (!title) return notify('Judul wajib diisi');
+  const startDate = $('fStartDate').value, endDate = $('fEndDate').value, period = $('fPeriod').value.trim() || ((startDate || endDate) ? `${startDate ? formatIndoDate(startDate) : 'Mulai sekarang'} – ${endDate ? formatIndoDate(endDate) : 'Seterusnya'}` : 'Berlaku hari ini');
+  const item = { id, title, tag: $('fTag').value.trim(), description: $('fDesc').value.trim(), price: $('fPrice').value.trim(), period, startDate, endDate, image: $('fImage').value.trim(), active: $('fActive').checked };
+  const idx = (data.promos||[]).findIndex(x => x.id === id); if (idx > -1) data.promos[idx] = item; else data.promos.push(item);
+  persist('Promo disimpan!'); adminPromos();
+}
+
+function adminBarcodes() {
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Barcode & QR Code</h3><button type="button" class="add-btn" onclick="editBarcode()">＋ TAMBAH BARCODE</button></div><div class="admin-list">${(data.barcodes||[]).map(b => `<div class="admin-item"><div><strong>${esc(b.title)}</strong><small>${esc(b.subtitle||'')} · ${b.active?'AKTIF':'NONAKTIF'}</small></div><div class="admin-actions"><button type="button" class="mini-btn" onclick="editBarcode('${b.id}')">Edit</button><button type="button" class="mini-btn danger" onclick="delItem('barcodes','${b.id}',adminBarcodes)">Hapus</button></div></div>`).join('')||'<div class="no-poster">Belum ada barcode.</div>'}</div>`;
+}
+function editBarcode(id) {
+  const b = (data.barcodes||[]).find(x => x.id === id) || { id: 'qr'+Date.now(), title:'', subtitle:'', image:'', url:'', active:true };
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>${id?'Edit':'Tambah'} Barcode</h3></div><div class="form-grid"><div class="field"><label>JUDUL</label><input id="bTitle" value="${esc(b.title)}"></div><div class="field"><label>KETERANGAN</label><input id="bSub" value="${esc(b.subtitle)}"></div><div class="field full"><label>LINK FOTO QR CODE</label><input id="bImg" value="${esc(b.image)}" oninput="updateAdminImagePreview('bImg','bImgPrev')"></div><div class="field full"><div class="admin-preview-box" id="bImgPrev"></div></div><div class="field full"><label>URL TUJUAN</label><input id="bUrl" value="${esc(b.url)}"></div><div class="field full"><label class="check"><input id="bAct" type="checkbox" ${b.active!==false?'checked':''}> Aktif</label></div></div><div class="form-actions"><button type="button" class="close-btn" onclick="adminBarcodes()">Batal</button><button type="button" class="add-btn" onclick="saveBarcode('${b.id}')">Simpan</button></div>`;
+  updateAdminImagePreview('bImg', 'bImgPrev');
+}
+function saveBarcode(id) {
+  const title = $('bTitle').value.trim(); if (!title) return notify('Judul wajib diisi');
+  const item = { id, title, subtitle: $('bSub').value.trim(), image: $('bImg').value.trim(), url: $('bUrl').value.trim(), active: $('bAct').checked };
+  const idx = (data.barcodes||[]).findIndex(x => x.id === id); if (idx > -1) data.barcodes[idx] = item; else data.barcodes.push(item);
+  persist('Barcode disimpan!'); adminBarcodes();
+}
+
+function adminCategories() {
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Poster Kategori Menu</h3></div><div class="admin-list">${(data.categories||[]).map(c => `<div class="admin-item"><div><strong>${esc(c.name)}</strong><small>${c.image ? 'Poster terpasang' : 'Belum ada poster'} · ${c.active!==false?'AKTIF':'NONAKTIF'}</small></div><div class="admin-actions"><button type="button" class="mini-btn" onclick="editCategory('${c.id}')">Upload Poster</button></div></div>`).join('')}</div>`;
+}
+function editCategory(id) {
+  const c = (data.categories||[]).find(x => x.id === id); if (!c) return;
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Poster: ${esc(c.name)}</h3></div><div class="form-grid"><div class="field full"><label>LINK FOTO POSTER</label><input id="cImg" value="${esc(c.image)}" oninput="updateAdminImagePreview('cImg','cImgPrev')"></div><div class="field full"><div class="admin-preview-box" id="cImgPrev"></div></div><div class="field full"><label class="check"><input id="cAct" type="checkbox" ${c.active!==false?'checked':''}> Tampilkan Kategori</label></div></div><div class="form-actions"><button type="button" class="close-btn" onclick="adminCategories()">Batal</button><button type="button" class="add-btn" onclick="saveCategory('${id}')">Simpan</button></div>`;
+  updateAdminImagePreview('cImg', 'cImgPrev');
+}
+function saveCategory(id) { const c = (data.categories||[]).find(x => x.id === id); if (!c) return; c.image = $('cImg').value.trim(); c.active = $('cAct').checked; persist('Poster kategori disimpan!'); adminCategories(); }
+
+function adminContacts() {
+  const today = getTodayYMD();
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Kontak & Jadwal Shift Barista</h3><button type="button" class="add-btn" onclick="editContact()">＋ TAMBAH BARISTA</button></div><div class="admin-list">${(data.contacts||[]).map(c => {
+    const sc = getBaristaScheduleForDate(c, today), wk = normalizeWeeklySchedule(c.weeklySchedule), ovCount = Object.keys(c.dateOverrides||{}).length;
+    const badge = sc.mode === 'Libur' ? `<span class="schedule-pill off">HARI INI: LIBUR</span>` : `<span class="schedule-pill live">HARI INI: SHIFT ${sc.mode.toUpperCase()}</span>`;
+    return `<div class="admin-item"><div><strong>${esc(c.name)}</strong>${badge}<small>Mingguan: ${DAY_KEYS.map(k => `${DAY_LABELS[k].slice(0,3)}=${wk[k]}`).join(' · ')}${ovCount?` · ${ovCount} override`:''}</small></div><div class="admin-actions"><button type="button" class="mini-btn" onclick="editContact('${c.id}')">Edit Jadwal</button><button type="button" class="mini-btn danger" onclick="delItem('contacts','${c.id}',adminContacts)">Hapus</button></div></div>`;
+  }).join('')}</div>`;
+}
+function editContact(id) {
+  const existing = (data.contacts||[]).find(x => x.id === id), idx = (data.contacts||[]).findIndex(x => x.id === id);
+  const c = existing ? clone(existing) : { id: 'c'+Date.now(), name:'', role:'Barista', shift:'Pagi • Active', slot:'left', specialty:'Latte Art', platform:'whatsapp', phone:'', label:'Hubungi via WhatsApp', weeklySchedule: normalizeWeeklySchedule(null, (data.contacts||[]).length), dateOverrides: {} };
+  c.weeklySchedule = normalizeWeeklySchedule(c.weeklySchedule, idx >= 0 ? idx : 0);
+  c.dateOverrides = (c.dateOverrides && typeof c.dateOverrides === 'object') ? c.dateOverrides : {};
+  const today = getTodayYMD(), curOv = c.dateOverrides[today] || '';
+  const ovListHtml = Object.keys(c.dateOverrides).sort().map(d => `<div class="admin-item" style="padding:7px 10px"><div><strong style="font-size:10.5px">${esc(formatIndoDate(d))} (${esc(DAY_LABELS[getDayKeyFromYMD(d)])})</strong><small>Mode: ${esc(c.dateOverrides[d])}</small></div><button type="button" class="mini-btn danger" onclick="removeBaristaDateOverride('${c.id}','${esc(d)}')">Hapus</button></div>`).join('') || '<div class="hint">Belum ada override tanggal khusus.</div>';
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>${id?'Edit':'Tambah'} Barista & Jadwal</h3></div><div class="form-grid"><div class="field"><label>NAMA BARISTA</label><input id="ctName" value="${esc(c.name)}"></div><div class="field"><label>SPECIALTY</label><input id="ctSpec" value="${esc(c.specialty||'')}"></div><div class="field"><label>KETERANGAN SHIFT</label><input id="ctShift" value="${esc(c.shift||'Pagi • Active')}"></div><div class="field"><label>SLOT TAMPILAN</label><select id="ctSlot"><option value="left" ${c.slot==='left'?'selected':''}>Kiri (Shift Pagi)</option><option value="right" ${c.slot==='right'?'selected':''}>Kanan (Shift Sore)</option><option value="more" ${c.slot==='more'?'selected':''}>More On Duty</option></select></div><div class="field"><label>PLATFORM</label><select id="ctPlat"><option value="whatsapp" ${c.platform==='whatsapp'?'selected':''}>WhatsApp</option><option value="telegram" ${c.platform==='telegram'?'selected':''}>Telegram</option></select></div><div class="field"><label>NOMOR WA / USERNAME TELEGRAM</label><input id="ctPhone" value="${esc(c.phone)}"></div><div class="field full"><label>TEKS TOMBOL</label><input id="ctLabel" value="${esc(c.label)}"></div><div class="field full"><div class="shift-matrix-box"><div class="shift-matrix-head"><strong style="font-size:11.5px;color:#4ade80">JADWAL MINGGUAN OTOMATIS</strong><button type="button" class="mini-btn" onclick="applyPresetBaristaSchedule('${c.id}','pagi_all')">Set Semua Pagi</button></div><div class="shift-matrix-grid">${DAY_KEYS.map(k => `<div class="shift-day-cell"><label>${DAY_LABELS[k]}</label><select id="wk_${k}"><option value="Pagi" ${c.weeklySchedule[k]==='Pagi'?'selected':''}>Pagi</option><option value="Sore" ${c.weeklySchedule[k]==='Sore'?'selected':''}>Sore</option><option value="Libur" ${c.weeklySchedule[k]==='Libur'?'selected':''}>Libur</option></select></div>`).join('')}</div></div></div><div class="field full"><div class="shift-matrix-box"><strong style="font-size:11.5px;color:#4ade80">OVERRIDE TANGGAL TERTENTU</strong><div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px"><input type="date" id="ovDateInput" value="${esc(today)}" style="background:#102416;border:1px solid #285435;color:#fff;border-radius:8px;padding:7px;font-size:10.5px"><select id="ovModeSelect" style="background:#102416;border:1px solid #285435;color:#fff;border-radius:8px;padding:7px;font-size:10.5px"><option value="Pagi" ${curOv==='Pagi'?'selected':''}>Pagi</option><option value="Sore" ${curOv==='Sore'?'selected':''}>Sore</option><option value="Libur" ${curOv==='Libur'?'selected':''}>Libur</option></select><button type="button" class="mini-btn" onclick="addBaristaDateOverride('${c.id}')">+ Set</button></div><div class="admin-list" style="margin-top:10px">${ovListHtml}</div></div></div></div><div class="form-actions"><button type="button" class="close-btn" onclick="adminContacts()">Batal</button><button type="button" class="add-btn" onclick="saveContact('${c.id}')">Simpan</button></div>`;
+}
+function collectContactFormData(id) {
+  const prev = (data.contacts||[]).find(x => x.id === id), weeklySchedule = {};
+  DAY_KEYS.forEach(k => { weeklySchedule[k] = $(`wk_${k}`) ? $(`wk_${k}`).value : 'Pagi'; });
+  return { id, name: $('ctName').value.trim(), role: 'Barista', specialty: $('ctSpec').value.trim(), shift: $('ctShift').value.trim(), slot: $('ctSlot').value, platform: $('ctPlat').value, phone: $('ctPhone').value.trim(), label: $('ctLabel').value.trim(), weeklySchedule, dateOverrides: clone(prev?.dateOverrides || {}) };
+}
+function applyPresetBaristaSchedule(id) {
+  DAY_KEYS.forEach(k => { if ($(`wk_${k}`)) $(`wk_${k}`).value = 'Pagi'; });
+  const item = collectContactFormData(id), idx = (data.contacts||[]).findIndex(x => x.id === id);
+  if (idx > -1) data.contacts[idx] = item; else data.contacts.push(item);
+  persist('Jadwal diset Pagi!');
+}
+function addBaristaDateOverride(id) {
+  const d = $('ovDateInput')?.value, m = $('ovModeSelect')?.value; if (!d) return;
+  const item = collectContactFormData(id); item.dateOverrides[d] = m;
+  const idx = (data.contacts||[]).findIndex(x => x.id === id); if (idx > -1) data.contacts[idx] = item; else data.contacts.push(item);
+  persist(`Override ${formatIndoDate(d)} = ${m}`); editContact(id);
+}
+function removeBaristaDateOverride(id, d) {
+  const item = collectContactFormData(id); delete item.dateOverrides[d];
+  const idx = (data.contacts||[]).findIndex(x => x.id === id); if (idx > -1) data.contacts[idx] = item;
+  persist('Override dihapus.'); editContact(id);
+}
+function saveContact(id) {
+  const item = collectContactFormData(id); if (!item.name) return notify('Nama wajib diisi');
+  const idx = (data.contacts||[]).findIndex(x => x.id === id); if (idx > -1) data.contacts[idx] = item; else data.contacts.push(item);
+  persist('Kontak & jadwal barista disimpan!'); adminContacts();
+}
+
+function adminExtras() {
+  const list = normalizeExtrasList(data.extras);
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Additional Items</h3></div><div class="field"><label>FORMAT: NAMA | HARGA | DESKRIPSI (1 BARIS = 1 ITEM)</label><textarea id="extrasText" style="min-height:220px">${esc(list.map(x => `${x.name} | ${x.price} | ${x.desc}`).join('\n'))}</textarea></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveExtras()">SIMPAN ADDITIONAL</button></div>`;
+}
+function saveExtras() { data.extras = $('extrasText').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [name='', price='', desc=''] = l.split('|').map(s => s.trim()); return { name, price, desc }; }).filter(x => x.name); persist('Additional items disimpan!'); }
+
+function adminVideo() {
+  const v = data.promoVideo || {};
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Video Promo Showcase</h3></div><div class="form-grid"><div class="field full"><label class="check"><input id="vActive" type="checkbox" ${v.active!==false?'checked':''}> Aktifkan Section Video</label></div><div class="field"><label>JUDUL</label><input id="vTitle" value="${esc(v.title||'')}"></div><div class="field"><label>SUBJUDUL</label><input id="vSub" value="${esc(v.subtitle||'')}"></div><div class="field full"><label>LINK GOOGLE DRIVE VIDEO</label><input id="vUrl" value="${esc(v.url||'')}"></div><div class="field"><label>TEKS TOMBOL CTA</label><input id="vCtaText" value="${esc(v.ctaText||'')}"></div><div class="field"><label>URL TOMBOL CTA</label><input id="vCtaUrl" value="${esc(v.ctaUrl||'')}"></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveVideo()">SIMPAN VIDEO</button></div>`;
+}
+function saveVideo() { data.promoVideo = { active: $('vActive').checked, title: $('vTitle').value.trim(), subtitle: $('vSub').value.trim(), url: $('vUrl').value.trim(), ctaText: $('vCtaText').value.trim(), ctaUrl: $('vCtaUrl').value.trim() }; persist('Video promo disimpan!'); }
+
+function adminSettings() {
+  const s = data.settings || {};
+  $('adminContent').innerHTML = `<div class="admin-row"><h3>Pengaturan Link Store</h3></div><div class="form-grid"><div class="field full"><label>TIKTOK SHOP URL</label><input id="sTiktok" value="${esc(s.tiktok||'')}"></div><div class="field full"><label>SHOPEE VIP URL</label><input id="sShopee" value="${esc(s.shopee||'')}"></div><div class="field full"><label>GOOGLE MAPS URL</label><input id="sMaps" value="${esc(s.maps||'')}"></div></div><div class="form-actions"><button type="button" class="add-btn" onclick="saveSettings()">SIMPAN LINK</button></div>`;
+}
+function saveSettings() { data.settings = { ...data.settings, tiktok: $('sTiktok').value.trim(), shopee: $('sShopee').value.trim(), maps: $('sMaps').value.trim() }; persist('Pengaturan link disimpan!'); }
+
+function delItem(col, id, cb) { if (!confirm('Hapus item ini?')) return; data[col] = (data[col]||[]).filter(x => x.id !== id); persist('Item dihapus.'); cb(); }
+
+onAuthStateChanged(auth, (user) => {
+  isAuthenticated = Boolean(user);
+  $('authCard').style.display = isAuthenticated ? 'none' : 'block';
+  $('portalWorkspace').style.display = isAuthenticated ? 'block' : 'none';
+  $('logoutPortalBtn').style.display = isAuthenticated ? 'inline-block' : 'none';
+  if (isAuthenticated) {
+    startAuthenticatedListeners();
+    setWorkspaceMode('barista');
+  } else {
+    stopAuthenticatedListeners();
+    qrGenerated = false;
+  }
+});
+
+Object.assign(window, {
+  handlePortalLogin, logoutPortal, setWorkspaceMode, switchTab,
+  saveUniqueCodesToDb, onBaristaMemberSearchInput, changeBaristaMemberPage, deleteMemberById,
+  updateAdminImagePreview, updateAdminHeroMultiPreview, saveHeroImages,
+  editPromo, savePromo, saveDailyWalletPromo, saveSpecialPopup,
+  editBarcode, saveBarcode, editCategory, saveCategory,
+  editContact, applyPresetBaristaSchedule, addBaristaDateOverride, removeBaristaDateOverride, saveContact,
+  saveExtras, saveVideo, saveSettings, delItem
+});
+</script>
+</body>
+</html>
