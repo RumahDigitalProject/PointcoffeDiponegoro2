@@ -8,7 +8,7 @@
 <title>Point Coffee Diponegoro 2 — Digital Menu & VIP Pass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--bg:#07120a;--surface:#0c1c11;--surface2:#122818;--line:#1f3d27;--text:#f3f8f4;--muted:#9cb5a3;--lime:#16a34a;--lime2:#15803d;--orange:#ffad72;--r:22px;--shadow:0 18px 55px #0007}
@@ -379,6 +379,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
 .vip-btn-scan,.vip-btn-code{width:100%;border-radius:999px;justify-content:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:800;letter-spacing:.6px;transition:background .2s,transform .18s,border-color .2s}
 .vip-btn-scan{background:#17b963;color:#fff;border:0;padding:14px 18px;font-size:13.5px;box-shadow:0 8px 24px rgba(23,185,99,.32)}.vip-btn-scan:hover:not(:disabled),.vip-btn-scan:active:not(:disabled){background:#14a356;transform:scale(.99)}
 .vip-btn-code{background:rgba(13,33,22,.75);color:#e8f5ed;border:1.5px solid #204832;padding:13px 18px;font-size:13px}.vip-btn-code:hover:not(:disabled),.vip-btn-code:active:not(:disabled){border-color:#22c55e;background:#122c1e}
+#vipQrReader video{width:100%!important;height:auto!important;border-radius:14px;display:block;object-fit:cover}
 .vip-code-drawer{background:#0c1e14;border:1px solid #214632;border-radius:18px;padding:13px;margin-top:2px}
 .vip-input{width:100%;padding:12px 14px;background:#07140d;border:1px solid #214632;border-radius:13px;color:#fff;font-size:13.5px;outline:none}.vip-input:focus{border-color:#22c55e}
 .vip-history-card{margin-top:16px;background:#0d2116;border:1px solid #1b3b29;border-radius:18px;padding:15px 16px;cursor:pointer;transition:border-color .2s,background .2s}.vip-history-card:hover{border-color:#29593e;background:#10271b}
@@ -666,7 +667,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 40px}
           </button>
 
           <div id="vipScannerWrap" style="display:none">
-            <div id="vipQrReader" style="border-radius:16px;overflow:hidden;border:1px solid #22c55e"></div>
+            <div id="vipQrReader" style="border-radius:16px;overflow:hidden;border:1px solid #22c55e;background:#07140d"></div>
             <button type="button" id="vipStopScanBtn" onclick="stopVipScanner()" style="width:100%;background:#7f1d1d;color:#fecaca;border:0;border-radius:12px;padding:10px;font-size:11px;font-weight:800;margin-top:7px">Tutup Kamera</button>
           </div>
 
@@ -1199,6 +1200,7 @@ function initBarcodeShowcaseAnimation() {
 const VIP_SECRET_QR = "POINTCOFFEE_DIPONEGORO2_SECRET";
 const VIP_UNIQUE_CODES = new Set(["2015703939", "2015154703", "2015574701"]);
 const VIP_HISTORY_STORE = "pointcoffee_vip_history_v1";
+const VIP_SESSION_STORE = "pointcoffee_vip_session_v1";
 
 let currentVipUser = null, vipQrScanner = null, whitePopupCb = null, savedScrollY = 0, vipCountdownInterval = null, avgServerLatency = 1.0;
 let isVipScannerBusy = false, isVipClaimBusy = false, isVipStampBusy = false;
@@ -1207,6 +1209,22 @@ function normalizePhoneLocal(raw) {
   let d = String(raw || '').replace(/\D/g, '');
   if (d.startsWith('62')) d = '0' + d.slice(2);
   return d.startsWith('8') ? '0' + d : d;
+}
+function saveVipSession(user) {
+  try {
+    if (user) localStorage.setItem(VIP_SESSION_STORE, JSON.stringify(user));
+    else localStorage.removeItem(VIP_SESSION_STORE);
+  } catch (e) {}
+}
+function restoreVipSession() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(VIP_SESSION_STORE) || "null");
+    if (saved && saved.phone) {
+      currentVipUser = saved;
+      listenToCurrentVipMember(saved.phone);
+      renderVipDashboard();
+    }
+  } catch (e) {}
 }
 function getVipHistoryForPhone(phone) {
   try { const all = JSON.parse(localStorage.getItem(VIP_HISTORY_STORE) || '{}'); return Array.isArray(all[phone]) ? all[phone] : []; } catch (e) { return []; }
@@ -1265,6 +1283,7 @@ function openVipModal() {
   closeWelcomePromo();
   if (!document.body.classList.contains('vip-locked')) { savedScrollY = window.scrollY; document.body.style.top = `-${savedScrollY}px`; document.body.classList.add('vip-locked'); }
   $('vipModal').classList.add('show');
+  if (currentVipUser?.phone) renderVipDashboard();
 }
 async function closeVipModal() {
   stopVipSyncCountdown(null); $('vipModal')?.classList.remove('show');
@@ -1278,11 +1297,17 @@ function listenToCurrentVipMember(phone) {
   if (unsubscribeVipMember) unsubscribeVipMember();
   unsubscribeVipMember = onSnapshot(getVipMemberRef(phone), (snap) => {
     if (snap.exists() && currentVipUser?.phone === phone) {
-      const d = snap.data(); currentVipUser.name = d.name || currentVipUser.name; currentVipUser.stamps = Number(d.stamps) || 0; currentVipUser.redeemCount = Number(d.redeemCount) || 0;
+      const d = snap.data();
+      currentVipUser.name = d.name || currentVipUser.name;
+      currentVipUser.stamps = Number(d.stamps) || 0;
+      currentVipUser.redeemCount = Number(d.redeemCount) || 0;
+      saveVipSession(currentVipUser);
       renderVipDashboard();
-    } else if (!snap.exists() && currentVipUser?.phone === phone) {
+    } else if (!snap.exists() && !snap.metadata.fromCache && currentVipUser?.phone === phone) {
       logoutVip();
     }
+  }, (err) => {
+    console.warn("VIP listener warning:", err);
   });
 }
 
@@ -1295,20 +1320,32 @@ async function handleVipAuth() {
   try {
     const memberRef = getVipMemberRef(phone), snap = await getDoc(memberRef);
     if (snap.exists()) {
-      stopVipSyncCountdown(t0); const m = snap.data();
-      currentVipUser = { phone, name: m.name, stamps: Number(m.stamps) || 0, redeemCount: Number(m.redeemCount) || 0 };
-      listenToCurrentVipMember(phone); renderVipDashboard();
+      stopVipSyncCountdown(t0);
+      const m = snap.data();
+      currentVipUser = { phone, name: m.name || name || "Member VIP", stamps: Number(m.stamps) || 0, redeemCount: Number(m.redeemCount) || 0 };
+      saveVipSession(currentVipUser);
+      listenToCurrentVipMember(phone);
+      renderVipDashboard();
     } else if (isReg) {
       await setDoc(memberRef, { phone, name, stamps: 0, redeemCount: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
-      stopVipSyncCountdown(t0); currentVipUser = { phone, name, stamps: 0, redeemCount: 0 };
+      stopVipSyncCountdown(t0);
+      currentVipUser = { phone, name, stamps: 0, redeemCount: 0 };
+      saveVipSession(currentVipUser);
       recordVipHistoryEvent(phone, "Registrasi VIP Member", "AKTIF");
-      showWhitePopup({ title: "Pendaftaran Berhasil! 🎉", message: `Halo ${name}! Kartu VIP Point Coffee Diponegoro 2 kamu siap digunakan.`, icon: "⭐" });
-      listenToCurrentVipMember(phone); renderVipDashboard();
+      renderVipDashboard();
+      setTimeout(() => {
+        if (currentVipUser?.phone === phone) listenToCurrentVipMember(phone);
+      }, 400);
+      showWhitePopup({ title: "Pendaftaran Berhasil! 🎉", message: `Halo ${name}! Kartu VIP Point Coffee Diponegoro 2 kamu siap digunakan. Sekarang kamu bisa scan QR Barista!`, icon: "⭐" });
     } else {
-      stopVipSyncCountdown(t0); $('vipNameWrap').style.display = 'block'; btn.textContent = "DAFTAR SEKARANG ↗"; setTimeout(() => $('vipNameInput').focus(), 100);
+      stopVipSyncCountdown(t0);
+      $('vipNameWrap').style.display = 'block';
+      btn.textContent = "DAFTAR SEKARANG ↗";
+      setTimeout(() => $('vipNameInput').focus(), 100);
     }
   } catch (err) {
-    stopVipSyncCountdown(null); showWhitePopup({ title: "Koneksi Gagal", message: "Gagal terhubung ke Firebase: " + err.message, icon: "⚠️" });
+    stopVipSyncCountdown(null);
+    showWhitePopup({ title: "Koneksi Gagal", message: "Gagal terhubung ke Firebase: " + err.message, icon: "⚠️" });
   } finally { btn.disabled = false; }
 }
 
@@ -1327,55 +1364,192 @@ function renderVipDashboard() {
 }
 
 async function startVipScanner() {
-  if (isVipScannerBusy) return; isVipScannerBusy = true;
-  if ($('vipScanBtn')) $('vipScanBtn').disabled = true; $('vipScannerWrap').style.display = 'block';
-  await stopVipScanner();
+  if (isVipScannerBusy) return;
+
+  const scanBtn = $('vipScanBtn');
+  const wrap = $('vipScannerWrap');
+  const readerEl = $('vipQrReader');
+
+  if (!currentVipUser?.phone) {
+    return showWhitePopup({
+      title: "Sesi Berakhir",
+      message: "Silakan masukkan kembali nomor WhatsApp VIP kamu terlebih dahulu.",
+      icon: "⚠️"
+    });
+  }
+
+  isVipScannerBusy = true;
+  const originalBtnHtml = scanBtn ? scanBtn.innerHTML : '';
+  if (scanBtn) {
+    scanBtn.disabled = true;
+    scanBtn.textContent = "MEMBUKA KAMERA...";
+  }
+
   try {
-    const readerEl = $('vipQrReader'); if (readerEl) readerEl.innerHTML = '';
-    vipQrScanner = new Html5Qrcode("vipQrReader");
-    await vipQrScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 200, height: 200 } }, async (txt) => {
+    await stopVipScanner();
+
+    if (typeof Html5Qrcode === "undefined") {
+      throw new Error("LIB_NOT_LOADED");
+    }
+
+    if (wrap) wrap.style.display = 'block';
+    if (readerEl) {
+      readerEl.innerHTML = '<div style="padding:26px 14px;text-align:center;color:#9cb5a3;font-size:11.5px">Menyiapkan kamera...<br><small style="color:#4ade80">Pilih "Izinkan / Allow" jika diminta browser</small></div>';
+    }
+    wrap?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    await new Promise(r => setTimeout(r, 150));
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("NO_MEDIA_DEVICES");
+    }
+
+    const testStream = await Promise.race([
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("CAMERA_TIMEOUT")), 7000))
+    ]);
+    testStream.getTracks().forEach(track => track.stop());
+
+    if (readerEl) readerEl.innerHTML = '';
+    vipQrScanner = new Html5Qrcode("vipQrReader", { verbose: false });
+
+    const qrConfig = {
+      fps: 12,
+      qrbox: (viewfinderWidth, viewfinderHeight) => {
+        const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
+        const size = Math.max(160, Math.floor(minEdge * 0.72));
+        return { width: size, height: size };
+      },
+      aspectRatio: 1.0
+    };
+
+    const onScanSuccess = async (txt) => {
+      const scanned = String(txt || "").trim().toUpperCase();
       await stopVipScanner();
-      if (txt.trim() === VIP_SECRET_QR) executeVipAddStamp();
-      else showWhitePopup({ title: "QR Tidak Valid", message: "Pastikan men-scan QR Code resmi Barista Point Coffee Diponegoro 2.", icon: "❌" });
-    }, () => {});
+      if (scanned === VIP_SECRET_QR || scanned.includes(VIP_SECRET_QR)) {
+        executeVipAddStamp();
+      } else {
+        showWhitePopup({
+          title: "QR Tidak Valid",
+          message: "Pastikan men-scan QR Code resmi Barista Point Coffee Diponegoro 2.",
+          icon: "❌"
+        });
+      }
+    };
+
+    try {
+      await vipQrScanner.start({ facingMode: "environment" }, qrConfig, onScanSuccess, () => {});
+    } catch (primaryErr) {
+      const cameras = await Html5Qrcode.getCameras();
+      if (!cameras || !cameras.length) throw primaryErr;
+      const backCam = cameras.find(c => /back|rear|belakang|environment/i.test(c.label)) || cameras[cameras.length - 1];
+      await vipQrScanner.start(backCam.id, qrConfig, onScanSuccess, () => {});
+    }
+
+    wrap?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (e) {
-    if ($('vipScannerWrap')) $('vipScannerWrap').style.display = 'none'; vipQrScanner = null;
-    showWhitePopup({ title: "Kamera Diblokir", message: "Izinkan akses kamera di browser atau gunakan Kode Unik Barista di bawah.", icon: "📷" });
-  } finally { isVipScannerBusy = false; if ($('vipScanBtn')) $('vipScanBtn').disabled = false; }
+    console.error("Scanner Error:", e);
+    if (wrap) wrap.style.display = 'none';
+    if (readerEl) readerEl.innerHTML = '';
+    vipQrScanner = null;
+
+    const isInApp = /Instagram|FBAN|FBAV|TikTok|BytedanceWebview|Line|WhatsApp/i.test(navigator.userAgent);
+    let msg = "Izinkan akses kamera di pengaturan browser atau gunakan tombol KODE UNIK di bawah.";
+
+    if (e?.message === "LIB_NOT_LOADED") {
+      msg = "Modul scanner belum selesai dimuat karena koneksi lambat. Refresh halaman atau gunakan KODE UNIK di bawah.";
+    } else if (e?.message === "CAMERA_TIMEOUT") {
+      msg = "Permintaan kamera memakan waktu terlalu lama. Pastikan izin kamera aktif untuk situs ini atau gunakan KODE UNIK di bawah.";
+    } else if (isInApp) {
+      msg = "Browser bawaan aplikasi memblokir kamera. Buka link ini di Chrome/browser utama atau gunakan KODE UNIK di bawah.";
+    }
+
+    showWhitePopup({
+      title: "Kamera Diblokir",
+      message: msg,
+      icon: "📷"
+    });
+  } finally {
+    isVipScannerBusy = false;
+    if (scanBtn) {
+      scanBtn.disabled = false;
+      scanBtn.innerHTML = originalBtnHtml;
+    }
+  }
 }
+
 async function stopVipScanner() {
-  if ($('vipScannerWrap')) $('vipScannerWrap').style.display = 'none';
-  const s = vipQrScanner; vipQrScanner = null; if (!s) return;
-  try { if (s.isScanning) await s.stop(); } catch (e) {}
-  try { await s.clear(); } catch (e) {}
+  const wrap = $('vipScannerWrap');
+  const readerEl = $('vipQrReader');
+  if (wrap) wrap.style.display = 'none';
+
+  const s = vipQrScanner;
+  vipQrScanner = null;
+  if (s) {
+    try { await s.stop(); } catch (e) {}
+    try { await s.clear(); } catch (e) {}
+  }
+  if (readerEl) readerEl.innerHTML = '';
 }
+
 function submitVipUniqueCode() {
   const code = String($('vipUniqueCodeInput').value || '').replace(/\s+/g, '');
   if (!code) return showWhitePopup({ title: "Kode Kosong", message: "Masukkan 10 digit kode unik dari barista.", icon: "⚠️" });
   if (VIP_UNIQUE_CODES.has(code)) { $('vipUniqueCodeInput').value = ''; $('vipUniqueCodeDrawer').style.display = 'none'; executeVipAddStamp(); }
   else showWhitePopup({ title: "Kode Salah", message: "Kode unik barista tidak sesuai!", icon: "❌" });
 }
+
 async function executeVipAddStamp() {
-  if (!currentVipUser?.phone || isVipStampBusy) return; isVipStampBusy = true;
+  if (!currentVipUser?.phone) {
+    return showWhitePopup({ title: "Sesi Tidak Ditemukan", message: "Silakan masuk ulang menggunakan nomor WhatsApp kamu terlebih dahulu.", icon: "⚠️" });
+  }
+  if (isVipStampBusy) return;
+  isVipStampBusy = true;
+
   const t0 = startVipSyncCountdown("Menambahkan +1 Stamp ke Firebase...", avgServerLatency);
   try {
     const memberRef = getVipMemberRef(currentVipUser.phone);
     const newStamps = await runTransaction(db, async (transaction) => {
       const snap = await transaction.get(memberRef);
-      if (!snap.exists()) throw new Error("Data member tidak ditemukan di Firebase.");
+      if (!snap.exists()) {
+        transaction.set(memberRef, {
+          phone: currentVipUser.phone,
+          name: currentVipUser.name || "Member VIP",
+          stamps: 1,
+          redeemCount: Number(currentVipUser.redeemCount) || 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        return 1;
+      }
       const current = Number(snap.data().stamps) || 0;
       if (current >= 10) return "FULL";
       const updated = current + 1;
       transaction.update(memberRef, { stamps: updated, updatedAt: serverTimestamp() });
       return updated;
     });
+
     stopVipSyncCountdown(t0);
-    if (newStamps === "FULL") { currentVipUser.stamps = 10; renderVipDashboard(); showWhitePopup({ title: "Stamp Penuh!", message: "Stamp sudah 10/10! Silakan klaim Free Palm Sugar Latte kamu terlebih dahulu.", icon: "🎁" }); }
-    else { currentVipUser.stamps = newStamps; recordVipHistoryEvent(currentVipUser.phone, "Transaksi Diponegoro 2", "+1 STAMP"); renderVipDashboard(); showWhitePopup({ title: "Stamp Bertambah! 🎉", message: `1 Stamp berhasil tercatat real-time!\nKoleksi kamu sekarang: ${newStamps} / 10 Stamp`, icon: "☕" }); }
+    if (newStamps === "FULL") {
+      currentVipUser.stamps = 10;
+      saveVipSession(currentVipUser);
+      renderVipDashboard();
+      showWhitePopup({ title: "Stamp Penuh!", message: "Stamp sudah 10/10! Silakan klaim Free Palm Sugar Latte kamu terlebih dahulu.", icon: "🎁" });
+    } else {
+      currentVipUser.stamps = newStamps;
+      saveVipSession(currentVipUser);
+      recordVipHistoryEvent(currentVipUser.phone, "Transaksi Diponegoro 2", "+1 STAMP");
+      renderVipDashboard();
+      showWhitePopup({ title: "Stamp Bertambah! 🎉", message: `1 Stamp berhasil tercatat real-time!\nKoleksi kamu sekarang: ${newStamps} / 10 Stamp`, icon: "☕" });
+    }
   } catch (err) {
-    stopVipSyncCountdown(null); showWhitePopup({ title: "Gagal Menambah Stamp", message: err.message || "Terjadi kendala saat menyimpan stamp.", icon: "❌" });
-  } finally { isVipStampBusy = false; }
+    stopVipSyncCountdown(null);
+    showWhitePopup({ title: "Gagal Menambah Stamp", message: err.message || "Terjadi kendala saat menyimpan stamp.", icon: "❌" });
+  } finally {
+    isVipStampBusy = false;
+  }
 }
+
 function confirmVipClaim() {
   if (isVipClaimBusy) return;
   showWhitePopup({
@@ -1386,6 +1560,7 @@ function confirmVipClaim() {
       try {
         await updateDoc(getVipMemberRef(currentVipUser.phone), { stamps: 0, redeemCount: increment(1), lastClaimedAt: serverTimestamp(), updatedAt: serverTimestamp() });
         stopVipSyncCountdown(t0); currentVipUser.stamps = 0; currentVipUser.redeemCount = (Number(currentVipUser.redeemCount) || 0) + 1;
+        saveVipSession(currentVipUser);
         recordVipHistoryEvent(currentVipUser.phone, "Klaim Free Palm Sugar Latte", "-10 STAMPS"); renderVipDashboard();
         showWhitePopup({ title: "Berhasil Diklaim! 🎉", message: "Tunjukkan layar ini kepada Barista Point Coffee Diponegoro 2 untuk mengambil Free Palm Sugar Latte kamu!", icon: "☕" });
       } catch (err) {
@@ -1394,10 +1569,12 @@ function confirmVipClaim() {
     }
   });
 }
+
 async function logoutVip() {
   await stopVipScanner();
   if (unsubscribeVipMember) { unsubscribeVipMember(); unsubscribeVipMember = null; }
   currentVipUser = null;
+  saveVipSession(null);
   ['vipDashSec','vipNameWrap','vipUniqueCodeDrawer','vipHistoryList'].forEach(id => { if ($(id)) $(id).style.display = 'none'; });
   if ($('vipHistoryChevron')) $('vipHistoryChevron').style.transform = 'rotate(0deg)';
   $('vipLoginSec').style.display = 'block'; $('vipLoginBtn').textContent = "MASUK / CEK KARTU VIP ↗";
@@ -1426,6 +1603,7 @@ Object.assign(window, {
 });
 
 renderAll();
+restoreVipSession();
 startRealtimeStoreListener();
 setTimeout(() => showWelcomePromo(false), 600);
 </script>
