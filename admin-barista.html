@@ -118,7 +118,7 @@ a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
       <div class="brand-badge">PC</div>
       <div>
         <strong>OTORISASI BARISTA & DASHBOARD</strong>
-        <small>Point Coffee Diponegoro 2 • Terhubung Firebase Auth & Firestore</small>
+        <small>Point Coffee Diponegoro 2</small>
       </div>
     </div>
     <div class="head-actions">
@@ -131,14 +131,14 @@ a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
   <div class="auth-card" id="authCard">
     <div class="kicker">RESTRICTED ACCESS</div>
     <h1>Login Barista & Admin</h1>
-    <p class="hint">Sandi diverifikasi langsung melalui <b>Firebase Authentication</b> dan aturan keamanan Firestore—tidak disimpan di kode HTML publik.</p>
+    <p class="hint">Sandi diverifikasi langsung melalui <b>System</b> dan aturan keamanan dijalankan melalui system.</p>
     <div class="field">
-      <label>EMAIL AKUN (BARISTA / ADMIN)</label>
-      <input type="email" id="authEmail" placeholder="contoh: barista@pointcoffee.local" autocomplete="username">
+      <label>EMAIL (BARISTA / ADMIN)</label>
+      <input type="email" id="authEmail" placeholder="contoh: tamper@pointcoffee.local" autocomplete="username">
     </div>
     <div class="field">
       <label>SANDI / PIN RAHASIA</label>
-      <input type="password" id="authPassword" placeholder="Masukkan sandi dari database Auth" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();handlePortalLogin();}">
+      <input type="password" id="authPassword" placeholder="Masukkan sandi" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();handlePortalLogin();}">
     </div>
     <button type="button" class="add-btn" id="authSubmitBtn" style="width:100%;padding:13px;margin-top:16px" onclick="handlePortalLogin()">MASUK KE PORTAL AMAN ↗</button>
   </div>
